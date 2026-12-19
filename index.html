@@ -5,1369 +5,426 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inforkus｜見慣れたものに、新しい見方をアップデート。</title>
 <meta name="robots" content="noindex">
-<!-- v010：共有カード（OGP）。検索に出さない noindex はそのまま -->
-<meta name="description" content="焦点を合わせて核を見つけ、そこから広げて形にする。業務の仕組みづくりと、伝わる図と動画の制作を、inforkus がひとつながりで引き受けます。">
+<!-- v011：共有カード（OGP）。検索に出さない noindex はそのまま -->
+<meta name="description" content="わかりにくいことは、見てわかる図と動画に。手間のかかる作業は、回るしくみに。図解と動画の制作、業務の仕組みづくりを、inforkus がひとつながりで引き受けます。">
 <meta property="og:title" content="inforkus｜見慣れたものに、新しい見方をアップデート。">
-<meta property="og:description" content="業務の仕組みづくりと、伝わる図と動画の制作を、inforkus がひとつながりで引き受けます。">
+<meta property="og:description" content="図解と動画の制作、業務の仕組みづくりを、inforkus がひとつながりで引き受けます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inforkus.github.io/inforkus-service-lp/">
-<meta property="og:image" content="https://inforkus.github.io/inforkus-service-lp/assets/ogp.png">
+<meta property="og:image" content="https://inforkus.github.io/inforkus-service-lp/assets/ogp-v011.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="inforkus">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="inforkus｜見慣れたものに、新しい見方をアップデート。">
-<meta name="twitter:description" content="業務の仕組みづくりと、伝わる図と動画の制作を、inforkus がひとつながりで引き受けます。">
+<meta name="twitter:description" content="図解と動画の制作、業務の仕組みづくりを、inforkus がひとつながりで引き受けます。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/inforkus-icon-torch-color.svg" type="image/svg+xml">
+<!-- 動きを付けるのは JS が動くときだけ（JS が無いときは全部そのまま読める） -->
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:ital,wght@0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<style>
-/* 色だけ inforkusデザインシステムの採用5色。ほかは v002 の試作値 */
-:root{
-  --paper:#FFFFFF;--ink:#2B2825;--core:#1C6047;--accent:#C15332;--muted:#A7A196;
-  --line:rgba(43,40,37,.08);--line-d:rgba(255,255,255,.07);
-  --core-10:rgba(28,96,71,.10);--ink-60:rgba(43,40,37,.6);
-  --tint-c:color-mix(in srgb,var(--core) 7%,var(--paper));--tint-k:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --sans:"Noto Sans JP",system-ui,sans-serif;--dot:"DotGothic16",var(--sans);
-  --mono:"JetBrains Mono",ui-monospace,monospace;--serif:var(--sans);--en:"Inter",var(--sans);
-  --col:440px;--ease:cubic-bezier(.2,.7,.2,1);--pop:cubic-bezier(.3,1.6,.5,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.8 var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;overflow-x:hidden}
-body.is-locked{overflow:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-ul,ol{list-style:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--core);outline-offset:3px}
-
-/* ---------- 面：白と、灯りのにじむ墨 ---------- */
-.grid-w{background:var(--paper)}
-.grid-d{background:var(--ink) radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,255,255,.07),transparent 70%);color:var(--paper)}
-
-/* ---------- ヘッダー ---------- */
-html{scroll-padding-top:72px}
-.hd{position:fixed;z-index:60;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:20px;padding:0 max(16px,calc((100% - 1180px) / 2));background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s var(--ease)}
-.hd.is-hide{transform:translateY(-100%)}
-.hd__logo img{width:112px;display:block}
-.hd__nav{display:none;margin-left:auto;gap:28px}
-.hd__nav a{position:relative;font:700 14px/1 var(--en);letter-spacing:.02em}
-.hd__nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--core);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.hd__nav a:hover::after,.hd__nav a.is-cur::after{transform:none}
-.hd__nav small{display:block;margin-top:4px;font:500 10px/1 var(--sans);color:var(--ink-60)}
-.hd__cta{margin-left:auto;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--paper);font:700 13px/1 var(--sans);transition:transform .2s var(--pop)}
-.hd__cta:hover{transform:translateY(-2px)}
-@media (min-width:900px){.hd__nav{display:flex}.hd__cta{margin-left:8px}}
-.hd__bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--core);transform:scaleX(0);transform-origin:left}
-.hd__menu{position:relative;flex:none;width:44px;height:44px;margin-left:-8px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:background .25s}
-.hd__menu:hover{background:var(--core-10)}
-.hd__menu span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;transition:transform .4s var(--ease),opacity .2s}
-.hd__menu span:nth-child(1){top:13px}.hd__menu span:nth-child(2){top:19px}.hd__menu span:nth-child(3){top:25px}
-.is-menu .hd__menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.is-menu .hd__menu span:nth-child(2){opacity:0;transform:scaleX(0)}
-.is-menu .hd__menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-body.is-menu{overflow:hidden}
-.is-menu .hd{transform:none}
-
-/* ---------- メニュー（右から出る墨の面） ---------- */
-.menu{position:fixed;z-index:58;inset:0;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
-.is-menu .menu{visibility:visible;pointer-events:auto;transition:none}
-.menu__bg{position:absolute;inset:0;background:rgba(43,40,37,.45);opacity:0;transition:opacity .4s}
-.is-menu .menu__bg{opacity:1}
-.menu__panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);padding:92px 28px 32px;overflow:auto;background:var(--ink);color:var(--paper);transform:translateX(100%);transition:transform .5s var(--ease)}
-.is-menu .menu__panel{transform:none}
-.menu__ttl{font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted)}
-.menu__list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
-.menu__list li{opacity:0;transform:translateX(28px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
-.is-menu .menu__list li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i) * 55ms)}
-.menu__list a{position:relative;display:flex;align-items:center;gap:18px;padding:18px 8px 18px 30px;border-bottom:1px solid rgba(255,255,255,.14)}
-.menu__list a::before{content:"▶";position:absolute;left:4px;top:50%;font:400 13px/1 var(--dot);color:var(--paper);opacity:0;transform:translate(-6px,-50%);transition:opacity .25s,transform .25s var(--ease)}
-.menu__list a:hover::before,.menu__list a:focus-visible::before{opacity:1;transform:translate(0,-50%)}
-.menu__list b{font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
-.menu__list span{font:800 30px/1 var(--en);letter-spacing:-.02em;transition:transform .3s var(--ease)}
-.menu__list a:hover span{transform:translateX(4px)}
-.menu__list small{display:block;margin-top:7px;font:500 12px/1 var(--sans);letter-spacing:0;color:var(--muted)}
-.menu__cta{display:flex;justify-content:center;gap:10px;margin-top:28px;padding:17px;border-radius:999px;background:var(--accent);color:var(--paper);font:700 15px/1 var(--sans);opacity:0;transition:opacity .4s .45s,transform .2s var(--pop)}
-.is-menu .menu__cta{opacity:1}
-.menu__cta:hover{transform:translateY(-2px)}
-.menu__note{margin-top:24px;font-size:12px;line-height:1.8;color:var(--muted)}
-
-/* ---------- スクロールに合わせた演出（--p は 0→1） ---------- */
-/* v009：英字の大見出しは、ぼかしから くっきり＋左から拭き取るマスク */
-.en{opacity:calc(.15 + var(--p,1) * .85);transform:translateY(calc((1 - var(--p,1)) * 28px));letter-spacing:calc(-.03em + (1 - var(--p,1)) * .1em);filter:blur(calc((1 - var(--p,1)) * 10px));
-  -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--p,1) * 150% - 50%),transparent calc(var(--p,1) * 150%));mask-image:linear-gradient(100deg,#000 calc(var(--p,1) * 150% - 50%),transparent calc(var(--p,1) * 150%))}
-.en{width:fit-content;padding-right:.08em}
-#contact .en{margin-inline:auto}
-.en::after{transform:scaleX(var(--p,1));transform-origin:left}
-#contact .en::after{transform-origin:center}
-.chap__line{transform:scaleX(var(--p,1));transform-origin:right}
-.chap__line:last-child{transform-origin:left}
-.chap__t{opacity:var(--p,1);transform:scale(calc(.85 + var(--p,1) * .15))}
-.car[data-sp]{transform:translateX(calc((1 - var(--p,1)) * 90px))}
-.close__art img{transform:translateY(calc((1 - var(--p,1)) * 70px)) scale(calc(.88 + var(--p,1) * .12))}
-.fv__h.is-in,.fv__p.is-in{transform:translateY(calc(var(--up,0) * -1px));opacity:calc(1 - var(--up,0) / 700)}
-
-/* ---------- 全幅の1段組（本文は中央 720px） ---------- */
-.shell{min-height:100vh}
-.lp{position:relative;overflow-x:clip}
-.sec,.fv{padding-inline:max(20px,calc((100% - 720px) / 2))}
-@media (min-width:768px){.name{grid-template-columns:repeat(3,1fr)}.stat{grid-template-columns:1fr;text-align:left}}
-
-/* ---------- RPG のウィンドウ ---------- */
-.win{position:relative;background:var(--ink);color:var(--paper);border:3px solid var(--paper);outline:3px solid var(--ink);border-radius:10px;font-family:var(--dot);padding:14px 16px}
-.win__ttl{position:absolute;top:-14px;left:14px;padding:0 8px;background:var(--ink);border:2px solid var(--paper);border-radius:4px;font:400 12px/20px var(--dot);letter-spacing:.1em}
-
-/* ステータス（左パネル・スマホ下部） */
-.status{width:260px;text-align:left}
-.status__row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
-.status__lv{font-size:28px;line-height:1}
-.bar{position:relative;height:10px;margin-top:8px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--paper);transition:width .6s var(--ease)}
-.bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(43,40,37,.35) 6px 7px)}
-.status__exp{margin-top:4px;font-size:12px;color:var(--muted);text-align:right}
-.status__sk{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25);font-size:13px;line-height:1.7;min-height:60px}
-.status__sk li{animation:pop .5s var(--pop) both}
-.status__sk li::before{content:"✦ "}
-.status__sk .none{color:var(--muted)}
-
-/* 音のボタン */
-.snd{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font:700 13px/1 var(--mono);letter-spacing:.06em;transition:background .2s,color .2s}
-.snd[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
-.eq i{width:3px;height:30%;background:currentColor;border-radius:1px}
-.snd[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}
-.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
-@keyframes eq{0%,100%{height:25%}50%{height:100%}}
-
-/* v009：下部の HUD ＝ BGM の小さな再生プレーヤー（線＝曲の再生位置） */
-.hud-m{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px 8px 6px;border-radius:12px;outline-width:2px;border-width:2px}
-@media (min-width:768px){.hud-m{right:auto;left:20px;bottom:20px;width:440px;padding:8px 12px 7px}}
-.hud-m__row{display:flex;align-items:center;gap:8px}
-.pp{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);transition:transform .2s var(--pop)}
-.pp:active{transform:scale(.9)}
-.pp svg{width:14px;height:14px;fill:currentColor}
-.pp .i-pause,.pp[aria-pressed="true"] .i-play{display:none}
-.pp[aria-pressed="true"] .i-pause{display:block}
-.np{flex:1;min-width:0}
-.np__t{display:flex;align-items:center;gap:6px;overflow:hidden;font:400 12px/1.3 var(--dot);white-space:nowrap}
-.np__t span{overflow:hidden;text-overflow:ellipsis}
-.np__t .eq{flex:none;height:10px;color:var(--muted)}
-.pp[aria-pressed="true"]~.np .np__t .eq i{animation:eq .9s ease-in-out infinite}
-.seek{position:relative;height:16px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.seek[aria-disabled="true"]{cursor:default;opacity:.5}
-.seek:focus-visible{outline:2px solid var(--paper);outline-offset:1px;border-radius:4px}
-.seek__rail{position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:height .2s,top .2s}
-.seek:hover .seek__rail,.seek.is-drag .seek__rail{top:5px;height:6px}
-.seek__fill{position:absolute;inset:0 auto 0 0;width:calc(var(--sk,0) * 100%);border-radius:2px;background:var(--paper)}
-.seek__thumb{position:absolute;top:8px;left:calc(var(--sk,0) * 100%);width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--ink);scale:.7;transition:scale .2s var(--pop)}
-.seek:hover .seek__thumb,.seek.is-drag .seek__thumb{scale:1.15}
-.seek__tip{position:absolute;bottom:calc(100% + 8px);left:clamp(22px,calc(var(--sk,0) * 100%),calc(100% - 22px));translate:-50% 0;padding:4px 8px;border-radius:6px;background:var(--paper);color:var(--ink);font:700 12px/1.2 var(--mono);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s var(--ease);pointer-events:none}
-.seek.is-drag .seek__tip{opacity:1;transform:none}
-.np__time{display:flex;justify-content:space-between;font:700 10px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.hlv{flex:none;width:52px;display:grid;gap:5px}
-.hud-m .lv{font-size:11px;line-height:1;white-space:nowrap;color:var(--muted)}
-.hud-m .lv .js-lv{color:var(--paper)}
-.hud-m .hlv .bar{height:3px;margin:0}
-.hud-m .hlv .bar i::after{display:none}
-.hud-m .snd{flex:none;gap:6px;height:32px;padding:0 10px;border-color:var(--paper);background:transparent;color:var(--paper)}
-.se{gap:6px}
-.se .lvl{display:flex;gap:2px;align-items:flex-end;height:12px}
-.se .lvl i{width:3px;background:currentColor;opacity:.25;border-radius:1px}
-.se .lvl i:nth-child(1){height:40%}.se .lvl i:nth-child(2){height:70%}.se .lvl i:nth-child(3){height:100%}
-.se[data-lv="1"] .lvl i:nth-child(1),.se[data-lv="2"] .lvl i:nth-child(-n+2),.se[data-lv="3"] .lvl i{opacity:1}
-
-/* ---------- 共通部品 ---------- */
-.sec{position:relative;padding:72px max(20px,calc((100% - 720px) / 2))}
-.en{display:block;margin-bottom:12px;font:800 46px/1 var(--en);letter-spacing:-.03em;color:var(--ink)}
-.grid-d .en{color:var(--paper)}
-.en::after{content:"";display:block;width:40px;height:3px;margin-top:14px;background:var(--core)}
-.grid-d .en::after{background:var(--muted)}
-@media (min-width:768px){.en{font-size:64px}}
-#contact .en::after{margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--mono);letter-spacing:.2em;color:var(--core)}
-.grid-d .eyebrow{color:var(--muted)}
-.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 5px currentColor}
-.grid-d .eyebrow::before{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px currentColor}
-.h2{margin-top:14px;font:900 28px/1.45 var(--sans);letter-spacing:.02em}
-.lead{margin-top:14px}
-/* 見出し：明朝に、常磐の下線が引かれる */
-.bars{display:flex;flex-direction:column;align-items:flex-start;gap:0;font:900 30px/1.45 var(--sans);letter-spacing:.02em}
-.bars .b{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease),background-size .9s var(--ease) .3s}
-.bars .b--core{color:var(--core);background:linear-gradient(var(--core),var(--core)) no-repeat 0 92%/0 3px}
-.grid-d .bars .b--core{color:var(--paper);background-image:linear-gradient(var(--muted),var(--muted))}
-.is-in .bars .b,.bars.is-in .b{opacity:1;transform:none}
-.bars .ch{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i) * 28ms)}
-.is-in .bars .ch,.bars.is-in .ch{opacity:1;transform:none}
-.is-in .bars .b--core,.bars.is-in .b--core{background-size:100% 3px}
-.bars .b:nth-child(2){transition-delay:.12s,.12s,.4s}.bars .b:nth-child(3){transition-delay:.24s}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 28px;border-radius:999px;font:700 16px/1 var(--sans);overflow:hidden;transition:transform .2s var(--ease)}
-.btn--accent{background:var(--accent);color:var(--paper);box-shadow:0 4px 0 var(--ink)}
-.btn--accent:hover{transform:translateY(-2px)}
-.btn--accent:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn--accent::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.2s ease-in-out infinite}
-@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-
-/* 出現 */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.rv.is-in{opacity:1;transform:none}
-@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
-@keyframes blink{50%{opacity:0}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-
-/* ---------- 森（バトルの場）：常磐の面 ---------- */
-.forest{background:var(--core) radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,255,255,.14),transparent 70%)}
-.forest .eyebrow{color:var(--paper)}
-.forest .eyebrow::before{box-shadow:inset 0 0 0 2px var(--core),inset 0 0 0 5px currentColor}
-.forest .en::after{background:var(--paper)}
-.forest .svc__etc{color:var(--paper)}
-
-/* ---------- 章の区切り：灯りが線を走る ---------- */
-.chap{display:flex;align-items:center;gap:14px;padding:22px max(20px,calc((100% - 720px) / 2));background:var(--paper)}
-.chap__line{position:relative;flex:1;height:1px;background:var(--muted);overflow:hidden}
-.chap__line::after{content:"";position:absolute;top:-1px;left:-30%;width:30%;height:3px;background:linear-gradient(90deg,transparent,var(--run,var(--core)),transparent);animation:run 3.6s ease-in-out infinite}
-.chap__line:last-child::after{animation-delay:1.8s}
-@keyframes run{to{left:100%}}
-.chap__t{display:flex;align-items:center;gap:8px;font:400 14px/1 var(--dot);white-space:nowrap}
-.chap__t img{width:24px}
-.chap__t b{font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--core)}
-
-/* ---------- はじめる画面 ---------- */
-.start{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
-.start.is-out{opacity:0;visibility:hidden}
-.start__in{display:grid;justify-items:center;gap:20px;width:min(420px,100%)}
-.start__logo{width:220px}
-.start__torch{width:150px;animation:bob 2.4s ease-in-out infinite}
-.start__press{font:400 22px/1 var(--dot);letter-spacing:.2em;animation:blink 1.1s steps(2) infinite}
-.start__menu{width:100%;text-align:left;padding:20px 18px 14px}
-.start__menu button{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;width:100%;padding:8px 6px;font:400 18px/1.4 var(--dot);text-align:left}
-.start__menu button::before{content:"▶";font-size:13px;opacity:0}
-.start__menu button:hover::before,.start__menu button:focus-visible::before{opacity:1;animation:blink 1s steps(2) infinite}
-.start__menu button:focus-visible{outline:0}
-.start__menu small{grid-column:2;margin-top:2px;font:400 12px/1.6 var(--sans);color:var(--muted)}
-.start__flash{position:fixed;inset:0;z-index:101;background:var(--paper);opacity:0;pointer-events:none}
-.start__flash.is-on{animation:flash .6s ease-out}
-@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-
-/* ---------- ファーストビュー ---------- */
-.fv{padding:84px max(20px,calc((100% - 720px) / 2)) 0;overflow:hidden}
-.fv__hd{display:flex;justify-content:flex-start;align-items:center}
-.fv__hd img{width:120px}
-.fv__ver{font:700 11px/1 var(--mono);padding:6px 8px;border:1.5px solid var(--ink);border-radius:4px}
-.sys{margin-top:24px;padding:20px 16px 14px;font-size:14px}
-.sys .ok{color:var(--paper)}
-.cur::after{content:"▌";animation:blink 1s steps(2) infinite}
-.term__prog{display:flex;align-items:center;gap:8px;margin:6px 0}
-.term__prog .bar{flex:1;margin:0;height:8px}
-.term__line{min-height:1.7em;line-height:1.7}
-.fv__h{margin-top:28px}
-.fv__h{font-size:34px}
-.fv__p{margin-top:16px;font-weight:500}
-.fv__stage{position:relative;margin:12px -20px 0;aspect-ratio:1400/935}
-@media (min-width:768px){.fv__stage{margin-inline:0}}
-.fv__ring{position:absolute;left:50%;top:58%;width:300px;height:300px;translate:-50% -50%;border-radius:50%;border:2px dashed var(--muted);animation:spin 40s linear infinite}
-.fv__ring::before{content:"";position:absolute;inset:28px;border-radius:50%;border:1.5px solid var(--core-10);background:radial-gradient(circle,var(--core-10),transparent 70%)}
-@keyframes spin{to{rotate:360deg}}
-.fv__stage img{position:absolute;bottom:0;left:0;width:100%}
-.spark{position:absolute;width:14px;height:14px;color:var(--core);animation:twinkle 2.4s ease-in-out infinite}
-.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;translate:-50% -50%;border-radius:2px}
-.spark::before{width:100%;height:3px}.spark::after{width:3px;height:100%}
-@keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
-.fv__msg{position:relative;z-index:2;display:flex;gap:12px;align-items:flex-start;margin:-28px 0 0}
-.face{flex:0 0 56px;height:56px;border-radius:8px;background:var(--paper);border:2px solid var(--paper);overflow:hidden}
-.face img{width:100%;height:100%;object-fit:cover;object-position:top}
-.msg__name{font-size:12px;color:var(--muted)}
-.msg__txt{font-size:15px;line-height:1.7;min-height:3.4em}
-.msg__next{position:absolute;right:12px;bottom:6px;font-size:12px;animation:bob 1s ease-in-out infinite}
-.fv__cta{display:grid;gap:12px;padding:28px 0 40px}
-.fv__cta .btn{width:100%}
-.fv__cta small{text-align:center;font:400 12px/1.6 var(--dot);color:var(--ink-60)}
-@media (min-width:1080px){
-  .fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-auto-flow:row dense;column-gap:56px;padding:96px max(48px,calc((100% - 1180px) / 2)) 0}
-  .fv__hd{grid-column:1/-1}
-  .fv>:not(.fv__hd):not(.fv__stage){grid-column:1}
-  .fv__stage{grid-column:2;grid-row:2/span 5;align-self:center;margin:0}
-  .fv__h{font-size:50px;margin-top:36px}
-  .fv__msg{margin-top:28px}
-}
-
-/* ---------- ABOUT ---------- */
-.name{display:grid;gap:12px;margin-top:28px}
-.stat{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:14px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
-.stat__ic{display:grid;place-items:center;height:72px;border-radius:8px;background:var(--core-10)}
-.stat__ic svg{width:52px;height:40px}
-.stat__ic path,.stat__ic line{stroke:var(--core);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1s var(--ease) .2s}
-.stat__ic circle{fill:var(--core)}
-.stat.is-in .stat__ic path{stroke-dashoffset:0}
-.stat__en{font:900 italic 20px/1.2 var(--en);letter-spacing:-.01em}
-.stat__ja{font:700 13px/1.5 var(--sans);color:var(--core)}
-.stat__p{margin-top:4px;font-size:13px;line-height:1.7}
-
-/* パーティのカルーセル */
-.party{margin-top:56px}
-.party{margin-top:56px}
-.party__hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.party__ttl{font:800 24px/1.2 var(--en);letter-spacing:-.01em}
-.party__ttl small{display:block;margin-top:6px;font:500 12px/1 var(--sans);color:var(--ink-60)}
-.car__nav{display:flex;gap:8px}
-.car__btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font:700 16px/1 var(--en);transition:background .2s,color .2s,transform .2s var(--pop)}
-.car__btn:hover{background:var(--ink);color:var(--paper);transform:scale(1.06)}
-.car__btn:disabled{opacity:.3;pointer-events:none}
-.car{display:flex;gap:16px;margin:16px -20px 0;padding:6px 20px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
-.car::-webkit-scrollbar{display:none}
-@media (min-width:768px){.car{margin-inline:0;padding-inline:2px;scroll-padding:0}}
-.mem{flex:0 0 80%;scroll-snap-align:start;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:4px 4px 0 var(--ink);transition:transform .4s var(--ease),opacity .4s}
-@media (min-width:768px){.mem{flex-basis:calc((100% - 22px) / 2)}}
-.car.is-ready .mem:not(.is-cur){opacity:.55;transform:scale(.96)}
-.mem__art{position:relative;height:230px;display:flex;align-items:flex-end;justify-content:center;background:var(--core) radial-gradient(circle at 50% 70%,rgba(255,255,255,.22),transparent 60%);overflow:hidden}
-.mem__art img{position:relative;height:215px;width:auto;transition:transform .6s var(--pop)}
-.mem.is-cur .mem__art img{transform:translateY(-4px) scale(1.03)}
-.mem__job{position:absolute;top:12px;left:12px;padding:4px 10px;background:var(--paper);color:var(--ink);border-radius:999px;font:700 12px/1.4 var(--sans)}
-.mem__lv{position:absolute;top:12px;right:12px;font:400 14px/1 var(--dot);color:var(--paper);padding:6px 8px;border:2px solid var(--paper);border-radius:6px}
-.mem__body{padding:16px 16px 18px}
-.mem__name{font:900 20px/1.3 var(--sans)}
-.mem__p{margin-top:4px;font-size:13px;line-height:1.7;min-height:3.4em}
-.car__prog{position:relative;height:3px;margin-top:4px;background:var(--line);border-radius:3px;overflow:hidden}
-.car__prog i{position:absolute;top:0;bottom:0;left:0;width:25%;background:var(--core);border-radius:3px;transition:left .3s var(--ease),width .3s var(--ease)}
-.meter{display:grid;grid-template-columns:56px 1fr 28px;gap:8px;align-items:center;margin-top:8px;font:400 12px/1 var(--dot)}
-.meter .bar{margin:0;height:8px;background:var(--line)}
-.meter .bar i{background:var(--core)}
-.meter .bar i::after{background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.45) 6px 7px)}
-.meter b{font-weight:400;text-align:right}
-
-/* ---------- アップデートのお知らせ（三つの軸） ---------- */
-.upd__head{display:flex;gap:14px;align-items:center}
-.upd__head img{width:96px;animation:bob 3s ease-in-out infinite}
-.upd__ver{font:700 14px/1 var(--mono);color:var(--muted)}
-.upd__ver b{font-size:30px;color:var(--paper);letter-spacing:.02em}
-.grid-d .h2 em{font-style:normal;color:var(--accent)}
-.tree{position:relative;margin-top:28px;display:grid;gap:22px;padding-left:34px}
-.tree::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:rgba(255,255,255,.18)}
-.tree__fill{position:absolute;left:11px;top:10px;width:2px;height:0;background:var(--paper);transition:height 1.2s var(--ease)}
-.node{position:relative;padding:16px;border:2px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.03);transition:border-color .5s,background .5s,transform .5s var(--pop)}
-.node::before{content:"🔒";position:absolute;left:-34px;top:14px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.3);font-size:11px;transition:.4s}
-.node.is-on{border-color:var(--paper);background:rgba(255,255,255,.07);transform:scale(1.02)}
-.node.is-on::before{content:"✓";background:var(--paper);color:var(--ink);border-color:var(--paper);font:700 13px/1 var(--mono)}
-.node__tag{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.12);font:700 11px/1.6 var(--mono);letter-spacing:.1em;color:var(--muted)}
-.node.is-on .node__tag{background:var(--core);color:var(--paper)}
-.node.is-on .node__tag::after{content:" NEW"}
-.node__en{margin-top:8px;font:900 italic 24px/1.1 var(--en)}
-.node__pair{margin-top:4px;font:400 15px/1.4 var(--dot);color:var(--muted)}
-.node__pair span{color:var(--paper)}
-.node__p{margin-top:8px;font-size:13px;line-height:1.75;color:rgba(255,255,255,.86)}
-.patch{margin-top:28px;padding:18px 16px 14px;font-size:13px}
-.patch li{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.18);line-height:1.6}
-.patch li:last-child{border:0}
-.patch .k{flex:0 0 44px;font:700 11px/1.9 var(--mono);color:var(--muted)}
-
-/* ---------- 対応範囲（バトル） ---------- */
-.battle{margin-top:28px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
-.field{position:relative;height:270px;padding-top:56px;display:grid;place-items:center;background:linear-gradient(var(--paper) 62%,var(--core-10) 62%);background-color:var(--paper)}
-.field::after{content:"";position:absolute;left:50%;bottom:34px;width:150px;height:18px;translate:-50% 0;border-radius:50%;background:rgba(43,40,37,.14)}
-.enemy{position:relative;z-index:1;width:150px;transition:opacity .8s,transform .8s,filter .8s;animation:bob 2.2s ease-in-out infinite}
-.enemy.is-hit{animation:hit .4s steps(2) 1}
-@keyframes hit{0%{transform:translateX(-8px);filter:brightness(2)}50%{transform:translateX(8px);filter:none}100%{transform:none}}
-.enemy.is-down{opacity:0;transform:scale(.3) rotate(25deg);filter:blur(2px)}
-.enemy__hp{position:absolute;z-index:2;top:12px;left:12px;right:12px;padding:8px 12px}
-.enemy__hp .row{display:flex;justify-content:space-between;font-size:13px}
-.enemy__hp .bar{height:8px;margin-top:6px}
-.enemy__hp .bar i{width:100%}
-.dmg{position:absolute;z-index:3;left:50%;top:44%;font:400 34px/1 var(--dot);color:var(--ink);text-shadow:2px 2px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper);animation:dmg 1s var(--ease) forwards;pointer-events:none}
-@keyframes dmg{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-50px)}}
-.chest{position:absolute;z-index:1;width:140px;opacity:0;transform:scale(.4) translateY(30px);transition:.7s var(--pop)}
-.chest.is-on{opacity:1;transform:none}
-.cmd{border-radius:0;outline:0;border:0;border-top:3px solid var(--ink);padding:14px 14px 16px}
-.cmd__log{min-height:3.2em;font-size:15px;line-height:1.6}
-.cmd__tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.cmd__tabs button{position:relative;padding:10px 4px 8px 18px;border:2px solid rgba(255,255,255,.3);border-radius:8px;font:400 15px/1.2 var(--dot);text-align:left;transition:border-color .2s,background .2s}
-.cmd__tabs button small{display:block;font:400 10px/1.4 var(--sans);color:var(--muted)}
-.cmd__tabs button::before{content:"▶";position:absolute;left:5px;top:12px;font-size:10px;opacity:0}
-.cmd__tabs button:hover::before,.cmd__tabs button[aria-selected="true"]::before{opacity:1}
-.cmd__tabs button[aria-selected="true"]{border-color:var(--paper);background:rgba(255,255,255,.1)}
-.cmd__tabs button.is-done::after{content:"✓";position:absolute;right:6px;top:6px;font:700 11px/1 var(--mono);color:var(--muted)}
-.cmd__panel{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
-.cmd__panel[hidden]{display:none}
-.cmd__panel li{font:400 14px/1.5 var(--dot);padding:4px 0 4px 16px;position:relative;animation:pop .35s var(--pop) both}
-.cmd__panel li::before{content:"・";position:absolute;left:0}
-.cmd__panel li:nth-child(2){animation-delay:.04s}.cmd__panel li:nth-child(3){animation-delay:.08s}.cmd__panel li:nth-child(4){animation-delay:.12s}.cmd__panel li:nth-child(5){animation-delay:.16s}.cmd__panel li:nth-child(6){animation-delay:.2s}
-.svc__etc{margin-top:16px;font:400 13px/1.6 var(--dot);color:var(--ink-60);text-align:right}
-
-/* ---------- 進め方（クエスト） ---------- */
-.quest{position:relative;margin-top:28px;display:grid;gap:14px}
-.quest::before{content:"";position:absolute;left:23px;top:20px;bottom:20px;border-left:2px dashed var(--muted)}
-.q{position:relative;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
-.q__no{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);font:700 14px/1 var(--mono);transition:background .4s,color .4s,transform .4s var(--pop)}
-.q.is-clear .q__no{background:var(--core);color:var(--paper);border-color:var(--core);transform:rotate(-6deg)}
-.q__card{position:relative;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
-.q__tag{font:700 11px/1.6 var(--mono);letter-spacing:.14em;color:var(--core)}
-.q__ttl{font:900 17px/1.4 var(--sans)}
-.q__txt{margin-top:4px;font-size:13px;line-height:1.75}
-.q__stamp{position:absolute;right:10px;top:10px;padding:2px 8px;border:2px solid var(--core);border-radius:4px;color:var(--core);font:700 11px/1.4 var(--mono);letter-spacing:.12em;transform:rotate(8deg) scale(2);opacity:0;transition:.35s var(--pop)}
-.q.is-clear .q__stamp{opacity:1;transform:rotate(8deg) scale(1)}
-.q--goal .q__card{background:var(--core);border-color:var(--core);color:var(--paper)}
-.q--goal .q__tag{color:var(--paper)}
-.q--goal .q__stamp{border-color:var(--paper);color:var(--paper)}
-.goal__art{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:10px}
-.goal__art img{width:110px}
-.goal__art img:last-child{width:120px;animation:bob 1.6s ease-in-out infinite}
-
-/* ---------- 締め ---------- */
-.close{padding-bottom:0;text-align:center}
-.close .bars{align-items:center}
-.close .bars .b--plain{color:var(--paper)}
-.close__p{margin-top:18px;font-size:14px;color:rgba(255,255,255,.86)}
-.choice{margin:28px auto 0;max-width:360px;text-align:left;padding:18px 16px 12px}
-.choice__q{font-size:16px;line-height:1.7;min-height:3.4em}
-.choice__btns{display:grid;gap:4px;margin-top:8px}
-.choice__btns button,.choice__btns a{display:flex;gap:10px;align-items:center;padding:8px 4px;font:400 18px/1.3 var(--dot);text-align:left}
-.choice__btns button::before,.choice__btns a::before{content:"▶";font-size:12px;opacity:0}
-.choice__btns :is(button,a):hover::before,.choice__btns :is(button,a):focus-visible::before{opacity:1;animation:blink 1s steps(2) infinite}
-.choice__btns :focus-visible{outline:0}
-.close__cta{margin-top:28px;opacity:.35;pointer-events:none;transition:opacity .4s}
-.close__cta.is-on{opacity:1;pointer-events:auto}
-.close__art{position:relative;margin:36px -20px 0}
-@media (min-width:768px){.close__art{margin:36px auto 0;max-width:620px}}
-.close .status{margin:28px auto 0;width:auto;max-width:360px}
-.close__art::before{content:"";position:absolute;left:50%;top:40%;width:340px;height:340px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
-.close__art img{position:relative}
-
-.ft{padding:28px max(20px,calc((100% - 720px) / 2)) calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--muted);border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;font:400 12px/1 var(--mono)}
-.ft img{width:110px}
-
-/* ---------- レベルアップの演出 ---------- */
-.fx{position:fixed;inset:0;z-index:90;pointer-events:none}
-/* v003：画面を覆わず、右上（スマホは上）の隅に出す */
-.lvup{position:fixed;z-index:91;top:76px;right:16px;width:300px;padding:14px 16px 14px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(calc(100% + 32px));transition:transform .45s var(--pop),opacity .3s,visibility .45s}
-.lvup.is-on{opacity:1;visibility:visible;transform:none}
-.lvup__rays{position:absolute;right:-60px;top:-90px;width:240px;height:240px;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 8deg,transparent 8deg 22deg);border-radius:50%;mask:radial-gradient(circle,#000 15%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 15%,transparent 70%)}
-.lvup.is-on .lvup__rays{animation:spin 8s linear infinite}
-.lvup__box{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
-.lvup__t{grid-row:span 2;font:900 italic 30px/1 var(--en);letter-spacing:-.02em;color:var(--paper);text-shadow:2px 2px 0 var(--core)}
-.lvup.is-on .lvup__t{animation:lvt .7s var(--pop) both}
-@keyframes lvt{0%{transform:scale(1.8);opacity:0}60%{transform:scale(.94);opacity:1}100%{transform:none}}
-.lvup__s{font:400 16px/1.2 var(--dot);color:var(--muted)}
-.lvup__s b{font-weight:400;color:var(--paper)}
-.lvup__m{grid-column:1/-1;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.25);font-size:14px;line-height:1.5}
-.lvup.is-on .lvup__s,.lvup.is-on .lvup__m{animation:pop .45s var(--pop) .25s both}
-.lvup__bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--paper);transform-origin:left}
-.lvup.is-on .lvup__bar{animation:lvbar 2.6s linear both}
-@keyframes lvbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@media (max-width:1079px){.lvup{left:12px;right:12px;top:calc(68px + env(safe-area-inset-top));width:auto;transform:translateY(calc(-100% - 24px))}}
-.expfloat{position:fixed;z-index:92;font:400 16px/1 var(--dot);color:var(--core);text-shadow:1px 1px 0 var(--paper),-1px -1px 0 var(--paper);pointer-events:none;animation:expf 1.2s var(--ease) forwards}
-@keyframes expf{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
-.toast{position:fixed;z-index:92;left:50%;bottom:84px;translate:-50% 0;width:min(380px,calc(100% - 24px));font-size:15px;opacity:0;transform:translateY(16px);transition:.35s var(--ease);pointer-events:none}
-.toast.is-on{opacity:1;transform:none}
-
-/* =================== v009 =================== */
-/* 節ごとの面：前の節の色の上に、自分の色が広がって出る（--p） */
-.lp .sec{background:var(--prev,var(--paper));isolation:isolate}
-.sec::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg,var(--paper));clip-path:inset(0 calc((1 - var(--p,1)) * 5%) round calc((1 - var(--p,1)) * 44px))}
-#about{--prev:var(--paper);--bg:var(--tint-c)}
-#update{--prev:var(--tint-c);--bg:radial-gradient(ellipse 70% 30% at 50% 0%,rgba(255,255,255,.07),transparent 70%) var(--ink)}
-#service{--prev:var(--ink);--bg:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,255,255,.14),transparent 70%) var(--core)}
-#business{--prev:var(--core);--bg:var(--tint-k)}
-#flow{--prev:var(--tint-k);--bg:var(--paper)}
-#contact{--prev:var(--paper);--bg:radial-gradient(ellipse 70% 30% at 50% 0%,rgba(255,255,255,.07),transparent 70%) var(--ink)}
-/* 章の区切りは、前の節の色で閉じる */
-.chap{position:relative;background:var(--cb,var(--paper));color:var(--ct,var(--ink))}
-.chap--c{--cb:var(--tint-c)}
-.chap--k{--cb:var(--tint-k)}
-.chap--d{--cb:var(--ink);--ct:var(--paper);--run:var(--paper)}
-.chap--g{--cb:var(--core);--ct:var(--paper);--run:var(--paper)}
-.chap--d .chap__line,.chap--g .chap__line{background:rgba(255,255,255,.3)}
-.chap--d .chap__t b{color:var(--muted)}
-.chap--g .chap__t b{color:rgba(255,255,255,.75)}
-.chap--d .chap__t img,.chap--g .chap__t img{filter:brightness(0) invert(1)}
-
-/* 見出し：1字ずつ、ぼかしから */
-.h2.rv{opacity:1;transform:none}
-.h2 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px);transition:opacity .5s var(--ease),transform .6s var(--pop),filter .5s var(--ease);transition-delay:calc(var(--i) * 30ms)}
-.h2.is-in .ch{opacity:1;transform:none;filter:none}
-.bars .ch{filter:blur(4px);transition-property:opacity,transform,filter}
-.is-in .bars .ch,.bars.is-in .ch{filter:none}
-/* 小見出し：字間が締まり、印が弾み、線が伸びる */
-.rv.eyebrow,.rv .eyebrow{letter-spacing:.6em;transition:letter-spacing 1s var(--ease),opacity .6s var(--ease)}
-.rv.eyebrow.is-in,.rv.is-in .eyebrow{letter-spacing:.2em}
-.eyebrow::after{content:"";width:28px;height:2px;background:currentColor;opacity:.6;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .35s}
-.is-in.eyebrow::after,.is-in .eyebrow::after{transform:none}
-.rv.eyebrow::before,.rv .eyebrow::before{transform:scale(0);transition:transform .5s var(--pop) .15s}
-.rv.eyebrow.is-in::before,.rv.is-in .eyebrow::before{transform:none}
-
-/* スクロールで進む図解（sticky の舞台） */
-/* v010：舞台は内容の高さで sticky（top は JS で画面の中央寄せ）。後ろの .story__run が進む距離 */
-.story{--vu:min(1vh,11px);position:relative;margin:24px calc(50% - min(540px,50vw - 20px)) 0}
-@supports (height:1svh){.story{--vu:min(1svh,11px)}}
-.story__run{height:calc(var(--sh,170) * var(--vu))}
-.story--upd{--sh:190}
-@media (max-width:767px){.story{--sh:150}.story--upd{--sh:170}}
-.story__stage{position:sticky;top:var(--st,72px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 0;z-index:1}
-.steps{display:flex;gap:6px}
-.step{flex:1;min-width:0;padding-top:7px;border-top:3px solid rgba(43,40,37,.12);font:700 10px/1.3 var(--mono);letter-spacing:.1em;color:var(--ink-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .4s,color .4s}
-.step.is-on{border-color:var(--core);color:var(--core)}
-.grid-d .step{border-color:rgba(255,255,255,.16);color:var(--muted)}
-.grid-d .step.is-on{border-color:var(--paper);color:var(--paper)}
-.step.is-lock::after{content:" ・LOCK"}
-.step.is-on.is-lock::after{content:" ✓"}
-.story__body{display:grid;gap:14px;align-items:center}
-@media (min-width:900px){.story__body{grid-template-columns:1.5fr 1fr;gap:40px}}
-.story__fig{position:relative;display:grid}
-.story__fig>*{grid-area:1/1}
-.story__fig svg{display:block;width:100%;height:auto;max-height:calc(58 * var(--vu))}
-.caps{display:grid}
-.caps>*{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
-.caps>.is-cur{opacity:1;transform:none;pointer-events:auto}
-.cap__no{font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--core)}
-.cap__en{margin-top:8px;font:900 italic 28px/1.1 var(--en)}
-.cap__ja{margin-top:4px;font:700 15px/1.5 var(--sans);color:var(--core)}
-.cap__p{margin-top:6px;font-size:14px;line-height:1.8}
-.cap--fin .cap__en{font-style:normal;letter-spacing:-.01em}
-/* About：inforkus の図 */
-.brand .b-dot{fill:var(--core)}
-.brand .b-lens{fill:none;stroke:var(--core);stroke-width:2;stroke-dasharray:6 8}
-.brand .b-br{fill:none;stroke:var(--core);stroke-width:3;stroke-linecap:round}
-.brand .b-br.b-br2{stroke-width:2}
-.brand .b-tip{fill:var(--paper);stroke:var(--core);stroke-width:2.5}
-.brand .b-pulse{fill:var(--core)}
-.brand .b-halo{fill:var(--core)}
-.brand .b-core{fill:var(--core)}
-.brand .b-word text{font:700 56px var(--mono);fill:var(--ink)}
-.brand .b-brk{fill:none;stroke:var(--core);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.brand .b-word .b-lab{font:800 21px var(--en);fill:var(--core)}
-.brand .b-word .b-sub{font:500 16px var(--sans);fill:var(--ink-60)}
-/* Update：三つの軸の図 */
-.ufig{opacity:0;transition:opacity .5s var(--ease)}
-.ufig.is-cur{opacity:1}
-.ufig .ln{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.ufig .lm{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 6}
-.ufig .tx{font:400 19px var(--dot);fill:var(--muted)}
-.ufig .tw{font:400 19px var(--dot);fill:var(--paper)}
-.ufig .fl{fill:var(--paper)}
-.ufig .fc{fill:var(--core);stroke:var(--paper);stroke-width:2.5}
-.ufig .cone{fill:rgba(255,255,255,.08);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 5}
-.ufig .sq{fill:var(--ink);stroke:var(--paper);stroke-width:2;transition:fill .25s}
-.ufig .sq.is-lit{fill:var(--paper)}
-.story .node{transform:none;padding:16px 16px 14px}
-.story .node::before{display:none}
-.story .node.is-on{transform:none}
-
-/* バトル：コマンドの図 */
-.cmd__panel{grid-template-columns:1fr;gap:12px}
-@media (min-width:640px){.cmd__panel{grid-template-columns:minmax(0,290px) 1fr;align-items:start}}
-.cmd__list{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-content:start}
-.cmdfig{padding:8px 10px 10px;border:1.5px dashed rgba(255,255,255,.28);border-radius:8px}
-.cmdfig svg{display:block;width:100%;height:auto}
-.cmdfig figcaption{margin-top:6px;font:400 12px/1.6 var(--sans);color:rgba(255,255,255,.86)}
-.cf *{transform-box:fill-box;transform-origin:center}
-.cf .ln{fill:none;stroke:var(--paper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cf .bx{fill:var(--ink);stroke:var(--paper);stroke-width:2}
-.cf .bc{fill:var(--core);stroke:var(--paper);stroke-width:2}
-.cf .fl{fill:var(--paper)}
-.cf .mu{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4}
-.cf .tx{font:400 12px var(--dot);fill:var(--paper)}
-.cf .tm{font:400 11px var(--dot);fill:var(--muted)}
-.cf-a .w{animation:cfSort .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + .1s)}
-@keyframes cfSort{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
-.cf .dr{stroke-dasharray:1;animation:cfDraw .5s var(--ease) both;animation-delay:calc(1s + var(--d,0) * 110ms)}
-@keyframes cfDraw{from{stroke-dashoffset:1}}
-.cf-b .tg{opacity:0;stroke-dasharray:1;animation:cfUn 1.4s var(--ease) both}
-@keyframes cfUn{0%,30%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-1}}
-.cf .pop{animation:cfPop .5s var(--pop) both;animation-delay:calc(.9s + var(--d,0) * 130ms)}
-@keyframes cfPop{from{opacity:0;transform:scale(.4)}}
-.cf-c .pk{opacity:0;animation:cfSend .9s var(--ease) both;animation-delay:calc(.3s + var(--d,0) * 170ms)}
-@keyframes cfSend{0%{opacity:1;transform:translate(var(--x),var(--y)) scale(.8)}85%{opacity:1}100%{opacity:0;transform:none}}
-.cf-c .src{animation:cfPulse .8s ease-in-out .1s 2}
-@keyframes cfPulse{50%{transform:scale(1.12)}}
-
-/* 事業内容：ジョブを選ぶ画面 */
-/* v010：PC（900px〜）は左に縦リスト・右に詳細の窓。スマホは押したカードの直下に窓が開く */
-.biz{margin-top:28px}
-.jobs{display:grid;gap:14px}
-@media (min-width:900px){.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start;margin-inline:calc(50% - min(540px,50vw - 20px))}}
-.only-pc{display:none}
-@media (min-width:900px){.only-pc{display:inline}.only-sp{display:none}}
-.job{position:relative;display:grid;grid-template-columns:76px 1fr;gap:4px 14px;align-content:start;padding:16px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);text-align:left;transition:transform .25s var(--pop),box-shadow .25s,border-color .25s,opacity .6s var(--ease)}
-.job:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--ink)}
-.job[aria-expanded="true"]{border-color:var(--core);box-shadow:4px 4px 0 var(--core)}
-.job:focus-visible{outline:3px solid var(--core);outline-offset:3px}
-.job.rv:not(.is-in){transform:translateY(18px)}
-.job__no{grid-column:1/-1;font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--core)}
-.job__ic{grid-row:2/span 3;display:grid;place-items:center;width:76px;height:76px;border-radius:12px;background:var(--tint-c)}
-.job__ic svg{width:58px;height:58px;overflow:visible}
-.job__name{font:900 16px/1.4 var(--sans)}
-.job__p{font-size:13px;line-height:1.7}
-.job__tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.job__tags i{padding:4px 6px;border-radius:4px;background:var(--tint-k);color:var(--ink-60);font:700 10px/1 var(--mono);font-style:normal}
-.job__sel{position:absolute;top:12px;right:12px;padding:4px 7px;border-radius:4px;background:var(--core);color:var(--paper);font:400 11px/1 var(--dot);opacity:0;transform:scale(.6);transition:.3s var(--pop)}
-.job[aria-expanded="true"] .job__sel{opacity:1;transform:none}
-.job__sel b{font-weight:400}
-@media (max-width:899px){
-  .job__sel{opacity:1;transform:none;background:var(--tint-c);color:var(--core)}
-  .job__chev{display:inline-block;transition:transform .3s var(--ease)}
-  .job[aria-expanded="true"] .job__sel{background:var(--core);color:var(--paper)}
-  .job[aria-expanded="true"] .job__chev{transform:rotate(180deg)}
-}
-@media (min-width:900px){
-  .job{grid-template-columns:64px 1fr;padding:14px 16px;cursor:pointer}
-  .job__ic{width:64px;height:64px}
-  .job__ic svg{width:48px;height:48px}
-  .job:hover{transform:translateX(4px);box-shadow:6px 4px 0 var(--ink)}
-  .job[aria-expanded="true"]{transform:translateX(10px)}
-  .job[aria-expanded="true"]::after{content:"";position:absolute;right:-22px;top:50%;width:14px;height:20px;translate:0 -50%;background:var(--core);clip-path:polygon(0 0,100% 50%,0 100%)}
-}
-.ji *{transform-box:fill-box;transform-origin:center}
-.ji .s{fill:none;stroke:var(--core);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ji .f{fill:var(--core)}
-.ji .w{fill:var(--paper)}
-.ji .play{animation:jiPulse 2.2s ease-in-out infinite}
-@keyframes jiPulse{50%{transform:scale(1.18)}}
-.ji .up{animation:jiUp 2.6s ease-out infinite;animation-delay:calc(var(--d,0) * .8s)}
-@keyframes jiUp{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-.ji .flash{opacity:0;animation:jiFlash 3.2s ease-out infinite}
-@keyframes jiFlash{0%,82%{opacity:0}86%{opacity:.9}100%{opacity:0}}
-.ji .spin{animation:spin 6s linear infinite}
-.ji .blink{animation:jiBlink 1.8s ease-in-out infinite;animation-delay:calc(var(--d,0) * .3s)}
-@keyframes jiBlink{0%,100%{opacity:.25}40%{opacity:1}}
-.ji .cell{animation:jiCell 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0) * .18s)}
-@keyframes jiCell{0%,8%{opacity:.15}28%,78%{opacity:1}100%{opacity:.15}}
-.jobinfo{padding:22px 16px 14px}
-.jobinfo[hidden]{display:none}
-@media (max-width:899px){.jobinfo{margin:-4px 0 6px;animation:jobOpen .35s var(--ease) both}.jobinfo .jobinfo__hd,.jobinfo .jobinfo__tags{display:none}.jobinfo .jobinfo__t{margin-top:0}}
-@media (min-width:900px){.jobinfo{position:sticky;top:96px;padding:26px 24px 22px}}
-@keyframes jobOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.jobinfo__in.is-sw{animation:jobSw .4s var(--ease) both}
-@keyframes jobSw{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.jobinfo__hd{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.25)}
-.jobinfo__ic{display:grid;place-items:center;width:84px;height:84px;border-radius:12px;background:var(--paper)}
-.jobinfo__ic svg{width:62px;height:62px;overflow:visible}
-.jobinfo__name{font:400 22px/1.4 var(--dot)}
-.jobinfo__p{margin-top:4px;font:400 14px/1.75 var(--sans);color:rgba(255,255,255,.86)}
-.jobinfo__t{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
-.jobinfo__t::before{content:"▶ ";font-size:10px;color:var(--paper)}
-.jobinfo ul{display:grid;grid-template-columns:1fr;gap:4px 12px;margin-top:6px}
-@media (min-width:480px){.jobinfo ul{grid-template-columns:1fr 1fr}}
-.jobinfo__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.jobinfo__tags i{padding:4px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.86);font:700 11px/1 var(--mono);font-style:normal}
-.jobinfo li{position:relative;padding-left:16px;font:400 14px/1.6 var(--dot);animation:pop .35s var(--pop) both;animation-delay:calc(var(--i) * 40ms)}
-.jobinfo li::before{content:"・";position:absolute;left:0}
-.media{display:grid;gap:28px;margin-top:40px}
-.media[hidden],.vids[hidden],.sns[hidden],.insta[hidden]{display:none}
-.media__lead{font:900 clamp(20px,2.4vw,26px)/1.5 var(--sans)}
-.insta__list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-@media (min-width:640px){.insta__list{grid-template-columns:repeat(6,1fr)}}
-.igc{position:relative;display:block;aspect-ratio:1;overflow:hidden;border:2px solid var(--ink);border-radius:10px;background:var(--tint-c)}
-.igc img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
-.igc:hover img{transform:scale(1.06)}
-.media__ttl{font:800 22px/1.2 var(--en)}
-.media__ttl small{margin-left:10px;font:500 12px/1 var(--sans);color:var(--ink-60)}
-.vids__list{display:grid;gap:14px;margin-top:12px}
-@media (min-width:640px){.vids__list{grid-template-columns:repeat(2,1fr)}}
-.vid{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
-.vid__btn{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
-.vid__btn img{width:100%;height:100%;object-fit:cover}
-.vid__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:60px;height:42px;translate:-50% -50%;border-radius:12px;background:rgba(43,40,37,.82);transition:transform .2s var(--pop)}
-.vid__play::before{content:"";margin-left:4px;border-left:16px solid var(--paper);border-top:10px solid transparent;border-bottom:10px solid transparent}
-.vid__btn:hover .vid__play{transform:scale(1.12)}
-.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.vid__t{padding:10px 12px;font:700 13px/1.5 var(--sans)}
-.sns__list{display:grid;gap:10px;margin-top:12px}
-@media (min-width:640px){.sns__list{grid-template-columns:repeat(3,1fr)}}
-.snsc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .2s var(--pop)}
-.snsc:hover{transform:translateY(-2px)}
-.snsc svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.snsc b{display:block;font:800 15px/1.2 var(--en)}
-.snsc small{font:500 12px/1.4 var(--sans);color:var(--ink-60)}
-
-/* 進め方：灯りが進む道 */
-.road{position:relative;margin-top:28px}
-.road .quest{margin-top:0}
-.road .quest::before{display:none}
-.road .q{grid-template-columns:56px 1fr}
-.road .q__no{margin-left:4px}
-.road__svg{position:absolute;left:0;top:0;width:56px;overflow:visible;pointer-events:none}
-.road__base{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 6}
-.road__side{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;opacity:.7;transition:stroke .5s,opacity .5s}
-.road__side.is-on{stroke:var(--core);opacity:1}
-.road__lit{fill:none;stroke:var(--core);stroke-width:4;stroke-linecap:round}
-.road__lab{font:700 8px var(--mono);letter-spacing:.08em;fill:var(--core)}
-.road__torch{position:absolute;left:0;top:0;z-index:0;width:36px;height:auto;translate:-50% -55%;pointer-events:none;filter:drop-shadow(0 0 8px rgba(28,96,71,.35))}
-.road__torch::before{content:""}
-.q__no{transition:background .4s,color .4s,transform .4s var(--pop),box-shadow .4s}
-.q.is-clear .q__no{box-shadow:0 0 0 6px var(--core-10)}
-
-.ft{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
-.toast{bottom:104px}
-
-
-/* ===== v010：About（何をしているか・名前の由来・プロフィール） ===== */
-.does{display:grid;gap:14px;margin-top:28px;list-style:none;counter-reset:none}
-@media (min-width:900px){.does{grid-template-columns:repeat(3,1fr);gap:28px;margin-inline:calc(50% - min(540px,50vw - 20px))}}
-.do{position:relative;display:grid;grid-template-columns:96px 1fr;gap:2px 14px;align-content:start;padding:16px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);transition-delay:calc(var(--d,0) * 90ms)}
-.do__ic{grid-row:span 3;display:grid;place-items:center;height:76px;border-radius:10px;background:var(--tint-c)}
-.do__ic svg{width:78px;height:52px;overflow:visible}
-.do__no{font:700 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--core)}
-.do__no b{display:block;margin-top:2px;font:900 22px/1.25 var(--sans);letter-spacing:.02em;color:var(--ink)}
-.do__no small{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--core-10);font:700 11px/1.6 var(--sans);letter-spacing:.04em;color:var(--core)}
-.do__p{font-size:14px;line-height:1.7}
-.do__ex{margin-top:4px;padding-top:6px;border-top:1px dashed var(--muted);font:400 12px/1.6 var(--dot);color:var(--ink-60)}
-@media (min-width:900px){
-  .do{grid-template-columns:1fr;padding:18px 18px 16px}
-  .do__ic{grid-row:auto;height:92px;margin-bottom:8px}
-  .do:not(:last-child)::after{content:"";position:absolute;right:-24px;top:58px;width:20px;height:12px;background:var(--core);clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%)}
-}
-@media (max-width:899px){.do:not(:last-child)::after{content:"";position:absolute;left:62px;bottom:-14px;width:2px;height:12px;background:var(--core)}}
-/* 小さな図：整える＝ばらばらの箱が一列に／伝える＝絡まった線が図に／届ける＝一つから三つへ */
-.di .w{fill:var(--paper);stroke:var(--ink);stroke-width:2}
-.di .w.c,.di .f{fill:var(--core);stroke:none}
-.di .s{fill:none;stroke:var(--core);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.di-a .w{transform-box:fill-box;transform-origin:center;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .7s var(--pop) calc(.3s + var(--d) * .12s)}
-.di-a .ar{opacity:0;transition:opacity .4s .9s}
-.is-in .di-a .w{transform:none}
-.is-in .di-a .ar{opacity:1}
-.di-b .tg{stroke:var(--muted);stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s var(--ease) .4s,opacity .4s 1s}
-.di-b .nd{opacity:0;transform:translateY(6px);transition:opacity .5s .9s,transform .5s var(--pop) .9s}
-.is-in .di-b .tg{stroke-dashoffset:1;opacity:0}
-.is-in .di-b .nd{opacity:1;transform:none}
-.di-c .pk{opacity:0}
-.is-in .di-c .pk{animation:send 2.4s var(--ease) calc(.5s + var(--d) * .25s) infinite}
-@keyframes send{0%{opacity:0;transform:translate(-34px,var(--y))}15%{opacity:1}70%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-.does__more{margin-top:14px;text-align:right;font-size:13px}
-.does__more a{color:var(--core);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.story--about{margin-top:56px}
-.origin{padding-top:18px;border-top:2px solid var(--ink)}
-.story__hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18);font:400 20px/1.4 var(--dot)}
-.story__hd span{font:700 13px/1 var(--mono);color:var(--muted)}
-.story__hd b{margin-left:4px;font-size:20px;color:var(--paper)}
-.origin__ttl{font:900 22px/1.3 var(--sans)}
-.origin__ttl::before{content:"? ";font:400 20px var(--dot);color:var(--core)}
-.origin__p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--ink-60)}
-.prof{margin-top:36px;padding:22px 18px 14px}
-.prof__hd{display:flex;gap:14px;align-items:center}
-.prof__name{font:900 italic 26px/1.1 var(--en);letter-spacing:-.01em}
-.prof__yomi{margin-top:4px;font-size:13px;color:var(--muted)}
-.prof__dl{display:grid;gap:0;margin-top:12px}
-.prof__dl div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:8px 0;border-top:1px dashed rgba(255,255,255,.22);font-size:15px;line-height:1.6}
-.prof__dl dt{color:var(--muted)}
-.prof__dl dt::before{content:"▶ ";font-size:10px;color:var(--paper)}
-@media (min-width:900px){.prof{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding:24px 24px 16px}.prof__dl{margin-top:0}}
-@media (min-width:900px){.cap__en{font-size:40px}.cap__ja{font-size:17px}.cap__p{font-size:16px}.story .node__p{font-size:14.5px}.origin__ttl{font-size:26px}}
-/* ===== v010：Update（日本語の見出し・効果の1行） ===== */
-.node__ja{margin-top:10px;font:900 24px/1.35 var(--sans);letter-spacing:.02em}
-.node__ja+.node__en{margin-top:2px;font:800 italic 14px/1.2 var(--en);color:var(--muted)}
-.node__fx{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);border-left:3px solid var(--paper);font-size:14px;line-height:1.6}
-.node__fx b{display:block;font:400 12px/1.5 var(--dot);color:var(--muted)}
-.node.is-on .node__fx{border-color:var(--core);background:rgba(28,96,71,.35)}
-/* ===== v010：ご相談フォーム（RPG の窓） ===== */
-.qform{margin:44px auto 0;max-width:600px;padding:28px 18px 20px;text-align:left;scroll-margin-top:80px}
-.qform__h{font:400 22px/1.4 var(--dot)}
-.qform__lead{margin-top:6px;font:400 14px/1.75 var(--sans);color:rgba(255,255,255,.86)}
-.qf{margin-top:18px;border:0;min-width:0}
-.qf__lb{display:block;padding:0;font:400 16px/1.5 var(--dot)}
-.qf__lb em{margin-left:6px;padding:1px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.4);font:400 11px/1.4 var(--dot);font-style:normal;color:var(--muted);vertical-align:2px}
-.qf__in{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--paper);border-radius:8px;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);transition:box-shadow .2s}
-.qf__in::placeholder{color:var(--muted)}
-.qf__in:focus{outline:0;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--core)}
-textarea.qf__in{resize:vertical;min-height:150px}
-.qf__in[aria-invalid="true"]{border-style:dashed;border-color:var(--muted);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--paper)}
-.qf__err{min-height:0;margin-top:4px;font:400 13px/1.5 var(--dot);color:var(--paper)}
-.qf__err:not(:empty)::before{content:"✕ "}
-.qf__opts{display:grid;gap:6px;margin-top:6px}
-@media (min-width:640px){.qf__opts{grid-template-columns:1fr 1fr}}
-.qf__opt{position:relative;display:flex;align-items:center;gap:8px;padding:9px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;font:400 16px/1.4 var(--dot);cursor:pointer;transition:border-color .2s,background .2s}
-.qf__opt:hover{border-color:rgba(255,255,255,.5)}
-.qf__opt input{position:absolute;opacity:0;width:1px;height:1px}
-.qf__opt span::before{content:"▶";display:inline-block;width:1.2em;font-size:12px;opacity:0}
-.qf__opt:hover span::before{opacity:.5}
-.qf__opt input:checked+span{color:var(--paper)}
-.qf__opt input:checked+span::before{opacity:1;animation:blink 1s steps(2) infinite}
-.qf__opt input:focus-visible+span{outline:2px solid var(--paper);outline-offset:4px;border-radius:2px}
-.qf__opt:has(input:checked){background:rgba(255,255,255,.1);border-color:var(--paper)}
-fieldset.qf[aria-invalid="true"] .qf__opts{outline:2px dashed var(--muted);outline-offset:4px;border-radius:6px}
-.qform__pv{margin-top:18px;font:400 12px/1.7 var(--sans);color:var(--muted)}
-.qform__send{display:flex;width:100%;margin-top:12px}
-.qform__send:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.qform__send:disabled::after{display:none}
-.qform__note{margin-top:10px;min-height:1.5em;font:400 13px/1.5 var(--dot);text-align:center;color:var(--muted)}
-.qdone{margin:44px auto 0;max-width:600px;padding:30px 20px 22px;text-align:center;outline:0;animation:pop .5s var(--pop) both}
-.qdone[hidden]{display:none}
-.qdone__t{font:400 clamp(18px,5vw,24px)/1.5 var(--dot);min-height:1.5em;white-space:nowrap}
-.qdone__p{margin-top:8px;font:400 14px/1.8 var(--sans);color:rgba(255,255,255,.86)}
-.close{padding-bottom:64px}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .bars .b{opacity:1;transform:none}
-  .stat__ic path{stroke-dashoffset:0}
-  html{scroll-behavior:auto}
-  /* v009：動きを止め、完成した形で出す */
-  .h2 .ch,.bars .ch{opacity:1;transform:none;filter:none}
-  .en{opacity:1;transform:none;filter:none;letter-spacing:-.03em;-webkit-mask-image:none;mask-image:none}
-  .rv.eyebrow,.rv .eyebrow{letter-spacing:.2em}
-  .eyebrow::after,.rv.eyebrow::before,.rv .eyebrow::before{transform:none}
-  .sec::before{clip-path:none}
-  .chap__line,.chap__t,.car[data-sp],.close__art img{transform:none;opacity:1}
-  .story__run{display:none}
-  .story__stage{position:relative;top:auto;height:auto;padding:0}
-  .di-a .w,.di-b .nd{transform:none}.di-a .ar,.di-b .nd{opacity:1}.di-b .tg{opacity:0}
-  .story__fig,.caps{gap:16px}
-  .story__fig>*,.caps>*{grid-area:auto;opacity:1;transform:none}
-  .seek__tip,.seek__rail,.seek__thumb{transition:none}
-}
-</style>
+<!-- 書体は3つ：本文と見出し＝Zen Kaku Gothic New／英字と数字＝Figtree／遊びの短い表示＝DotGothic16 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Figtree:ital,wght@0,600;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="assets/works/MeTJfGFATDo.webp" fetchpriority="high">
+<script src="assets/figs/figs.js" defer></script>
+<script src="assets/site.js" defer></script>
 </head>
-<body class="is-locked">
+<body>
+<a class="skip" href="#works">本文へ進む</a>
 
-<!-- ===== はじめる画面 ===== -->
-<div class="start grid-d" id="start" role="dialog" aria-modal="true" aria-label="はじめる">
-  <div class="start__in">
-    <img class="start__logo" src="assets/inforkus-logo-full-white.svg" alt="inforkus あたらしい視点で、つながる知識。" width="220" height="57">
-    <img class="start__torch" src="assets/torch_TC07.webp" alt="" width="150" height="171">
-    <p class="start__press">PRESS START</p>
-    <div class="win start__menu">
-      <span class="win__ttl">MENU</span>
-      <button type="button" data-start="on">音ありで はじめる<small>BGM「これもレベルアップ」と効果音が小さな音で流れます</small></button>
-      <button type="button" data-start="off">音なしで はじめる<small>あとから画面のボタンで音をつけられます</small></button>
+<!-- ===== 上の帯：ロゴ・案内・Lv と音（畳める1つの部品）・相談・メニュー ===== -->
+<header class="hd" id="hd">
+  <a class="hd__logo" href="#top" aria-label="inforkus 先頭へ"><img src="assets/inforkus-logo-full-color.svg" alt="inforkus" width="124" height="32"></a>
+  <nav class="hd__nav" aria-label="ページ内の案内">
+    <a href="#works">作品</a>
+    <a href="#service">できること</a>
+    <a href="#origin">名前と考え方</a>
+    <a href="#flow">進め方</a>
+  </nav>
+  <div class="hd__tools">
+    <button class="lvp" id="lvBtn" type="button" aria-expanded="false" aria-controls="lvPanel" aria-label="レベルと音の設定を開く">
+      <span class="lvp__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="lvp__lv">Lv.<b class="js-lv">1</b></span>
+    </button>
+    <a class="btn btn--cta hd__cta" href="#contact">相談する</a>
+    <button class="hd__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span><span></span></button>
+  </div>
+  <span class="hd__exp" aria-hidden="true"><i class="js-exp"></i></span>
+  <!-- レベルアップの知らせ：上の帯の中だけに出る（本文を隠さない・押すのを妨げない） -->
+  <div class="lvup" id="lvup" aria-hidden="true">
+    <span class="lvup__rays"></span>
+    <p class="lvup__t" id="lvupT">LEVEL UP!</p>
+    <p class="lvup__s">Lv.<b id="lvFrom">1</b><i>▶</i>Lv.<b id="lvTo">2</b></p>
+    <p class="lvup__m" id="lvMsg">新しい見方 を おぼえた！</p>
+  </div>
+</header>
+<p class="sr" id="lvLive" aria-live="polite"></p>
+
+<!-- Lv と BGM の小窓（上の Lv のボタンで開く） -->
+<div class="lvpanel" id="lvPanel" role="dialog" aria-label="レベルと音" tabindex="-1" hidden>
+  <div class="lvpanel__sec">
+    <p class="lvpanel__ttl">いまのレベル</p>
+    <p class="lvpanel__num">Lv.<b class="js-lv">1</b></p>
+    <div class="bar"><i class="js-exp"></i></div>
+    <p class="lvpanel__exp">EXP <span class="js-expn">0</span> / <span class="js-expmax">100</span></p>
+    <p class="lvpanel__hint">読み進めたり、試したりすると経験値がたまります。</p>
+    <ul class="lvpanel__sk js-skills" aria-label="おぼえたこと"><li class="none">おぼえたことは、まだありません</li></ul>
+  </div>
+  <div class="lvpanel__sec">
+    <p class="lvpanel__ttl">BGM</p>
+    <div class="np">
+      <button class="pp js-snd" type="button" aria-pressed="false" aria-label="BGM を再生"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg></button>
+      <div class="np__main">
+        <p class="np__t">これもレベルアップ</p>
+        <div class="seek" id="seek" role="slider" tabindex="0" aria-label="BGM の再生位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+          <div class="seek__rail"><i class="seek__fill"></i></div>
+          <span class="seek__thumb"></span>
+          <span class="seek__tip" id="seekTip">0:00</span>
+        </div>
+        <p class="np__time"><span id="tCur">0:00</span><span id="tDur">-:--</span></p>
+      </div>
+    </div>
+    <p class="lvpanel__ttl lvpanel__ttl--se">効果音</p>
+    <div class="seg" id="seSeg" role="group" aria-label="効果音の大きさ">
+      <button type="button" data-se="0" aria-pressed="false">なし</button>
+      <button type="button" data-se="1" aria-pressed="true">小</button>
+      <button type="button" data-se="2" aria-pressed="false">中</button>
+      <button type="button" data-se="3" aria-pressed="false">大</button>
     </div>
   </div>
 </div>
-<div class="start__flash" id="flash"></div>
 
-<canvas class="fx" id="fx" aria-hidden="true"></canvas>
-<div class="win lvup" id="lvup" aria-live="polite">
-  <div class="lvup__rays"></div>
-  <div class="lvup__box">
-    <p class="lvup__t">LEVEL UP!</p>
-    <p class="lvup__s">Lv.<b id="lvFrom">1</b> ▶ Lv.<b id="lvTo">2</b></p>
-    <p class="lvup__m" id="lvMsg">新しい見方 を おぼえた！</p>
-  </div>
-  <span class="lvup__bar"></span>
-</div>
-<div class="win toast" id="toast" role="status"></div>
-
-<header class="hd" id="hd">
-  <a class="hd__logo" href="#top" aria-label="inforkus トップへ"><img src="assets/inforkus-logo-full-color.svg" alt="inforkus" width="120" height="31"></a>
-  <nav class="hd__nav" aria-label="ページ内の案内">
-    <a href="#about">About<small>inforkus とは</small></a>
-    <a href="#update">Update<small>考え方</small></a>
-    <a href="#service">Service<small>できること</small></a>
-    <a href="#business">Business<small>事業内容</small></a>
-    <a href="#flow">Flow<small>進め方</small></a>
-  </nav>
-  <a class="hd__cta" href="#contact">相談する</a>
-  <button class="hd__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span><span></span><span></span></button>
-  <span class="hd__bar" id="hdBar" aria-hidden="true"></span>
-</header>
+<!-- メニュー -->
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu__bg" data-close></div>
   <nav class="menu__panel" aria-label="メニュー">
-    <p class="menu__ttl">MENU</p>
     <ol class="menu__list">
-      <li style="--i:0"><a href="#about"><b>01</b><span>About<small>inforkus とは</small></span></a></li>
-      <li style="--i:1"><a href="#update"><b>02</b><span>Update<small>考え方</small></span></a></li>
-      <li style="--i:2"><a href="#service"><b>03</b><span>Service<small>できること</small></span></a></li>
-      <li style="--i:3"><a href="#business"><b>04</b><span>Business<small>事業内容</small></span></a></li>
-      <li style="--i:4"><a href="#flow"><b>05</b><span>Flow<small>進め方</small></span></a></li>
-      <li style="--i:5"><a href="#contact"><b>06</b><span>Contact<small>ご相談</small></span></a></li>
+      <li style="--i:0"><a href="#works"><b>01</b><span>作品<small>作った動画</small></span></a></li>
+      <li style="--i:1"><a href="#service"><b>02</b><span>できること<small>整える・伝える・届ける</small></span></a></li>
+      <li style="--i:2"><a href="#origin"><b>03</b><span>名前と考え方<small>inforkus の由来</small></span></a></li>
+      <li style="--i:3"><a href="#flow"><b>04</b><span>進め方<small>ご相談から形になるまで</small></span></a></li>
+      <li style="--i:4"><a href="#people"><b>05</b><span>案内する3人<small>aoi・あかり・ふら</small></span></a></li>
+      <li style="--i:5"><a href="#contact"><b>06</b><span>相談する<small>ご相談フォーム</small></span></a></li>
     </ol>
-    <a class="menu__cta" href="#contact">相談する <span aria-hidden="true">→</span></a>
-    <p class="menu__note">焦点を合わせて核を見つけ、そこから広げて形にする。<br>業務の仕組みづくりと、伝わる図と動画の制作を、inforkus がひとつながりで引き受けます。</p>
+    <ul class="menu__sns" style="--i:6">
+      <li><a href="https://www.youtube.com/@inforkus_fla" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://x.com/inforkus" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
   </nav>
 </div>
-<div class="shell">
 
-  <!-- ===== 中央：本文 ===== -->
-  <main class="lp" id="top">
+<main id="main">
 
-    <section class="fv grid-w" id="fv">
-      <div class="fv__hd">
-        <span class="fv__ver">ver.<span id="ver">1.0.0</span></span>
-      </div>
-
-      <div class="win sys" aria-label="アップデートの表示">
-        <span class="win__ttl">SYSTEM</span>
-        <div class="term__line" id="t1"></div>
-        <div class="term__prog"><div class="bar"><i id="tbar"></i></div><span id="tpct">0%</span></div>
-        <div class="term__line ok" id="t2"></div>
-      </div>
-
-      <h1 class="fv__h bars rv">
-        <span class="b b--plain">見慣れたものに、</span>
-        <span class="b b--core">新しい見方を</span>
-        <span class="b">アップデート。</span>
+<!-- ===== 最初の画面（タイトル画面） ===== -->
+<section class="hero" id="top">
+  <div class="hero__in wrap">
+    <div class="hero__copy">
+      <p class="hero__eyebrow"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="30" height="24">図解・動画・しくみづくり</p>
+      <h1 class="hero__h" id="heroH">
+        <span class="ln" style="--i:0"><span>見慣れたものに、</span></span>
+        <span class="ln ln--key" id="heroKey"><span>新しい見方を</span></span>
+        <span class="ln" style="--i:2"><span>アップデート。</span></span>
       </h1>
-      <p class="fv__p rv">焦点を合わせて核を見つけ、そこから広げて形にする。業務の仕組みづくりと、伝わる図と動画の制作を、inforkus がひとつながりで引き受けます。</p>
-
-      <div class="fv__stage" aria-hidden="true">
-        <span class="fv__ring"></span>
-        <i class="spark" style="left:12%;top:22%"></i>
-        <i class="spark" style="right:14%;top:14%;animation-delay:.8s"></i>
-        <i class="spark" style="left:22%;top:62%;animation-delay:1.5s;color:var(--muted)"></i>
-        <i class="spark" style="right:8%;top:52%;animation-delay:2s"></i>
-        <img src="assets/hero_G01_v2.webp" alt="" width="1400" height="935">
+      <p class="hero__lead">わかりにくいことは、<span class="nb">見てわかる図と動画に。</span><span class="nb">手間のかかる作業は、</span><span class="nb">回るしくみに。</span><span class="nb">inforkus が</span><span class="nb">ひとつながりで引き受けます。</span></p>
+      <ul class="hero__cmds" aria-label="頼めること">
+        <li style="--i:0"><a href="#service" data-waza-go="0"><b>整える</b><span>業務のしくみ・<span class="nb">Excel・AI</span></span></a></li>
+        <li style="--i:1"><a href="#service" data-waza-go="1"><b>伝える</b><span>図解・動画・<span class="nb">撮影</span></span></a></li>
+        <li style="--i:2"><a href="#service" data-waza-go="2"><b>届ける</b><span>LP・メール・<span class="nb">SNS</span></span></a></li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn btn--cta btn--lg" href="#contact">相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        <a class="btn btn--line btn--lg" href="#works">作品を見る</a>
       </div>
+      <button class="sndsw js-snd" type="button" aria-pressed="false">
+        <span class="sndsw__sw" aria-hidden="true"><i></i></span>
+        <span class="sndsw__t">音ありで見る<small>BGM が小さく流れます</small></span>
+      </button>
+    </div>
 
-      <div class="win fv__msg">
-        <span class="face"><img src="assets/face_torch_TC90.webp" alt="" width="240" height="241"></span>
-        <div>
-          <p class="msg__name">トーチ</p>
-          <p class="msg__txt" id="heroMsg"></p>
+    <div class="hero__stage" id="heroStage">
+      <div class="hero__floor">
+        <span class="hero__arch" aria-hidden="true"></span>
+        <div class="demo" id="demo">
+          <div class="demo__frame" id="demoFrame">
+            <video class="demo__v" id="demoV" muted playsinline preload="none" poster="assets/works/MeTJfGFATDo.webp" aria-label="作った動画の見本（音なし・5秒）"></video>
+            <span class="demo__live" aria-hidden="true"><i></i>DEMO</span>
+            <a class="demo__play" id="demoPlay" href="https://youtu.be/MeTJfGFATDo" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13"/></svg>音つきで見る</a>
+          </div>
         </div>
-        <span class="msg__next" aria-hidden="true">▼</span>
+        <div class="guide guide--l hero__aoi" data-guide="aoi_03" data-wait>
+          <p class="guide__say"><b>aoi</b>いつもの物も、見方を変えると面白いんです。</p>
+          <span class="guide__body"><img src="assets/guide/aoi_03.webp" alt="動画を指さす aoi" width="320" height="480"></span>
+        </div>
+        <div class="guide guide--r hero__akari" data-guide="akari_01" data-wait>
+          <p class="guide__say"><b>あかり</b>画面を押すと、音つきで再生します。</p>
+          <span class="guide__body"><img src="assets/guide/akari_01.webp" alt="動画を手で示すあかり" width="320" height="480"></span>
+        </div>
       </div>
+      <p class="demo__cap"><span class="tag" id="demoTag">仕組みの図解</span><span id="demoT">冬のバチッは3,000ボルト。なのに、なぜ「痛っ」で済む？</span></p>
+      <div class="demo__dots" id="demoDots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <span class="af" id="af" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <p class="hero__scroll" aria-hidden="true">SCROLL<i></i><span>読むと 経験値がたまります</span></p>
+</section>
 
-      <div class="fv__cta">
-        <a class="btn btn--accent" href="#contact">冒険の相談をする <span aria-hidden="true">→</span></a>
-        <small>スクロールすると経験値がたまって、レベルアップします</small>
+<!-- ===== 作品 ===== -->
+<section class="sec sec--ink" id="works" data-exp="40" style="--prev:#fff;--bg:var(--ink)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Works</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>作った動画を、</span></span><span class="ln"><span>その場で。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">YouTube で公開している自作の動画です。<span class="nb">企画から投稿まで手がけています。</span></p>
+      <div class="guide guide--r works__aoi" data-guide="aoi_53">
+        <p class="guide__say"><b>aoi</b>気になる表紙を、押してみてください。</p>
+        <span class="guide__body"><img src="assets/guide/aoi_53.webp" alt="下の作品を指さす aoi" width="320" height="480" loading="lazy"></span>
       </div>
-    </section>
+    </header>
 
-    <div class="chap" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>01</b>inforkus とは</span><span class="chap__line"></span></div>
+    <div class="filt rv" data-rv id="filt" role="group" aria-label="分野で絞る">
+      <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+      <button type="button" data-cat="zukai" aria-pressed="false">仕組みの図解</button>
+      <button type="button" data-cat="camera" aria-pressed="false">カメラ</button>
+      <button type="button" data-cat="new" aria-pressed="false">新製品</button>
+      <button type="button" data-cat="ai" aria-pressed="false">AI</button>
+      <button type="button" data-cat="long" aria-pressed="false">長い動画</button>
+      <button type="button" data-cat="music" aria-pressed="false">音楽</button>
+    </div>
+  </div>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="sec" data-sp id="about" data-exp="40">
-      <p class="en" data-sp>About</p>
-      <p class="eyebrow rv">WHO WE ARE</p>
-      <h2 class="bars rv" style="margin-top:14px">
-        <span class="b b--plain">inforkus は、</span>
-        <span class="b b--core">整えて、伝えて、</span>
-        <span class="b">届けるまでを一緒に。</span>
-      </h2>
-      <p class="lead rv">業務の仕組みづくりと、伝わる図・動画・Web の制作を、inforkus がひとつながりで引き受けます。</p>
+  <div class="rail" id="railBox">
+    <div class="rail__hd wrap">
+      <p class="rail__ttl">ショート動画<small id="railN"></small></p>
+      <div class="rail__nav"><button class="rail__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button><button class="rail__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button></div>
+    </div>
+    <ul class="rail__list" id="rail" tabindex="0" aria-label="ショート動画の一覧（左右の矢印キーで送れます）">
+      <li class="wk" data-cat="zukai" data-id="MeTJfGFATDo" data-loop><a class="wk__a" href="https://youtu.be/MeTJfGFATDo" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/MeTJfGFATDo.webp" alt="" width="404" height="718"><noscript><img src="assets/works/MeTJfGFATDo.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">冬のバチッは3,000ボルト。なのに、なぜ「痛っ」で済む？</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="2hk96ZrpbGI" data-loop><a class="wk__a" href="https://youtu.be/2hk96ZrpbGI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2hk96ZrpbGI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/2hk96ZrpbGI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">auの決済リング「TaP RING」、充電しないのに払えるのはなぜ？</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="GAhDiNzHS98" data-loop><a class="wk__a" href="https://youtu.be/GAhDiNzHS98" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/GAhDiNzHS98.webp" alt="" width="404" height="718"><noscript><img src="assets/works/GAhDiNzHS98.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">モバイルバッテリー、帰りの飛行機はNG？｜1月1日から変わる会社も</span></a></li>
+      <li class="wk" data-cat="camera" data-id="RIYrBgRuDDU"><a class="wk__a" href="https://youtu.be/RIYrBgRuDDU" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/RIYrBgRuDDU.webp" alt="" width="404" height="718"><noscript><img src="assets/works/RIYrBgRuDDU.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ニコンZ70発表！D500からほぼ11年、APS-Cで4102万画素</span></a></li>
+      <li class="wk" data-cat="ai" data-id="6meIicsO8KI"><a class="wk__a" href="https://youtu.be/6meIicsO8KI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/6meIicsO8KI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/6meIicsO8KI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">AI</span><span class="wk__t">GPT-6.3 Astraで動画制作｜ペリカンの羽に隠れた仕掛け</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="fU77SaBPXkI"><a class="wk__a" href="https://youtu.be/fU77SaBPXkI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/fU77SaBPXkI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/fU77SaBPXkI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">Bluetoothのマーク、実は王様の頭文字</span></a></li>
+      <li class="wk" data-cat="camera" data-id="yTXLx3-NYgw"><a class="wk__a" href="https://youtu.be/yTXLx3-NYgw" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/yTXLx3-NYgw.webp" alt="" width="404" height="718"><noscript><img src="assets/works/yTXLx3-NYgw.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">FUJIFILM X-T6 発表！X-T5から何が変わった？</span></a></li>
+      <li class="wk" data-cat="new" data-id="inOTmZFsZRg"><a class="wk__a" href="https://youtu.be/inOTmZFsZRg" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/inOTmZFsZRg.webp" alt="" width="404" height="718"><noscript><img src="assets/works/inOTmZFsZRg.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">新製品</span><span class="wk__t">INFOBAR ZERO登場｜休日の2台目に何ができる？</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="2RNn7nmc0fA"><a class="wk__a" href="https://youtu.be/2RNn7nmc0fA" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2RNn7nmc0fA.webp" alt="" width="404" height="718"><noscript><img src="assets/works/2RNn7nmc0fA.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">iPhoneが80%で止まるのは故障？わざと止める理由を図解</span></a></li>
+      <li class="wk" data-cat="ai" data-id="uaAodo86WjE"><a class="wk__a" href="https://youtu.be/uaAodo86WjE" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/uaAodo86WjE.webp" alt="" width="404" height="718"><noscript><img src="assets/works/uaAodo86WjE.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">AI</span><span class="wk__t">Claude Codeに動画編集を丸投げしたら？</span></a></li>
+      <li class="wk" data-cat="camera" data-id="TbuWDl_8nPE"><a class="wk__a" href="https://youtu.be/TbuWDl_8nPE" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/TbuWDl_8nPE.webp" alt="" width="404" height="718"><noscript><img src="assets/works/TbuWDl_8nPE.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ニコンZ70とX-T6、どっち向き？画素の差はたった約82万</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="j7Ruqp4NXq0"><a class="wk__a" href="https://youtu.be/j7Ruqp4NXq0" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/j7Ruqp4NXq0.webp" alt="" width="404" height="718"><noscript><img src="assets/works/j7Ruqp4NXq0.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">iPhoneのLive Photos、押す前から撮ってた</span></a></li>
+      <li class="wk" data-cat="camera" data-id="4WvX8ZZhSp0"><a class="wk__a" href="https://youtu.be/4WvX8ZZhSp0" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/4WvX8ZZhSp0.webp" alt="" width="404" height="718"><noscript><img src="assets/works/4WvX8ZZhSp0.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ついに発売！ライカQ3 43モノクロームの見どころ全部</span></a></li>
+      <li class="wk" data-cat="zukai" data-id="e07rAhZFwnc"><a class="wk__a" href="https://youtu.be/e07rAhZFwnc" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/e07rAhZFwnc.webp" alt="" width="404" height="718"><noscript><img src="assets/works/e07rAhZFwnc.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">紅葉の黄色と赤は何が違う？色づく仕組みと2026年の見頃</span></a></li>
+    </ul>
+    <div class="rail__prog wrap" aria-hidden="true"><span><i id="railProg"></i></span></div>
+  </div>
 
-      <!-- v010：何をしているかを先に（Service の三つのコマンドと同じ並び） -->
-      <ol class="does">
-        <li class="do rv" style="--d:0">
-          <span class="do__ic"><svg class="di di-a" viewBox="0 0 96 64" aria-hidden="true"><rect class="w" x="6" y="22" width="20" height="16" rx="3" style="--x:-4px;--y:-14px;--r:-20deg;--d:0"/><rect class="w" x="38" y="22" width="20" height="16" rx="3" style="--x:6px;--y:14px;--r:16deg;--d:1"/><rect class="w c" x="70" y="22" width="20" height="16" rx="3" style="--x:-6px;--y:-12px;--r:24deg;--d:2"/><path class="s ar" d="M28 30 H36 M60 30 H68"/><path class="s" d="M10 50 H86" style="opacity:.35"/></svg></span>
-          <p class="do__no">01 <b>整える</b><small>しくみ</small></p>
-          <p class="do__p">ばらばらの作業を、ひとつの流れにします。</p>
-          <p class="do__ex">業務の整理・Excel・VBA・AI の小さなツール</p>
+  <div class="wrap">
+    <div class="wide" id="wideBox">
+      <p class="rail__ttl">長い動画・音楽</p>
+      <ul class="wide__list">
+        <li class="wk wk--wide" data-cat="long" data-id="opD3x_tUV-o"><a class="wk__a" href="https://youtu.be/opD3x_tUV-o" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/opD3x_tUV-o_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/opD3x_tUV-o_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">長い動画</span><span class="wk__t">新しいMacに入れたアプリ35個と最初に変えた設定</span></a></li>
+        <li class="wk wk--wide" data-cat="long" data-id="PL4149DOAkM"><a class="wk__a" href="https://youtu.be/PL4149DOAkM" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/PL4149DOAkM_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/PL4149DOAkM_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">長い動画</span><span class="wk__t">私が買ったのは1つだけ｜10月のApple新製品まとめ</span></a></li>
+        <li class="wk wk--wide" data-cat="music" data-id="2K7YfBg6qOM"><a class="wk__a" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">音楽</span><span class="wk__t">これもレベルアップ｜オリジナルMV</span></a></li>
+      </ul>
+    </div>
+
+    <div class="insta" id="insta" hidden>
+      <p class="rail__ttl">Instagram<small>最近の投稿</small></p>
+      <div class="insta__list" id="instaList"></div>
+    </div>
+
+    <div class="sns rv" data-rv>
+      <p class="sns__lead">ほかの動画と日々の発信は、こちらで。</p>
+      <ul class="sns__list">
+        <li><a href="https://www.youtube.com/@inforkus_fla" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/></svg>YouTube</a></li>
+        <li><a href="https://x.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6 L25 26 M25 6 L7 26"/></svg>X</a></li>
+        <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1"/></svg>Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== できること（机を片づける遊び＋3つの図＋頼める仕事） ===== -->
+<section class="sec sec--mist" id="service" data-exp="40" style="--prev:var(--ink);--bg:var(--mist)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Service</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>困りごとを、</span></span><span class="ln"><span>3つの技で片づける。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">困りごとを選ぶと、<span class="nb">「整える」「伝える」「届ける」の技で</span><span class="nb">片づけます。</span><span class="nb">3つとも片づけると…？</span></p>
+    </header>
+
+    <div class="waza" id="waza">
+      <!-- 困りごとを選ぶと、その技で片づく（散らかった机そのものは、右の図の中にある） -->
+      <div class="desk rv" data-rv id="desk">
+        <div class="desk__meter">
+          <span class="desk__lb" id="deskLb">ちらかり</span>
+          <span class="bar"><i id="deskBar"></i></span>
+          <span class="desk__n" id="deskNum"><b id="deskN">100</b>%</span>
+        </div>
+        <div class="cmds" role="group" aria-label="困りごとを選ぶ（3つの技）">
+          <button class="cmd" type="button" data-w="0" aria-pressed="false" data-say="「整える」。ばらばらの作業を、ひとつの流れにします。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">作業がばらばらで、<span class="nb">手間がかかる</span></span><span class="cmd__w"><b>整える</b><small>しくみ</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
+          <button class="cmd" type="button" data-w="1" aria-pressed="false" data-say="「伝える」。絡まった関係をほどいて、一目でわかる図と動画に。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">関係が絡まって、<span class="nb">説明が伝わらない</span></span><span class="cmd__w"><b>伝える</b><small>図と動画</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
+          <button class="cmd" type="button" data-w="2" aria-pressed="false" data-say="「届ける」。ひとつの形から、LP・メール・SNS へ届けます。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">作った物が、<span class="nb">必要な人に届かない</span></span><span class="cmd__w"><b>届ける</b><small>発信</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
+        </div>
+        <p class="desk__msg" id="deskMsg" aria-live="polite">困りごとが 3つ たまっている！</p>
+        <p class="desk__prize" id="deskPrize"><small>手に入れた</small>自由な時間</p>
+      </div>
+      <!-- 図の画面（まいの図を入れる枠。技ごとに切り替わる） -->
+      <div class="scr rv" data-rv style="--i:1">
+        <div class="scr__screen" id="wazaScreen">
+          <div class="fig" id="figW0" data-fig="totonoeru"><div class="fig__alt"><p class="fig__alt-t">整える</p><ol><li>ばらばらの書類と表を、手で1枚ずつ運んでいる</li><li>灯りが線を引き、書類が列に並ぶ</li><li>ひとつの流れになって、自動で回り出す</li></ol></div></div>
+          <div class="fig" id="figW1" data-fig="tsutaeru" hidden><div class="fig__alt"><p class="fig__alt-t">伝える</p><ol><li>メモとメモが、絡まった糸でつながっている</li><li>糸がほどけ、一目で分かる図になる</li><li>そのまま動画の画面になり、再生が始まる</li></ol></div></div>
+          <div class="fig" id="figW2" data-fig="todokeru" hidden><div class="fig__alt"><p class="fig__alt-t">届ける</p><ol><li>ひとつの形がある</li><li>LP・メール・SNS の画面に姿を変える</li><li>それぞれの人へ届き、灯りがともる</li></ol></div></div>
+        </div>
+        <p class="scr__cap" id="wazaSay" aria-live="polite">困りごとを選ぶと、この画面で図が動きます。</p>
+      </div>
+    </div>
+
+    <!-- 頼める仕事（技を選ぶと、その技で引き受ける中身が光る） -->
+    <div class="jobs" id="jobs">
+      <p class="jobs__hd rv" data-rv><b>頼める仕事</b><span>色の付いた項目が、いま選んでいる技で引き受ける中身です。</span></p>
+      <ul class="jobs__list">
+        <li class="job rv" data-rv style="--i:0">
+          <h3 class="job__name">業務効率化Excel</h3>
+          <p class="job__p">Excel・VBA・Power Query で、管理表と作業の自動化。</p>
+          <ul class="chips"><li data-w="0">管理表の作成</li><li data-w="0">集計の自動化</li><li data-w="0">VBA・マクロ</li><li data-w="0">Power Query</li><li data-w="0">入力ミスの防止</li><li data-w="0">手順書づくり</li></ul>
+          <a class="job__go" href="#contact" data-kind="業務効率化Excel">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
-        <li class="do rv" style="--d:1">
-          <span class="do__ic"><svg class="di di-b" viewBox="0 0 96 64" aria-hidden="true"><path class="s tg" d="M12 40 C24 8 34 58 46 26 S64 52 58 18 S80 46 86 30" pathLength="1"/><rect class="f nd" x="38" y="6" width="20" height="12" rx="3"/><path class="s nd" d="M48 18 V26 M24 26 H72 M24 26 V34 M48 26 V34 M72 26 V34"/><rect class="w nd" x="14" y="36" width="20" height="12" rx="3"/><rect class="w nd" x="38" y="36" width="20" height="12" rx="3"/><rect class="w nd" x="62" y="36" width="20" height="12" rx="3"/></svg></span>
-          <p class="do__no">02 <b>伝える</b><small>図と動画</small></p>
-          <p class="do__p">絡まった関係をほどいて、一目でわかる図と動画にします。</p>
-          <p class="do__ex">図解・ショート動画・解説動画・撮影</p>
+        <li class="job rv" data-rv style="--i:1">
+          <h3 class="job__name">AI開発プログラム</h3>
+          <p class="job__p">AI を使った、業務用の小さなツールを作ります。いまは自分の仕事で使うものが中心です。</p>
+          <ul class="chips"><li data-w="0">AI を使った小さなツール</li><li data-w="0">手作業の自動化</li><li data-w="0">文書・データの整理</li><li data-w="0">使い方の手引き</li></ul>
+          <p class="job__ex">公開中の自作ツール：<a href="https://github.com/inforkus/codex-meter" target="_blank" rel="noopener">codex-meter</a><span>Mac に残る Codex の利用記録から、モデルや設定ごとの参考額と週間枠の変化を確認する非公式ツール（Python）。</span></p>
+          <a class="job__go" href="#contact" data-kind="AI開発プログラム">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
-        <li class="do rv" style="--d:2">
-          <span class="do__ic"><svg class="di di-c" viewBox="0 0 96 64" aria-hidden="true"><rect class="f" x="6" y="20" width="22" height="24" rx="4"/><path class="s" d="M28 32 C44 32 46 12 62 12 M28 32 H62 M28 32 C44 32 46 52 62 52" style="opacity:.35"/><circle class="f pk" cx="62" cy="12" r="4" style="--y:20px;--d:0"/><circle class="f pk" cx="62" cy="32" r="4" style="--y:0px;--d:1"/><circle class="f pk" cx="62" cy="52" r="4" style="--y:-20px;--d:2"/><rect class="w" x="70" y="5" width="20" height="14" rx="3"/><rect class="w" x="70" y="25" width="20" height="14" rx="3"/><rect class="w" x="70" y="45" width="20" height="14" rx="3"/></svg></span>
-          <p class="do__no">03 <b>届ける</b><small>発信</small></p>
-          <p class="do__p">ひとつの形から、LP・メール・SNS へ届けます。</p>
-          <p class="do__ex">LP・HTML メール・SNS 用の画像</p>
+        <li class="job rv" data-rv style="--i:2">
+          <h3 class="job__name">YouTube・SNS運用</h3>
+          <p class="job__p">YouTube のショートと通常の動画を、企画から投稿まで。2026年10月から続けています。</p>
+          <ul class="chips"><li data-w="1">企画・台本</li><li data-w="1">撮影・編集</li><li data-w="1">ショート動画</li><li data-w="2">サムネイル</li><li data-w="2">投稿と運用</li><li data-w="2">X・Instagram の運用</li></ul>
+          <a class="job__go" href="#contact" data-kind="YouTube・SNS運用">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
+        <li class="job rv" data-rv style="--i:3">
+          <h3 class="job__name">写真撮影・WEB制作</h3>
+          <p class="job__p">商品・広報の撮影と画像の修正。LP や HTML メールも作ります。</p>
+          <ul class="chips"><li data-w="1">商品の撮影</li><li data-w="1">広報の写真</li><li data-w="1">画像の修正</li><li data-w="2">LP 制作</li><li data-w="2">HTML メール</li><li data-w="2">WEB ページ</li></ul>
+          <a class="job__go" href="#contact" data-kind="写真撮影・WEB制作">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </li>
+      </ul>
+      <div class="jobs__etc rv" data-rv>
+        <p class="jobs__etc-t">ほかにも</p>
+        <ul class="chips"><li data-w="0">業務フローの整理</li><li data-w="0">データ集計・分析</li><li data-w="1">図解の制作</li><li data-w="1">解説動画（横長）</li><li data-w="2">MA・CRM の運用</li><li data-w="2">SNS 用の画像</li></ul>
+        <a class="job__go" href="#contact" data-kind="その他">ここに無いことも相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 名前の由来と考え方（まいの図 origin。画面に固定してスクロールで進む） ===== -->
+<section class="sec sec--ink origin" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
+  <div class="origin__track" id="originTrack">
+    <div class="origin__stage" id="originStage">
+      <header class="origin__hd wrap">
+        <p class="sh__en">Name &amp; Thinking</p>
+        <h2 class="origin__h">名前の由来と、考え方。</h2>
+        <ol class="origin__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </header>
+      <div class="origin__figbox">
+        <div class="fig fig--origin" id="figOrigin" data-fig="origin"><div class="fig__alt"><p class="fig__alt-t">inforkus（インフォーカス）</p><p>散らばった中から一点に焦点を合わせ、そこから道が分かれて広がり、核になる情報が見つかる。三つの言葉が重なって、inforkus の名前になります。</p></div></div>
+      </div>
+      <div class="origin__capbox"><ol class="origin__caps wrap" id="originCaps">
+        <li class="ocap is-cur" data-skill="視点の上げ下げ"><p class="ocap__no">01</p><div><p class="ocap__en">Focus</p><h3 class="ocap__ja">焦点を合わせる</h3><p class="ocap__p">散らばった情報から、見るべき一点を決める。寄って、引いて、また見ます。</p></div></li>
+        <li class="ocap" data-skill="形にする力"><p class="ocap__no">02</p><div><p class="ocap__en">Fork us</p><h3 class="ocap__ja">分かれて、広がる</h3><p class="ocap__p">その一点から、別の見方へ道を広げる。図・動き・言葉で、形にします。</p></div></li>
+        <li class="ocap" data-skill="変えない核"><p class="ocap__no">03</p><div><p class="ocap__en">Info</p><h3 class="ocap__ja">核となる情報</h3><p class="ocap__p">集めて、広げる。その往復の中で、変えない核が見つかります。</p></div></li>
+        <li class="ocap"><p class="ocap__no">04</p><div><p class="ocap__en">inforkus</p><h3 class="ocap__ja">三つを、ひとつの名前に</h3><p class="ocap__p">Info と Fork us を重ねて inforkus。読みは「インフォーカス」です。</p></div></li>
+      </ol></div>
+    </div>
+  </div>
+  <!-- 締め：本人（ふら）の言葉 -->
+  <div class="origin__end wrap">
+    <blockquote class="quote">
+      <p class="quote__who rv" data-rv>ふら<small>inforkus を作っている本人</small></p>
+      <p class="quote__t rv-mask" data-rv><span class="ln"><span>ふと気になったことに近づいて見つめ、</span></span><span class="ln"><span>少し引いて眺めてみる。</span></span></p>
+      <p class="quote__t quote__t--2 rv-mask" data-rv style="--i:3"><span class="ln"><span>すると、別の出来事がつながったり、</span></span><span class="ln"><span>当たり前だと思っていたことが</span></span><span class="ln"><span>違って見えたりします。</span></span></p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===== 進め方（まいの図 michi。画面に固定してスクロールで進む） ===== -->
+<section class="sec flow" id="flow" data-exp="40" style="--prev:var(--ink);--bg:#fff">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Flow</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>ご相談から、</span></span><span class="ln"><span>形になるまで。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">焦点を合わせる、広げて考える。<span class="nb">この往復で、6つの場所を進みます。</span><span class="nb">下の道を、灯りが順に進みます。</span></p>
+    </header>
+  </div>
+  <div class="flow__track" id="flowTrack">
+    <div class="flow__stage" id="flowStage">
+      <div class="flow__figbox wrap">
+        <div class="fig fig--michi" id="figMichi" data-fig="michi"><div class="fig__alt"><p class="fig__alt-t">6つの場所を進む道</p><p>狭まったり広がったりする道を、灯りが順に進みます。</p></div></div>
+      </div>
+      <ol class="steps wrap" id="steps">
+        <li class="step is-cur"><p class="step__no">01</p><h3 class="step__t">お問い合わせ</h3><p class="step__p">困っていることや作りたいものを、一言でお送りください。</p></li>
+        <li class="step"><p class="step__no">02</p><h3 class="step__t">ヒアリング</h3><p class="step__p"><span class="ph">オンラインで</span><span class="ph">現状と目的を</span><span class="ph">伺い、</span><span class="ph">いちばん効く</span><span class="ph">ところに</span><span class="ph">焦点を</span><span class="ph">合わせます。</span></p></li>
+        <li class="step"><p class="step__no">03</p><h3 class="step__t">広げて考える</h3><p class="step__p">仕組みで解くか、図や動画で伝えるか。いくつかの道筋を並べて比べます。</p></li>
+        <li class="step"><p class="step__no">04</p><h3 class="step__t">ご提案</h3><p class="step__p">道筋を一つに絞り、内容・進め方・期間・費用をまとめてご提案します。</p></li>
+        <li class="step"><p class="step__no">05</p><h3 class="step__t">制作</h3><p class="step__p"><span class="ph">途中で一度</span><span class="ph">お見せし、</span><span class="ph">方向を</span><span class="ph">合わせながら</span><span class="ph">仕上げます。</span></p></li>
+        <li class="step"><p class="step__no">06</p><h3 class="step__t">振り返って、次へ</h3><p class="step__p">使って分かったことを持ち寄り、次の改善へつなげます。</p></li>
       </ol>
-      <p class="does__more rv"><a href="#service">三つのコマンドは Service で試せます <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
 
-      <!-- v010：名前の由来は図解1つに集約（Focus → Fork us → Info → 名前） -->
-      <div class="story story--about" id="aboutStory">
-        <div class="story__stage">
-          <div class="origin">
-            <p class="origin__ttl">名前の由来</p>
-            <p class="origin__p">inforkus（インフォーカス）は、三つの言葉を重ねた名前です。スクロールすると順に見られます。</p>
-          </div>
-          <ol class="steps" aria-hidden="true"><li class="step">01 Focus</li><li class="step">02 Fork us</li><li class="step">03 Info</li><li class="step">04 名前</li></ol>
-          <div class="story__body">
-            <div class="story__fig">
-              <svg class="brand" id="brand" viewBox="0 0 640 410" role="img" aria-label="散らばった点が一点に集まり、そこから枝が広がり、往復の中で核が光り、inforkus の名前になる図">
-                <circle class="b-lens" id="bLens" cx="320" cy="140" r="150"/>
-                <g id="bBr"></g>
-                <g id="bDots"></g>
-                <g id="bPulse"></g>
-                <circle class="b-halo" id="bHalo" cx="320" cy="140" r="14" opacity="0"/>
-                <circle class="b-core" id="bCore" cx="320" cy="140" r="9"/>
-                <g class="b-word" id="bWord" opacity="0">
-                  <path class="b-brk" id="bBrk1" pathLength="1" d="M244 316 V304 H476 V316"/>
-                  <text class="b-lab" x="360" y="292" text-anchor="middle">Fork us</text>
-                  <text x="320" y="360" text-anchor="middle" textLength="320" lengthAdjust="spacingAndGlyphs">inforkus</text>
-                  <path class="b-brk" id="bBrk2" pathLength="1" d="M164 370 V382 H316 V370"/>
-                  <text class="b-lab" x="240" y="406" text-anchor="middle">Info</text>
-                  <text class="b-sub" x="560" y="406" text-anchor="middle">読むと Focus</text>
-                </g>
-              </svg>
-            </div>
-            <div class="caps" aria-live="polite">
-              <div class="cap"><p class="cap__no">STEP 01</p><p class="cap__en">Focus</p><p class="cap__ja">焦点を合わせる</p><p class="cap__p">散らばった情報から、見るべき一点を決める。</p></div>
-              <div class="cap"><p class="cap__no">STEP 02</p><p class="cap__en">Fork us</p><p class="cap__ja">分かれて、広がる</p><p class="cap__p">その一点から、別の見方へ道を広げる。</p></div>
-              <div class="cap"><p class="cap__no">STEP 03</p><p class="cap__en">Info</p><p class="cap__ja">核となる情報</p><p class="cap__p">集めて、広げる。その往復の中で、大事な情報が見つかる。</p></div>
-              <div class="cap cap--fin"><p class="cap__no">STEP 04</p><p class="cap__en">inforkus</p><p class="cap__ja">三つを、ひとつの名前に</p><p class="cap__p">Info と Fork us を重ねて inforkus。読むと「インフォーカス」です。</p></div>
-            </div>
-          </div>
-        </div>
-        <div class="story__run" aria-hidden="true"></div>
+<!-- ===== 案内する3人 ===== -->
+<section class="sec sec--green people" id="people" data-exp="20" style="--prev:#fff;--bg:var(--green)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Guides</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>案内する3人。</span></span></h2>
+    </header>
+    <ul class="ppl" id="ppl" tabindex="0" aria-label="案内する3人（左右に送れます）">
+      <li class="pp3 rv" data-rv style="--i:0">
+        <div class="guide guide--c" data-guide="fura_08"><span class="guide__body"><img src="assets/guide/fura_08.webp" alt="手をふるふら" width="320" height="480" loading="lazy"></span></div>
+        <p class="pp3__role">作っている人</p>
+        <h3 class="pp3__name">ふら</h3>
+        <p class="pp3__p">inforkus の本人の姿です。<span class="ph">自分の言葉で</span><span class="ph">伝えたいところに</span><span class="ph">だけ出てきます。</span></p>
+        <p class="pp3__q">「あたらしい視点で、つながる知識。」</p>
+      </li>
+      <li class="pp3 rv" data-rv style="--i:1">
+        <div class="guide guide--c" data-guide="aoi_08"><span class="guide__body"><img src="assets/guide/aoi_08.webp" alt="手をふる aoi" width="320" height="480" loading="lazy"></span></div>
+        <p class="pp3__role">案内役</p>
+        <h3 class="pp3__name">aoi</h3>
+        <p class="pp3__p">見慣れたものの「いつもと違う見方」を、やさしい言葉で案内します。</p>
+      </li>
+      <li class="pp3 rv" data-rv style="--i:2">
+        <div class="guide guide--c" data-guide="akari_08"><span class="guide__body"><img src="assets/guide/akari_08.webp" alt="手をふるあかり" width="320" height="480" loading="lazy"></span></div>
+        <p class="pp3__role">解説役</p>
+        <h3 class="pp3__name">あかり</h3>
+        <p class="pp3__p">複雑な関係や手順を、図と順番に分けて解きほぐします。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 相談 ===== -->
+<section class="sec sec--ink contact" id="contact" data-exp="40" style="--prev:var(--green);--bg:var(--ink)">
+  <div class="wrap contact__in">
+    <div class="contact__copy">
+      <p class="sh__en rv" data-rv>Contact</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>日々の小さな発見を、</span></span><span class="ln"><span>次の誰かの<em>灯り</em>に。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">気づいたことを形にして渡すと、<span class="nb">受け取った人がまた次へ</span><span class="nb">つないでくれる。</span><span class="nb">その最初の一歩を、一緒に。</span></p>
+      <div class="guide guide--side contact__fura" data-guide="fura_29">
+        <span class="guide__body"><img src="assets/guide/fura_29.webp" alt="メモを取るふら" width="320" height="480" loading="lazy"></span>
+        <p class="guide__say"><b>ふら</b>まとまっていなくても大丈夫です。</p>
       </div>
+    </div>
 
-      <!-- v010：重なっていた3枚のカードを、RPG のステータス窓のプロフィールに置き換え（事実だけ） -->
-      <div class="win prof rv">
-        <span class="win__ttl">STATUS</span>
-        <div class="prof__hd">
-          <span class="face"><img src="assets/face_torch_TC90.webp" alt="" width="240" height="241" loading="lazy"></span>
-          <div><p class="prof__name">inforkus</p><p class="prof__yomi">インフォーカス</p></div>
-        </div>
-        <dl class="prof__dl">
-          <div><dt>ことば</dt><dd>あたらしい視点で、つながる知識。</dd></div>
-          <div><dt>しごと</dt><dd>整える・伝える・届ける</dd></div>
-          <div><dt>はっしん</dt><dd>YouTube（2026年10月〜）・X・Instagram</dd></div>
-          <div><dt>なかま</dt><dd>aoi・あかり・トーチ・助っ人ロボ</dd></div>
-        </dl>
-      </div>
-
-      <div class="party rv">
-        <div class="party__hd">
-          <p class="party__ttl">Party<small>案内する4人のなかま</small></p>
-          <div class="car__nav"><button class="car__btn" type="button" data-dir="-1" aria-label="前のなかま">←</button><button class="car__btn" type="button" data-dir="1" aria-label="次のなかま">→</button></div>
-        </div>
-        <div class="car" id="car" data-sp tabindex="0" aria-roledescription="カルーセル" aria-label="パーティのなかま">
-          <article class="mem" aria-roledescription="スライド">
-          <div class="mem__art"><span class="mem__job">#案内役</span><span class="mem__lv">Lv.12</span><img src="assets/aoi_HT01.webp" alt="手のひらで示して案内する aoi" width="640" height="960"></div>
-          <div class="mem__body">
-            <h3 class="mem__name">aoi</h3>
-            <p class="mem__p">見慣れたものの「いつもと違う見方」を、やさしい言葉で案内する。</p>
-            <div class="meter"><span>具体</span><div class="bar"><i data-w="70"></i></div><b>70</b></div><div class="meter"><span>ことば</span><div class="bar"><i data-w="90"></i></div><b>90</b></div>
-          </div>
-        </article>
-          <article class="mem" aria-roledescription="スライド">
-          <div class="mem__art"><span class="mem__job">#解説役</span><span class="mem__lv">Lv.15</span><img src="assets/akari_AK03_v2.webp" alt="手のひらで示して解説するあかり" width="640" height="926"></div>
-          <div class="mem__body">
-            <h3 class="mem__name">あかり</h3>
-            <p class="mem__p">複雑な関係や手順を、図と順番に分けて解きほぐす。</p>
-            <div class="meter"><span>抽象</span><div class="bar"><i data-w="85"></i></div><b>85</b></div><div class="meter"><span>しくみ</span><div class="bar"><i data-w="80"></i></div><b>80</b></div>
-          </div>
-        </article>
-          <article class="mem" aria-roledescription="スライド">
-          <div class="mem__art"><span class="mem__job">#灯す役</span><span class="mem__lv">Lv.??</span><img src="assets/torch_TC07.webp" alt="灯火の尾で照らすトーチ" width="640" height="731" style="height:190px;margin-bottom:24px"></div>
-          <div class="mem__body">
-            <h3 class="mem__name">トーチ</h3>
-            <p class="mem__p">小さな灯火で足もとを照らし、次の一歩へつなぐ。</p>
-            <div class="meter"><span>ひかり</span><div class="bar"><i data-w="95"></i></div><b>95</b></div><div class="meter"><span>げんき</span><div class="bar"><i data-w="75"></i></div><b>75</b></div>
-          </div>
-        </article>
-          <article class="mem" aria-roledescription="スライド">
-          <div class="mem__art"><span class="mem__job">#助っ人</span><span class="mem__lv">Lv.AI</span><img src="assets/item_robot_HO10.webp" alt="書類を抱えた助っ人ロボ" width="480" height="476" style="height:180px;margin-bottom:32px"></div>
-          <div class="mem__body">
-            <h3 class="mem__name">助っ人ロボ</h3>
-            <p class="mem__p">AI の力で、くり返しの作業を引き受ける。判断は人が持つ。</p>
-            <div class="meter"><span>はやさ</span><div class="bar"><i data-w="92"></i></div><b>92</b></div><div class="meter"><span>きろく</span><div class="bar"><i data-w="88"></i></div><b>88</b></div>
-          </div>
-        </article>
-        </div>
-        <div class="car__prog" aria-hidden="true"><i id="carProg"></i></div>
-      </div>
-    </section>
-
-    <div class="chap chap--c" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>02</b>考え方</span><span class="chap__line"></span></div>
-
-    <!-- ===== アップデートのお知らせ（三つの軸） ===== -->
-    <section class="sec grid-d" data-sp id="update" data-exp="40">
-      <div class="upd__head rv">
-        <img src="assets/item_scroll_HO11.webp" alt="" width="96" height="96">
-        <div><p class="eyebrow">UPDATE NOTE</p><p class="upd__ver">ver.<b id="updVer">1.0.0</b></p></div>
-      </div>
-      <p class="en" data-sp style="margin-top:28px">Update</p>
-      <h2 class="h2 rv">考え方が<br><em>アップデート</em>されました。</h2>
-      <p class="lead rv" style="color:rgba(255,255,255,.86)">inforkus が仕事を進めるときの、三つの考え方です。それぞれ、ご相談いただく側に良いことがあります。スクロールすると一つずつ解放されます。</p>
-
-      <!-- v010：スクロールで進む図解（三つの考え方）。日本語の見出しを先に、効果を1行で -->
-      <div class="story story--upd" id="updStory">
-        <div class="story__stage">
-          <p class="story__hd">三つの考え方<span>ver.<b class="js-updver">1.0.0</b></span></p>
-          <ol class="steps" aria-hidden="true"><li class="step is-lock">01 視点</li><li class="step is-lock">02 核</li><li class="step is-lock">03 形にする</li></ol>
-          <div class="story__body">
-            <div class="story__fig">
-              <svg class="ufig" id="ufA" viewBox="0 0 640 360" role="img" aria-label="視点が具体と抽象のあいだを往復し、高く上がるほど広く見える図">
-                <line class="lm" x1="48" y1="44" x2="48" y2="316" style="stroke-dasharray:none"/>
-                <path class="ln" d="M40 54 L48 42 L56 54"/>
-                <text class="tw" x="48" y="30" text-anchor="middle">抽象</text>
-                <text class="tw" x="48" y="346" text-anchor="middle">具体</text>
-                <g id="uaTop" opacity=".4">
-                  <rect class="lm" x="170" y="40" width="420" height="46" rx="10"/>
-                  <path class="ln" d="M232 63 H368 M392 63 H528"/>
-                  <circle class="ln" cx="220" cy="63" r="11"/><circle class="ln" cx="380" cy="63" r="11"/><circle class="ln" cx="540" cy="63" r="11"/>
-                  <text class="tx" x="600" y="70">全体</text>
-                </g>
-                <g id="uaSq"></g>
-                <polygon class="cone" id="uaCone" points="0,0 0,0 0,0"/>
-                <path class="lm" d="M110 270 C150 270 160 110 200 110 S260 270 300 270 S360 110 400 110 S460 270 500 270 S560 110 580 110"/>
-                <path class="ln" id="uaTrail" pathLength="1" style="stroke-dasharray:1" d="M110 270 C150 270 160 110 200 110 S260 270 300 270 S360 110 400 110 S460 270 500 270 S560 110 580 110"/>
-                <g id="uaEye"><circle class="fl" r="12"/><circle r="5" style="fill:var(--ink)"/><text class="tw" y="-20" text-anchor="middle">視点</text></g>
-              </svg>
-              <svg class="ufig" id="ufB" viewBox="0 0 640 360" role="img" aria-label="変えない核のまわりを、変えてよいものが動く図">
-                <ellipse class="lm" cx="320" cy="170" rx="150" ry="86"/>
-                <ellipse class="lm" cx="320" cy="170" rx="256" ry="138"/>
-                <circle class="lm" cx="320" cy="170" r="56"/>
-                <g id="ubVars">
-                  <g><rect class="ln" x="-11" y="-11" width="22" height="22" rx="3"/></g>
-                  <g><circle class="fl" r="10"/></g>
-                  <g><polygon class="ln" points="0,-13 12,9 -12,9"/></g>
-                  <g><rect class="fl" x="-9" y="-9" width="18" height="18" rx="2"/></g>
-                  <g><circle class="ln" r="12"/></g>
-                  <g><polygon class="fl" points="0,-12 11,8 -11,8"/></g>
-                </g>
-                <circle class="fc" cx="320" cy="170" r="40"/>
-                <text class="tw" x="320" y="177" text-anchor="middle">定数</text>
-                <text class="tx" x="24" y="346">定数＝変えない核</text>
-                <text class="tx" x="616" y="346" text-anchor="end">変数＝変えてよいもの</text>
-              </svg>
-              <svg class="ufig" id="ufC" viewBox="0 0 640 360" role="img" aria-label="頭の中の形が、図・動き・言葉になって外へ出ていく図">
-                <text class="tw" x="165" y="40" text-anchor="middle">想像</text>
-                <circle class="ln" cx="165" cy="170" r="86"/>
-                <path class="ln" d="M95 330 Q165 268 235 330"/>
-                <polygon class="lm" id="ucIdea" points="165,128 176,158 208,160 183,180 192,211 165,193 138,211 147,180 122,160 154,158"/>
-                <text class="tw" x="510" y="28" text-anchor="middle">創造</text>
-                <path class="ln" id="ucL0" pathLength="1" style="stroke-dasharray:1" d="M252 160 C320 160 340 76 418 76"/>
-                <path class="ln" id="ucL1" pathLength="1" style="stroke-dasharray:1" d="M252 172 C320 172 340 180 418 180"/>
-                <path class="ln" id="ucL2" pathLength="1" style="stroke-dasharray:1" d="M252 184 C320 184 340 284 418 284"/>
-                <g id="ucC0"><rect class="ln" x="420" y="40" width="180" height="72" rx="10"/><text class="tw" x="438" y="83">図</text>
-                  <rect class="fl" x="500" y="82" width="12" height="18"/><rect class="fl" x="522" y="68" width="12" height="32"/><rect class="fl" x="544" y="58" width="12" height="42"/><rect class="fl" x="566" y="74" width="12" height="26"/></g>
-                <g id="ucC1"><rect class="ln" x="420" y="144" width="180" height="72" rx="10"/><text class="tw" x="438" y="187">動き</text>
-                  <polygon class="fl" points="498,166 498,194 520,180"/><path class="ln" d="M532 180 q8 -16 16 0 t16 0 t16 0"/></g>
-                <g id="ucC2"><rect class="ln" x="420" y="248" width="180" height="72" rx="10"/><text class="tw" x="438" y="291">言葉</text>
-                  <path class="ln" d="M500 270 H580 M500 284 H570 M500 298 H548"/></g>
-                <g id="ucFly">
-                  <polygon class="fl" points="0,-12 4,-4 12,-4 6,2 8,11 0,6 -8,11 -6,2 -12,-4 -4,-4"/>
-                  <polygon class="fl" points="0,-12 4,-4 12,-4 6,2 8,11 0,6 -8,11 -6,2 -12,-4 -4,-4"/>
-                  <polygon class="fl" points="0,-12 4,-4 12,-4 6,2 8,11 0,6 -8,11 -6,2 -12,-4 -4,-4"/>
-                </g>
-              </svg>
-            </div>
-            <div class="caps" aria-live="polite">
-              <div class="node" data-skill="視点の上げ下げ">
-                <span class="node__tag">SKILL 01</span>
-                <h3 class="node__ja">視点を上げ下げする</h3>
-                <p class="node__en">Perspective</p>
-                <p class="node__pair"><span>具体</span> ⇄ <span>抽象</span></p>
-                <p class="node__p">現場の細かいところを知り、少し引いて全体の形をつかむ。いろいろな方向から見ます。</p>
-                <p class="node__fx"><b>→ こうなります</b>見落としていた原因が、見つかりやすくなります。</p>
-              </div>
-              <div class="node" data-skill="変えない核">
-                <span class="node__tag">SKILL 02</span>
-                <h3 class="node__ja">変えない核を決める</h3>
-                <p class="node__en">Core</p>
-                <p class="node__pair"><span>定数</span> ⇄ <span>変数</span></p>
-                <p class="node__p">変えてはいけないものと、変えてよいものを分けます。核を先に決めてから、変化に合わせます。</p>
-                <p class="node__fx"><b>→ こうなります</b>途中で方針がぶれにくくなります。</p>
-              </div>
-              <div class="node" data-skill="形にする力">
-                <span class="node__tag">SKILL 03</span>
-                <h3 class="node__ja">頭の中を形にする</h3>
-                <p class="node__en">Design</p>
-                <p class="node__pair"><span>想像</span> ⇄ <span>創造</span></p>
-                <p class="node__p">頭の中で描いたものを、図・動き・言葉にして、相手に伝わる形で作ります。</p>
-                <p class="node__fx"><b>→ こうなります</b>頭の中のイメージが、図と動きで伝わります。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="story__run" aria-hidden="true"></div>
-      </div>
-
-      <div class="win patch rv">
-        <span class="win__ttl">PATCH NOTE</span>
-        <ul>
-          <li><span class="k">FIX</span>「何から手をつければいいか分からない」状態を解消しました。</li>
-          <li><span class="k">NOTE</span>三つは一度で終わる手順ではありません。行き来しながら、何度でも使います。</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="chap chap--d" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>03</b>できること</span><span class="chap__line"></span></div>
-
-    <!-- ===== 対応範囲（バトル） ===== -->
-    <section class="sec grid-d forest" data-sp id="service" data-exp="40">
-      <p class="en" data-sp>Service</p>
-      <p class="eyebrow rv">SERVICE</p>
-      <h2 class="h2 rv">困りごとを、<br>コマンドで片づける。</h2>
-      <p class="lead rv">コマンドを選ぶと、その領域でできることが出てきます。三つ全部を選ぶと…？</p>
-
-      <div class="battle rv" id="battle">
-        <div class="field">
-          <div class="win enemy__hp">
-            <div class="row"><span>手作業スライム</span><span>HP <span id="hpN">100</span></span></div>
-            <div class="bar"><i id="hpBar"></i></div>
-          </div>
-          <img class="enemy" id="enemy" src="assets/enemy_slime_HO09.webp" alt="書類をくわえた手作業スライム" width="480" height="470">
-          <img class="chest" id="chest" src="assets/item_chest_HO04.webp" alt="光る宝箱" width="480" height="476">
-        </div>
-        <div class="win cmd">
-          <p class="cmd__log" id="log" aria-live="polite">手作業スライム が あらわれた！<br>どうする？</p>
-          <div class="cmd__tabs" role="tablist" aria-label="コマンド">
-            <button type="button" role="tab" id="tab-a" aria-controls="pa" aria-selected="false" data-dmg="34" data-say="「整える」！ 業務に すじみちが とおった！">整える<small>しくみ</small></button>
-            <button type="button" role="tab" id="tab-b" aria-controls="pb" aria-selected="false" data-dmg="33" data-say="「伝える」！ 見えなかった関係が 見えた！">伝える<small>図と動画</small></button>
-            <button type="button" role="tab" id="tab-c" aria-controls="pc" aria-selected="false" data-dmg="33" data-say="「届ける」！ 必要な人のもとへ 届いた！">届ける<small>発信</small></button>
-          </div>
-          <div class="cmd__panel" id="pa" role="tabpanel" aria-labelledby="tab-a" hidden>
-            <figure class="cmdfig">
-              <svg class="cf cf-a" viewBox="0 0 320 130" role="img" aria-label="ばらばらの作業が並んで、ひとつの流れになる図">
-                <g class="w" style="--x:-6px;--y:-34px;--r:-24deg;--d:0"><rect class="bx" x="8" y="50" width="44" height="30" rx="5"/><path class="ln" d="M17 60 H43 M17 70 H35"/></g>
-                <g class="w" style="--x:22px;--y:36px;--r:18deg;--d:1"><rect class="bx" x="70" y="50" width="44" height="30" rx="5"/><path class="ln" d="M79 60 H105 M79 70 H97"/></g>
-                <g class="w" style="--x:-14px;--y:-40px;--r:30deg;--d:2"><rect class="bx" x="132" y="50" width="44" height="30" rx="5"/><path class="ln" d="M141 60 H167 M141 70 H159"/></g>
-                <g class="w" style="--x:18px;--y:34px;--r:-16deg;--d:3"><rect class="bx" x="194" y="50" width="44" height="30" rx="5"/><path class="ln" d="M203 60 H229 M203 70 H221"/></g>
-                <g class="w" style="--x:-20px;--y:-30px;--r:22deg;--d:4"><rect class="bc" x="256" y="50" width="56" height="30" rx="5"/><path class="ln" d="M268 65 l6 6 l12 -12"/></g>
-                <path class="ln dr" pathLength="1" style="--d:0" d="M54 65 H66 M62 61 l4 4 l-4 4"/>
-                <path class="ln dr" pathLength="1" style="--d:1" d="M116 65 H128 M124 61 l4 4 l-4 4"/>
-                <path class="ln dr" pathLength="1" style="--d:2" d="M178 65 H190 M186 61 l4 4 l-4 4"/>
-                <path class="ln dr" pathLength="1" style="--d:3" d="M240 65 H252 M248 61 l4 4 l-4 4"/>
-                <text class="tm" x="8" y="112">ばらばらの作業</text><text class="tx" x="312" y="112" text-anchor="end">ひとつの流れ</text>
-              </svg>
-              <figcaption>ばらばらの作業を並べて、ひとつの流れにします。</figcaption>
-            </figure>
-            <ul class="cmd__list"><li>業務フローの整理</li><li>Excel 管理表</li><li>VBA・マクロ</li><li>Power Query</li><li>AI で仕組み化</li><li>データ集計・分析</li></ul>
-          </div>
-          <div class="cmd__panel" id="pb" role="tabpanel" aria-labelledby="tab-b" hidden>
-            <figure class="cmdfig">
-              <svg class="cf cf-b" viewBox="0 0 320 130" role="img" aria-label="絡まった線がほどけて、すっきりした図になる図">
-                <path class="ln tg" pathLength="1" d="M30 70 C60 10 90 120 120 50 S170 110 150 40 S90 30 200 90 S260 20 230 60 S170 110 290 70 C250 30 210 120 180 60 S120 20 100 100 S60 60 40 40"/>
-                <path class="ln dr" pathLength="1" style="--d:0" d="M160 38 V52 M160 52 H90 V68 M160 52 H230 V68 M160 52 V68"/>
-                <g class="pop" style="--d:0"><rect class="bc" x="132" y="12" width="56" height="26" rx="5"/><text class="tx" x="160" y="30" text-anchor="middle">目的</text></g>
-                <g class="pop" style="--d:1"><rect class="bx" x="62" y="70" width="56" height="26" rx="5"/><text class="tx" x="90" y="88" text-anchor="middle">原因</text></g>
-                <g class="pop" style="--d:2"><rect class="bx" x="132" y="70" width="56" height="26" rx="5"/><text class="tx" x="160" y="88" text-anchor="middle">手順</text></g>
-                <g class="pop" style="--d:3"><rect class="bx" x="202" y="70" width="56" height="26" rx="5"/><text class="tx" x="230" y="88" text-anchor="middle">結果</text></g>
-                <text class="tm" x="8" y="122">絡まった関係</text><text class="tx" x="312" y="122" text-anchor="end">一目でわかる図</text>
-              </svg>
-              <figcaption>絡まった関係をほどいて、一目でわかる図と動画にします。</figcaption>
-            </figure>
-            <ul class="cmd__list"><li>図解の制作</li><li>ショート動画</li><li>解説動画（横長）</li><li>動画編集</li><li>商品・人物の撮影</li><li>画像の修正</li></ul>
-          </div>
-          <div class="cmd__panel" id="pc" role="tabpanel" aria-labelledby="tab-c" hidden>
-            <figure class="cmdfig">
-              <svg class="cf cf-c" viewBox="0 0 320 130" role="img" aria-label="ひとつの形が、LP・メール・SNS へ届く図">
-                <path class="mu" d="M78 65 C130 65 140 22 196 22 M78 65 H196 M78 65 C130 65 140 108 196 108"/>
-                <g class="src"><rect class="bc" x="22" y="41" width="56" height="48" rx="8"/><path class="ln" d="M36 56 H64 M36 66 H58 M36 76 H50"/></g>
-                <rect class="pk fl" x="192" y="18" width="8" height="8" rx="2" style="--x:-150px;--y:43px;--d:0"/>
-                <rect class="pk fl" x="192" y="61" width="8" height="8" rx="2" style="--x:-150px;--y:0px;--d:1"/>
-                <rect class="pk fl" x="192" y="104" width="8" height="8" rx="2" style="--x:-150px;--y:-43px;--d:2"/>
-                <g class="pop" style="--d:0"><rect class="bx" x="204" y="8" width="40" height="28" rx="4"/><path class="ln" d="M204 15 H244"/><text class="tx" x="252" y="27">LP</text></g>
-                <g class="pop" style="--d:1"><rect class="bx" x="204" y="52" width="40" height="26" rx="3"/><path class="ln" d="M204 53 L224 67 L244 53"/><text class="tx" x="252" y="70">メール</text></g>
-                <g class="pop" style="--d:2"><rect class="bx" x="212" y="92" width="24" height="34" rx="5"/><circle class="fl" cx="224" cy="104" r="4"/><text class="tx" x="252" y="114">SNS</text></g>
-              </svg>
-              <figcaption>ひとつの形から、LP・メール・SNS へ届けます。</figcaption>
-            </figure>
-            <ul class="cmd__list"><li>LP 制作</li><li>HTML メール</li><li>MA・CRM の運用</li><li>SNS 用の画像</li><li>サムネイル</li><li>ほか ご相談</li></ul>
-          </div>
-        </div>
-      </div>
-      <p class="svc__etc">ほか ご相談ください</p>
-    </section>
-
-    <div class="chap chap--g" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>04</b>事業内容</span><span class="chap__line"></span></div>
-
-    <!-- ===== v009：事業内容（ジョブを選ぶ画面） ===== -->
-    <section class="sec" data-sp id="business" data-exp="40">
-      <p class="en" data-sp>Business</p>
-      <p class="eyebrow rv">BUSINESS</p>
-      <h2 class="h2 rv">四つの仕事から、<br>合うものを選ぶ。</h2>
-      <p class="lead rv"><span class="only-pc">左のカードを選ぶと、右の窓に「できること」が出ます。</span><span class="only-sp">カードを押すと、そのすぐ下に「できること」が開きます。</span></p>
-
-      <!-- v010：PC は左に4つの縦リスト＋右に詳細の窓（sticky）。スマホは押したカードの直下に開くアコーディオン -->
-      <div class="biz" id="biz">
-      <div class="jobs" id="jobs" role="group" aria-label="四つの仕事">
-        <button class="job rv" type="button" data-job="0" aria-expanded="false" aria-controls="jobinfo">
-          <span class="job__no">JOB 01</span><span class="job__sel" aria-hidden="true"><b class="only-pc">選択中</b><b class="only-sp job__chev">▼</b></span>
-          <span class="job__ic"><svg class="ji" viewBox="0 0 60 60" aria-hidden="true"><rect class="s" x="6" y="14" width="40" height="30" rx="7"/><polygon class="f play" points="21,22 21,36 33,29"/><circle class="f up" cx="52" cy="20" r="3" style="--d:0"/><circle class="f up" cx="48" cy="34" r="2.5" style="--d:1"/><circle class="f up" cx="54" cy="44" r="2" style="--d:2"/><path class="s" d="M14 52 H38"/></svg></span>
-          <span class="job__name">YouTube・SNS運用</span>
-          <span class="job__p">YouTube のショートと通常の動画を、企画から投稿まで。2026年10月から続けています。</span>
-          <span class="job__tags"><i>#YouTube</i><i>#ショート</i><i>#X</i><i>#Instagram</i></span>
-        </button>
-        <button class="job rv" type="button" data-job="1" aria-expanded="false" aria-controls="jobinfo">
-          <span class="job__no">JOB 02</span><span class="job__sel" aria-hidden="true"><b class="only-pc">選択中</b><b class="only-sp job__chev">▼</b></span>
-          <span class="job__ic"><svg class="ji" viewBox="0 0 60 60" aria-hidden="true"><rect class="s" x="4" y="10" width="52" height="40" rx="5"/><path class="s" d="M4 19 H56"/><circle class="f" cx="10" cy="14.5" r="1.6"/><circle class="f" cx="15" cy="14.5" r="1.6"/><path class="s" d="M10 44 L22 31 L30 38 L38 28 L50 44"/><circle class="s spin" cx="44" cy="27" r="4" style="stroke-dasharray:4 3"/><rect class="w flash" x="5" y="20" width="50" height="29"/></svg></span>
-          <span class="job__name">写真撮影・WEB制作</span>
-          <span class="job__p">商品・広報の撮影と画像の修正。LP や HTML メールも作ります。</span>
-          <span class="job__tags"><i>#撮影</i><i>#LP</i><i>#WEB</i><i>#HTMLメール</i></span>
-        </button>
-        <button class="job rv" type="button" data-job="2" aria-expanded="false" aria-controls="jobinfo">
-          <span class="job__no">JOB 03</span><span class="job__sel" aria-hidden="true"><b class="only-pc">選択中</b><b class="only-sp job__chev">▼</b></span>
-          <span class="job__ic"><svg class="ji" viewBox="0 0 60 60" aria-hidden="true"><rect class="s" x="12" y="12" width="36" height="36" rx="6"/><path class="s" d="M20 6 V12 M30 6 V12 M40 6 V12 M20 48 V54 M30 48 V54 M40 48 V54 M6 22 H12 M6 38 H12 M48 22 H54 M48 38 H54"/><path class="s" d="M22 36 L30 24 L38 36 Z" style="stroke-width:2"/><circle class="f blink" cx="30" cy="24" r="3.5" style="--d:0"/><circle class="f blink" cx="22" cy="36" r="3.5" style="--d:1"/><circle class="f blink" cx="38" cy="36" r="3.5" style="--d:2"/></svg></span>
-          <span class="job__name">AI開発プログラム</span>
-          <span class="job__p">AI を使った、業務用の小さなツールを作ります。いまは自分の仕事で使うものが中心です。</span>
-          <span class="job__tags"><i>#AI</i><i>#自動化</i><i>#ツール開発</i></span>
-        </button>
-        <button class="job rv" type="button" data-job="3" aria-expanded="false" aria-controls="jobinfo">
-          <span class="job__no">JOB 04</span><span class="job__sel" aria-hidden="true"><b class="only-pc">選択中</b><b class="only-sp job__chev">▼</b></span>
-          <span class="job__ic"><svg class="ji" viewBox="0 0 60 60" aria-hidden="true"><rect class="s" x="6" y="8" width="48" height="44" rx="5"/><path class="s" d="M6 20 H54 M6 32 H54 M22 8 V52 M38 8 V52" style="stroke-width:2"/><rect class="f cell" x="25" y="23" width="10" height="6" style="--d:0"/><rect class="f cell" x="41" y="23" width="10" height="6" style="--d:1"/><rect class="f cell" x="25" y="35" width="10" height="6" style="--d:2"/><rect class="f cell" x="41" y="35" width="10" height="6" style="--d:3"/><rect class="f cell" x="25" y="44" width="26" height="5" style="--d:5"/></svg></span>
-          <span class="job__name">業務効率化Excel</span>
-          <span class="job__p">Excel・VBA・Power Query で、管理表と作業の自動化。</span>
-          <span class="job__tags"><i>#Excel</i><i>#VBA</i><i>#PowerQuery</i></span>
-        </button>
-      </div>
-
-      <div class="win jobinfo" id="jobinfo" role="region" aria-labelledby="jobNo" aria-live="polite">
-        <span class="win__ttl" id="jobNo">JOB 01</span>
-        <div class="jobinfo__in" id="jobIn">
-          <div class="jobinfo__hd"><span class="jobinfo__ic" id="jobIc"></span><div><p class="jobinfo__name" id="jobName"></p><p class="jobinfo__p" id="jobP"></p></div></div>
-          <p class="jobinfo__t" id="jobT">できること</p>
-          <ul id="jobList"></ul>
-          <p class="jobinfo__tags" id="jobTags"></p>
-        </div>
-      </div>
-      </div>
-
-      <!-- 動画と SNS（中身は下のスクリプトの VIDEOS / SNS、latest.json と instagram.json。空なら隠す） -->
-      <div class="media" id="media" hidden>
-        <p class="media__lead rv">日々の小さな発見を、次の誰かの灯りに。</p>
-        <div class="vids" id="vids" hidden><p class="media__ttl">YouTube<small>作った動画</small></p><div class="vids__list" id="vidsList"></div></div>
-        <div class="insta" id="insta" hidden><p class="media__ttl">Instagram<small>最近の投稿</small></p><div class="insta__list" id="instaList"></div></div>
-        <div class="sns" id="sns" hidden><p class="media__ttl">SNS<small>プロフィールへ</small></p><div class="sns__list" id="snsList"></div></div>
-      </div>
-    </section>
-
-    <!-- ===== 進め方（クエスト） ===== -->
-    <div class="chap chap--k" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>05</b>進め方</span><span class="chap__line"></span></div>
-
-    <section class="sec" data-sp id="flow" data-exp="40">
-      <p class="en" data-sp>Flow</p>
-      <p class="eyebrow rv">QUEST LOG</p>
-      <h2 class="h2 rv">ご相談から、<br>形になるまでの冒険。</h2>
-      <p class="lead rv">焦点を合わせる（収束）と、広げて考える（発散）を往復しながら進みます。</p>
-      <div class="road" id="road">
-      <svg class="road__svg" id="roadSvg" aria-hidden="true"></svg>
-      <img class="road__torch" id="torch" src="assets/inforkus-icon-torch-color.svg" alt="" width="36" height="29">
-      <ol class="quest">
-        <li class="q"><span class="q__no">01</span><div class="q__card"><span class="q__stamp">CLEAR</span><p class="q__tag">CONTACT</p><h3 class="q__ttl">お問い合わせ</h3><p class="q__txt">困っていることや作りたいものを、一言でお送りください。まとまっていなくても大丈夫です。</p></div></li>
-        <li class="q"><span class="q__no">02</span><div class="q__card"><span class="q__stamp">CLEAR</span><p class="q__tag">FOCUS</p><h3 class="q__ttl">ヒアリング</h3><p class="q__txt">オンラインで現状と目的を伺い、いちばん効くところに焦点を合わせます。</p></div></li>
-        <li class="q"><span class="q__no">03</span><div class="q__card"><span class="q__stamp">CLEAR</span><p class="q__tag">FORK</p><h3 class="q__ttl">広げて考える</h3><p class="q__txt">仕組みで解くか、図や動画で伝えるか。いくつかの道筋を並べて比べます。</p></div></li>
-        <li class="q"><span class="q__no">04</span><div class="q__card"><span class="q__stamp">CLEAR</span><p class="q__tag">FOCUS</p><h3 class="q__ttl">ご提案</h3><p class="q__txt">道筋を一つに絞り、内容・進め方・期間・費用をまとめてご提案します。</p></div></li>
-        <li class="q"><span class="q__no">05</span><div class="q__card"><span class="q__stamp">CLEAR</span><p class="q__tag">DESIGN</p><h3 class="q__ttl">制作</h3><p class="q__txt">途中で一度お見せし、方向を合わせながら仕上げます。</p></div></li>
-        <li class="q q--goal" data-goal><span class="q__no">06</span><div class="q__card"><span class="q__stamp">LEVEL UP</span><p class="q__tag">LOOP</p><h3 class="q__ttl">振り返って、次のレベルへ</h3><p class="q__txt">使って分かったことを持ち寄り、次の改善へつなげます。</p>
-          <div class="goal__art" aria-hidden="true"><img src="assets/akari_good_AK09_v2.webp" alt="" width="560" height="840" loading="lazy"><img src="assets/aoi_jump_E05.webp" alt="" width="560" height="850" loading="lazy"></div></div></li>
-      </ol>
-      </div>
-    </section>
-
-    <div class="chap" aria-hidden="true" data-sp><span class="chap__line"></span><span class="chap__t"><img src="assets/inforkus-icon-torch-color.svg" alt="" width="24" height="19"><b>06</b>ご相談</span><span class="chap__line"></span></div>
-
-    <!-- ===== 締め ===== -->
-    <section class="sec grid-d close" data-sp id="contact" data-exp="40">
-      <p class="en" data-sp>Contact</p>
-      <p class="eyebrow rv">CONTACT</p>
-      <h2 class="bars rv" style="margin-top:14px">
-        <span class="b b--plain">小さな光を、</span>
-        <span class="b b--core">次の誰かへ。</span>
-      </h2>
-      <p class="close__p rv">気づいたことを形にして渡すと、受け取った人がまた次へつないでくれる。その最初の一歩を、一緒に。</p>
-
-      <div class="win status rv">
-        <span class="win__ttl">冒険の記録</span>
-        <div class="status__row"><span>あなた</span><span class="status__lv">Lv.<span class="js-lv">1</span></span></div>
-        <div class="bar"><i class="js-exp"></i></div>
-        <p class="status__exp">EXP <span class="js-expn">0</span> / <span class="js-expmax">100</span></p>
-        <ul class="status__sk js-skills"><li class="none">まだ ありません</li></ul>
-      </div>
-
-      <div class="win choice rv">
-        <span class="win__ttl">？</span>
-        <p class="choice__q" id="choiceQ">冒険の準備は できた？</p>
-        <div class="choice__btns">
-          <button type="button" data-choice="yes">はい</button>
-          <button type="button" data-choice="no">まだ ちょっと…</button>
-        </div>
-      </div>
-      <a class="btn btn--accent close__cta" id="closeCta" href="#contactForm">相談フォームへ <span aria-hidden="true">→</span></a>
-
-      <div class="close__art rv" data-sp><img src="assets/close_G06_v2.webp" alt="笑顔で手を振るあかり・トーチ・aoi" width="1200" height="795" loading="lazy"></div>
-
-      <!-- v010：ご相談フォーム（送り先は Google フォーム。設定はスクリプト先頭の GFORM） -->
-      <form class="win qform rv" id="contactForm" novalidate aria-labelledby="qfTtl">
-        <span class="win__ttl" id="qfTtl">ぼうけんの しょ</span>
-        <p class="qform__h">ご相談フォーム</p>
+    <div class="contact__form">
+      <!-- ご相談フォーム（送り先は Google フォーム。設定は site.js の先頭の GFORM） -->
+      <form class="qform" id="contactForm" novalidate aria-labelledby="qfTtl">
+        <p class="qform__h" id="qfTtl">ご相談フォーム</p>
         <p class="qform__lead">書いて送ると、inforkus に届きます。返信は、いただいたメールアドレスへお送りします。</p>
         <div class="qf">
           <label class="qf__lb" for="qfName">お名前 <em>必須</em></label>
@@ -1392,817 +449,48 @@ fieldset.qf[aria-invalid="true"] .qf__opts{outline:2px dashed var(--muted);outli
         </fieldset>
         <div class="qf">
           <label class="qf__lb" for="qfMsg">ご相談内容 <em>必須</em></label>
-          <textarea class="qf__in" id="qfMsg" name="msg" rows="6" maxlength="3000" required aria-describedby="qfMsgErr" placeholder="困っていること・作りたいものを、わかる範囲で書いてください。"></textarea>
+          <textarea class="qf__in" id="qfMsg" name="msg" rows="5" maxlength="3000" required aria-describedby="qfMsgErr" placeholder="困っていること・作りたいものを、わかる範囲で書いてください。"></textarea>
           <p class="qf__err" id="qfMsgErr"></p>
         </div>
         <p class="qform__pv">送っていただいた内容は、ご相談への返信にだけ使います。</p>
-        <button class="btn btn--accent qform__send" id="qfSend" type="submit">この内容で おくる <span aria-hidden="true">→</span></button>
+        <button class="btn btn--cta btn--lg qform__send" id="qfSend" type="submit">この内容で送る<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
         <p class="qform__note" id="qfNote" role="status"></p>
+        <noscript><p class="qform__nojs">このフォームは JavaScript を使って送ります。動かないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSepdLgKCwcPGBJKYdjjmpFOfrKvU8FZFDrbHaPdpBKFR_PCcw/viewform" target="_blank" rel="noopener">Google フォーム</a>から送れます。</p></noscript>
       </form>
-      <div class="win qdone" id="qfDone" tabindex="-1" hidden>
-        <span class="win__ttl">セーブ</span>
-        <p class="qdone__t" id="qfDoneT">ぼうけんの しょを おくった！</p>
+      <div class="qdone" id="qfDone" tabindex="-1" hidden>
+        <p class="qdone__s">SAVE</p>
+        <p class="qdone__t" id="qfDoneT">ご相談を送りました。</p>
         <p class="qdone__p">ご相談を受け取りました。いただいたメールアドレスへ、inforkus から返信します。</p>
       </div>
-    </section>
 
-    <footer class="ft"><img src="assets/inforkus-logo-full-white.svg" alt="inforkus" width="110" height="28"><span>© 2026 inforkus</span></footer>
-  </main>
-
-</div>
-
-<!-- 下部の HUD（v009：BGM の小さな再生プレーヤー。線を押す・ドラッグすると、その位置から再生） -->
-<div class="win hud-m" aria-label="BGM とステータス">
-  <div class="hud-m__row">
-    <button class="pp js-snd" type="button" aria-pressed="false" aria-label="BGM を再生"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3,1 13,7 3,13"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg></button>
-    <div class="np">
-      <p class="np__t"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>これもレベルアップ</span></p>
-      <div class="seek" id="seek" role="slider" tabindex="0" aria-label="BGM の再生位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
-        <div class="seek__rail"><i class="seek__fill"></i></div>
-        <span class="seek__thumb"></span>
-        <span class="seek__tip" id="seekTip">0:00</span>
+      <!-- 遊び：はい／まだ ちょっと… -->
+      <div class="choice rv" data-rv>
+        <p class="choice__q" id="choiceQ">送る準備は できた？</p>
+        <div class="choice__btns">
+          <button type="button" data-choice="yes"><span aria-hidden="true">▶</span>はい</button>
+          <button type="button" data-choice="no"><span aria-hidden="true">▶</span>まだ ちょっと…</button>
+        </div>
+        <p class="choice__lv">ここまでの記録<b>Lv.<span class="js-lv">1</span></b></p>
       </div>
-      <p class="np__time"><span id="tCur">0:00</span><span id="tDur">-:--</span></p>
     </div>
-    <div class="hlv"><span class="lv">Lv.<span class="js-lv">1</span></span><div class="bar"><i class="js-exp"></i></div></div>
-    <button class="snd se js-se" type="button" data-lv="1" aria-label="効果音の大きさ（押すたびに 小・中・大・なし）"><span class="lvl"><i></i><i></i><i></i></span><span class="se__txt">小</span></button>
   </div>
-</div>
+</section>
+</main>
 
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  /* ===== v010：ご相談フォームの送り先（Google フォーム） =====
-     ・action：https://docs.google.com/forms/d/e/〈フォームのID〉/formResponse
-     ・name／email／kind／msg：各質問の 'entry.数字'（フォームの「事前入力した URL を取得」で分かる）
-     ・ご相談の種類は、Google フォーム側の選択肢の文字列を、下のラジオの value と完全に同じにする
-       （YouTube・SNS運用／写真撮影・WEB制作／AI開発プログラム／業務効率化Excel／その他）
-     ・action が空のときは、送信ボタンを止めて「フォームは準備中です」と出す */
-  const GFORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSepdLgKCwcPGBJKYdjjmpFOfrKvU8FZFDrbHaPdpBKFR_PCcw/formResponse', name: 'entry.627087360', email: 'entry.877501291', kind: 'entry.649553071', msg: 'entry.1438209035' };
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
-  /* v009：読み込み直しても、いつも先頭から始める */
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  const toTop = () => scrollTo({ top: 0, behavior: 'instant' });
-  toTop(); addEventListener('load', toTop);
+<footer class="ft">
+  <div class="wrap ft__in">
+    <img src="assets/inforkus-logo-full-white.svg" alt="inforkus あたらしい視点で、つながる知識。" width="150" height="39" loading="lazy">
+    <ul class="ft__nav">
+      <li><a href="#works">作品</a></li>
+      <li><a href="#service">できること</a></li>
+      <li><a href="#origin">名前と考え方</a></li>
+      <li><a href="#flow">進め方</a></li>
+      <li><a href="#contact">相談する</a></li>
+    </ul>
+    <p class="ft__c">© 2026 inforkus</p>
+  </div>
+</footer>
 
-  /* ===== 音：BGM「これもレベルアップ」と効果音（inforkus_se_rpg_v1） ===== */
-  /* v004：http で開いたときは Web Audio で鳴らす（iPhone は audio 要素の音量を変えられず、操作のあとの音も止められるため） */
-  const AC = /^https?:$/.test(location.protocol) && (window.AudioContext || window.webkitAudioContext);
-  const SE_NAMES = ['levelup', 'cursor', 'confirm', 'item', 'skill', 'save', 'coin', 'clear'];
-  const Sound = {
-    on: false,
-    bgm: new Audio('assets/audio/bgm_koremo_levelup.mp3'),
-    se: {}, buf: {}, ctx: null, bgmGain: null,
-    vol: 0.22,
-    seLv: 1, // 0 なし・1 小・2 中・3 大
-    seGain: [0, 0.35, 0.6, 1],
-    init() {
-      this.bgm.loop = true; this.bgm.volume = this.vol; this.bgm.preload = 'auto'; this.bgm.setAttribute('playsinline', '');
-      if (!AC) SE_NAMES.forEach((n) => { const a = new Audio(`assets/audio/se_${n}.mp3`); a.preload = 'auto'; this.se[n] = a; });
-      $$('.js-snd').forEach((b) => b.addEventListener('click', () => this.set(!this.on)));
-      const saved = localStorage.getItem('ifk-se'); if (saved !== null) this.seLv = +saved;
-      $$('.js-se').forEach((b) => b.addEventListener('click', () => { this.unlock(); this.setSe((this.seLv + 1) % 4); this.play('confirm', 0.6); }));
-      this.setSe(this.seLv);
-    },
-    unlock() { // 押した操作の中で呼ぶ
-      if (!AC) return;
-      if (!this.ctx) {
-        this.ctx = new AC();
-        this.bgmGain = this.ctx.createGain(); this.bgmGain.gain.value = this.vol;
-        this.ctx.createMediaElementSource(this.bgm).connect(this.bgmGain).connect(this.ctx.destination);
-        this.bgm.volume = 1;
-        SE_NAMES.forEach((n) => fetch(`assets/audio/se_${n}.mp3`).then((r) => r.arrayBuffer())
-          .then((d) => new Promise((ok, ng) => this.ctx.decodeAudioData(d, ok, ng))).then((b) => { this.buf[n] = b; }).catch(() => {}));
-      }
-      if (this.ctx.state !== 'running') this.ctx.resume();
-    },
-    set(on) {
-      this.on = on;
-      if (on) { this.unlock(); this.bgm.play().catch(() => {}); } else this.bgm.pause();
-      $$('.js-snd').forEach((b) => {
-        b.setAttribute('aria-pressed', on);
-        const t = b.querySelector('.snd__txt');
-        if (t) t.textContent = on ? 'BGM ON' : 'BGM OFF';
-        else b.setAttribute('aria-label', on ? 'BGM を一時停止' : 'BGM を再生');
-      });
-    },
-    setSe(lv) {
-      this.seLv = lv; localStorage.setItem('ifk-se', lv);
-      const name = ['なし', '小', '中', '大'][lv];
-      $$('.js-se').forEach((b) => {
-        b.dataset.lv = lv;
-        b.querySelector('.se__txt').textContent = b.closest('.hud-m') ? name : 'SE ' + name;
-      });
-    },
-    play(n, v = 0.5) {
-      if (!this.on || !this.seLv) return;
-      const g = Math.min(1, v * this.seGain[this.seLv]);
-      if (this.ctx) {
-        if (!this.buf[n]) return;
-        const src = this.ctx.createBufferSource(), gain = this.ctx.createGain();
-        src.buffer = this.buf[n]; gain.gain.value = g; src.connect(gain).connect(this.ctx.destination); src.start();
-      } else if (this.se[n]) {
-        const a = this.se[n].cloneNode(); a.volume = g; a.play().catch(() => {});
-      }
-    },
-    duck(ms) {
-      if (!this.on) return;
-      const setV = (x) => { if (this.bgmGain) this.bgmGain.gain.setTargetAtTime(x, this.ctx.currentTime, 0.1); else this.bgm.volume = x; };
-      setV(this.vol * 0.5);
-      clearTimeout(this._d); this._d = setTimeout(() => setV(this.vol), ms);
-    },
-  };
-  Sound.init();
-  let lastCur = 0;
-  const cursor = () => { const t = performance.now(); if (Sound.seLv >= 2 && t - lastCur > 120) { lastCur = t; Sound.play('cursor', 0.2); } };
-
-  /* ===== 粒子（レベルアップ・宝箱） ===== */
-  const cv = $('#fx'), cx = cv.getContext('2d');
-  let parts = [], raf = 0;
-  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
-  fit(); addEventListener('resize', fit);
-  const COLORS = ['#1C6047', '#A7A196', '#2B2825', '#1C6047'];
-  function burst(x, y, n = 60, spread = 9) {
-    if (RM) return;
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2, s = Math.random() * spread + 2;
-      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, life: 1, size: Math.random() * 6 + 3,
-        c: COLORS[i % COLORS.length], star: Math.random() < 0.35, rot: Math.random() * 6 });
-    }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-  function tick() {
-    const d = devicePixelRatio;
-    cx.clearRect(0, 0, cv.width, cv.height);
-    parts = parts.filter((p) => p.life > 0);
-    parts.forEach((p) => {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.vx *= 0.98; p.life -= 0.013; p.rot += 0.1;
-      cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c;
-      cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.rot);
-      const s = p.size * d;
-      if (p.star) { cx.fillRect(-s, -s / 5, s * 2, s / 2.5); cx.fillRect(-s / 5, -s, s / 2.5, s * 2); }
-      else cx.fillRect(-s / 2, -s / 2, s, s);
-      cx.restore();
-    });
-    raf = parts.length ? requestAnimationFrame(tick) : 0;
-    if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
-  }
-
-  /* ===== 経験値とレベル ===== */
-  const MSG = ['', '', '新しい見方 を おぼえた！', '焦点の合わせ方 を おぼえた！', '仕組みの力 を手に入れた！',
-    '冒険の進め方 が わかった！', '次の誰かへ 光をわたせるようになった！', 'すべての見方 を マスターした！'];
-  const LV = { exp: 0, lv: 1, max: 7, per: 100 };
-  const queue = []; let showing = false;
-  function hud() {
-    const inLv = LV.lv >= LV.max ? LV.per : LV.exp - (LV.lv - 1) * LV.per;
-    $$('.js-lv').forEach((e) => (e.textContent = LV.lv >= LV.max ? 'MAX' : LV.lv));
-    $$('.js-exp').forEach((e) => (e.style.width = Math.min(100, inLv / LV.per * 100) + '%'));
-    $$('.js-expn').forEach((e) => (e.textContent = LV.exp));
-    $$('.js-expmax').forEach((e) => (e.textContent = Math.min(LV.lv, LV.max - 1) * LV.per));
-  }
-  function floatExp(n) {
-    const anchor = $$('.js-exp').find((e) => e.offsetParent) || document.body;
-    const r = anchor.getBoundingClientRect();
-    const s = document.createElement('span');
-    s.className = 'expfloat'; s.textContent = `+${n} EXP`;
-    s.style.left = r.left + r.width / 2 - 30 + 'px'; s.style.top = r.top - 24 + 'px';
-    document.body.appendChild(s); setTimeout(() => s.remove(), 1300);
-  }
-  function gain(n) {
-    if (LV.lv >= LV.max) return;
-    LV.exp += n; floatExp(n);
-    const next = Math.min(LV.max, 1 + Math.floor(LV.exp / LV.per));
-    while (LV.lv < next) { queue.push([LV.lv, LV.lv + 1]); LV.lv++; }
-    hud(); runQueue();
-  }
-  async function runQueue() {
-    if (showing || !queue.length) return;
-    showing = true;
-    const [from, to] = queue.shift();
-    $('#lvFrom').textContent = from; $('#lvTo').textContent = to >= LV.max ? 'MAX' : to;
-    $('#lvMsg').textContent = MSG[to] || MSG[MSG.length - 1];
-    const el = $('#lvup'); el.classList.remove('is-on'); void el.offsetWidth; el.classList.add('is-on');
-    Sound.duck(2200); Sound.play('levelup', 0.55);
-    setTimeout(() => { const lr = el.getBoundingClientRect(); burst(lr.left + 50, lr.top + lr.height / 2, 36, 6); }, RM ? 0 : 420);
-    const v = $('#ver'); if (v) v.textContent = `1.${to - 1}.0`;
-    await wait(2600);
-    el.classList.remove('is-on'); await wait(450);
-    showing = false; runQueue();
-  }
-  const skills = $('.js-skills');
-  function learn(name) {
-    const none = skills.querySelector('.none'); if (none) none.remove();
-    const li = document.createElement('li'); li.textContent = name; skills.appendChild(li);
-  }
-  let toastT;
-  function toast(html) {
-    const t = $('#toast'); t.innerHTML = html; t.classList.add('is-on');
-    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-on'), 2400);
-  }
-  hud();
-
-  /* ===== 文字を1字ずつ出す ===== */
-  async function type(el, text, speed = 45) {
-    el.textContent = '';
-    if (RM) { el.textContent = text; return; }
-    el.classList.add('cur');
-    for (const ch of text) { el.textContent += ch; await wait(speed); }
-    el.classList.remove('cur');
-  }
-
-  /* ===== はじめる画面 → ファーストビューの演出 ===== */
-  async function heroSequence() {
-    await type($('#t1'), '新しい見方 を よみこんでいます…', 38);
-    const bar = $('#tbar'), pct = $('#tpct');
-    for (let p = 0; p <= 100; p += 4) { bar.style.width = p + '%'; pct.textContent = p + '%'; await wait(28); }
-    await type($('#t2'), 'アップデート かんりょう！ ver.1.0.0 ▶ 1.1.0', 30);
-    $('#ver').textContent = '1.1.0';
-    Sound.play('save', 0.5);
-    await type($('#heroMsg'), 'ようこそ！ スクロールすると 経験値が たまって、レベルアップしていくよ。', 40);
-  }
-  $$('[data-start]').forEach((b) => {
-    b.addEventListener('mouseenter', cursor);
-    b.addEventListener('click', () => {
-      Sound.set(b.dataset.start === 'on');
-      Sound.play('confirm', 0.6);
-      $('#flash').classList.add('is-on');
-      $('#start').classList.add('is-out');
-      document.body.classList.remove('is-locked');
-      toTop();
-      setTimeout(heroSequence, RM ? 0 : 500);
-    });
-  });
-  $('[data-start="on"]').focus({ preventScroll: true });
-
-  /* ===== 出現 ===== */
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.rv').forEach((el) => io.observe(el));
-
-  /* ===== 節に入ったら経験値 ===== */
-  const ioExp = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting && !document.body.classList.contains('is-locked')) {
-      gain(+e.target.dataset.exp); ioExp.unobserve(e.target);
-    }
-  }), { rootMargin: '0px 0px -35% 0px' }); // v009：図解で背の高い節もあるので、割合ではなく「画面の上 65% に入ったら」
-  $$('[data-exp]').forEach((el) => ioExp.observe(el));
-
-  /* ===== パーティのカルーセル ===== */
-  const car = $('#car'), mems = $$('.mem', car), prog = $('#carProg'), [cPrev, cNext] = $$('.car__btn');
-  let cHold = 0, cVis = false;
-  const step = () => mems[1].offsetLeft - mems[0].offsetLeft;
-  const onCar = () => {
-    const max = car.scrollWidth - car.clientWidth, per = car.clientWidth / car.scrollWidth;
-    prog.style.width = per * 100 + '%'; prog.style.left = (max ? car.scrollLeft / max : 0) * (100 - per * 100) + '%';
-    const cr = car.getBoundingClientRect();
-    mems.forEach((m) => { const r = m.getBoundingClientRect(); m.classList.toggle('is-cur', Math.min(r.right, cr.right) - Math.max(r.left, cr.left) > r.width * 0.7); });
-    $$('.mem.is-cur .bar i', car).forEach((b) => (b.style.width = b.dataset.w + '%'));
-    cPrev.disabled = car.scrollLeft < 4; cNext.disabled = false;
-  };
-  car.addEventListener('scroll', () => requestAnimationFrame(onCar), { passive: true });
-  const go = (d) => { const max = car.scrollWidth - car.clientWidth;
-    car.scrollTo({ left: d > 0 && car.scrollLeft > max - 4 ? 0 : car.scrollLeft + d * step(), behavior: RM ? 'auto' : 'smooth' }); };
-  $$('.car__btn').forEach((b) => b.addEventListener('click', () => { cHold = Date.now(); Sound.play('cursor', 0.4); go(+b.dataset.dir); }));
-  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => car.addEventListener(ev, () => (cHold = Date.now()), { passive: true }));
-  car.addEventListener('mouseenter', () => (cHold = Date.now() + 1e9)); car.addEventListener('mouseleave', () => (cHold = Date.now()));
-  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); cHold = Date.now(); go(e.key === 'ArrowRight' ? 1 : -1); } });
-  new IntersectionObserver((es) => { cVis = es[0].isIntersecting; if (cVis) { car.classList.add('is-ready'); onCar(); } }, { threshold: 0.5 }).observe(car);
-  setInterval(() => { if (cVis && !RM && !document.hidden && Date.now() - cHold > 6000) go(1); }, 4500);
-
-  /* ===== 見出しを1字ずつ（v009：節の見出しにも。改行と強調はそのまま残す） ===== */
-  const splitCh = (root) => {
-    let i = 0;
-    const walk = (node) => [...node.childNodes].forEach((c) => {
-      if (c.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        [...c.textContent].forEach((ch) => {
-          if (/\s/.test(ch)) { f.append(ch); return; }
-          const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = ch; f.append(s);
-        });
-        c.replaceWith(f);
-      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
-    });
-    walk(root);
-  };
-  $$('.bars .b').forEach(splitCh);
-  $$('.h2').forEach((h) => { h.setAttribute('aria-label', h.textContent.replace(/\s+/g, '')); splitCh(h); [...h.children].forEach((c) => c.setAttribute('aria-hidden', 'true')); });
-
-  /* ===== ヘッダー：いまの節に下線（隠す・出すはスクロールの処理の中） ===== */
-  const hd = $('#hd'); let lastY = 0;
-  const navs = $$('.hd__nav a');
-  const ioNav = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navs.forEach((a) => a.classList.toggle('is-cur', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach((el) => ioNav.observe(el));
-
-  /* ===== メニュー ===== */
-  const menuBtn = $('#menuBtn'), menu = $('#menu');
-  const isMenu = () => document.body.classList.contains('is-menu');
-  const setMenu = (on) => {
-    document.body.classList.toggle('is-menu', on);
-    menuBtn.setAttribute('aria-expanded', on); menuBtn.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニューを開く');
-    menu.setAttribute('aria-hidden', !on);
-    Sound.play('cursor', 0.4);
-    if (on) setTimeout(() => $('.menu__list a', menu).focus({ preventScroll: true }), 300);
-  };
-  menuBtn.addEventListener('click', () => setMenu(!isMenu()));
-  $$('[data-close], a', menu).forEach((el) => el.addEventListener('click', () => setMenu(false)));
-  $$('.menu__list a', menu).forEach((a) => a.addEventListener('mouseenter', cursor));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isMenu()) { setMenu(false); menuBtn.focus(); } });
-
-  /* ===== スクロールに合わせた演出：画面に入る量を --p（0→1）で渡す ===== */
-  /* v009：ヘッダーの出し入れ・絵の奥行き・図解・道のり・再生バーも、この1つの rAF でまとめて動かす */
-  const sps = $$('[data-sp]'), hdBar = $('#hdBar'), fvTxt = $$('.fv__h, .fv__p'), fvImg = $('.fv__stage img');
-  const clamp = (v) => Math.max(0, Math.min(1, v));
-  const seg = (v, a, b) => clamp((v - a) / (b - a));
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const locked = () => document.body.classList.contains('is-locked');
-  // v010：舞台（sticky）は内容の高さ。画面の中央に止め（T）、後ろの .story__run の長さが図解の進む距離
-  const storyV = (el, vh) => {
-    const st = el.firstElementChild, sh = st.offsetHeight, T = Math.max(64, Math.round((vh - sh) / 2));
-    if (st._t !== T) { st._t = T; st.style.setProperty('--st', T + 'px'); }
-    const r = el.getBoundingClientRect();
-    return { v: clamp((T - r.top) / (r.height - sh || 1)), near: r.bottom > -vh && r.top < vh * 2, top: r.top - T };
-  };
-  const setCur = (list, k) => list.forEach((e, i) => e.classList.toggle('is-cur', i === k));
-
-  /* --- About：Focus → Fork us → Info → 名前 --- */
-  const aSt = $('#aboutStory'), aCaps = $$('.cap', aSt), aSteps = $$('.step', aSt);
-  const CX = 320, CY = 140;
-  const bDots = [...Array(18)].map((_, i) => {
-    const a = i * 2.399, rr = 120 + ((i * 47) % 150);
-    return { el: mk('circle', { class: 'b-dot', r: 4 + (i % 3) }, $('#bDots')), x: CX + Math.cos(a) * rr * 1.02, y: CY + Math.sin(a) * rr * 0.5 };
-  });
-  const bBr = [];
-  [-90, -30, 30, 90, 150, 210].forEach((deg, i) => {
-    const a = deg * Math.PI / 180, x1 = CX + Math.cos(a) * 14, y1 = CY + Math.sin(a) * 14, x2 = CX + Math.cos(a) * 86, y2 = CY + Math.sin(a) * 86;
-    bBr.push({ el: mk('path', { class: 'b-br', d: `M${x1} ${y1} L${x2} ${y2}`, pathLength: 1, 'stroke-dasharray': 1 }, $('#bBr')), k: i, lv: 1, a });
-    [-25, 25].forEach((d, j) => {
-      const b = a + d * Math.PI / 180, x3 = x2 + Math.cos(b) * 48, y3 = y2 + Math.sin(b) * 48;
-      bBr.push({ el: mk('path', { class: 'b-br b-br2', d: `M${x2} ${y2} L${x3} ${y3}`, pathLength: 1, 'stroke-dasharray': 1 }, $('#bBr')), k: i * 2 + j, lv: 2,
-        tip: mk('circle', { class: 'b-tip', cx: x3, cy: y3, r: 5 }, $('#bBr')) });
-    });
-  });
-  const bPulse = bBr.filter((b) => b.lv === 1).map((b) => ({ el: mk('circle', { class: 'b-pulse', r: 4, opacity: 0 }, $('#bPulse')), a: b.a }));
-  const bLens = $('#bLens'), bHalo = $('#bHalo'), bCore = $('#bCore'), bWord = $('#bWord'), bBrk = [$('#bBrk1'), $('#bBrk2')];
-  bBrk.forEach((p) => p.setAttribute('stroke-dasharray', 1));
-  const drawAbout = (v) => {
-    bDots.forEach((d, i) => {
-      const f = ease(seg(v, 0.02 + i * 0.004, 0.19 + i * 0.004));
-      d.el.setAttribute('cx', (d.x + (CX - d.x) * f).toFixed(1)); d.el.setAttribute('cy', (d.y + (CY - d.y) * f).toFixed(1));
-      d.el.setAttribute('opacity', (1 - seg(f, 0.85, 1)).toFixed(2));
-    });
-    const f = ease(seg(v, 0.02, 0.22));
-    bLens.setAttribute('r', (150 - 128 * f).toFixed(1)); bLens.setAttribute('opacity', (1 - seg(v, 0.22, 0.3)).toFixed(2));
-    const g = seg(v, 0.27, 0.47);
-    bBr.forEach((b) => {
-      const t = b.lv === 1 ? ease(seg(g, b.k * 0.05, 0.45 + b.k * 0.05)) : ease(seg(g, 0.5 + b.k * 0.025, 0.72 + b.k * 0.025));
-      b.el.setAttribute('stroke-dashoffset', (1 - t).toFixed(3));
-      if (b.tip) b.tip.setAttribute('opacity', seg(t, 0.85, 1).toFixed(2));
-    });
-    const h = seg(v, 0.52, 0.72);
-    bPulse.forEach((p, i) => {
-      const x = (h * 2 + i / 6) % 1, tri = 1 - Math.abs(2 * x - 1), rr = 14 + tri * 72;
-      p.el.setAttribute('cx', (CX + Math.cos(p.a) * rr).toFixed(1)); p.el.setAttribute('cy', (CY + Math.sin(p.a) * rr).toFixed(1));
-      p.el.setAttribute('opacity', h > 0 && h < 1 ? Math.sin(Math.PI * h).toFixed(2) : 0);
-    });
-    bHalo.setAttribute('r', (14 + 26 * h).toFixed(1)); bHalo.setAttribute('opacity', (0.22 * h).toFixed(2));
-    bCore.setAttribute('r', (9 + 5 * f + 4 * h).toFixed(1));
-    const n = ease(seg(v, 0.77, 0.92));
-    bWord.setAttribute('opacity', n.toFixed(2)); bWord.setAttribute('transform', `translate(0 ${((1 - n) * 16).toFixed(1)})`);
-    bBrk.forEach((p, i) => p.setAttribute('stroke-dashoffset', (1 - ease(seg(v, 0.84 + i * 0.05, 0.94 + i * 0.05))).toFixed(3)));
-    const k = Math.min(3, Math.floor(v * 4));
-    setCur(aCaps, k); aSteps.forEach((s, i) => s.classList.toggle('is-on', i <= k));
-  };
-
-  /* --- Update：三つの軸（段ごとにスキルを解放） --- */
-  const uSt = $('#updStory'), uFigs = $$('.ufig', uSt), uNodes = $$('.node', uSt), uSteps = $$('.step', uSt);
-  const uaTrail = $('#uaTrail'), uaL = uaTrail.getTotalLength(), uaEye = $('#uaEye'), uaCone = $('#uaCone'), uaTop = $('#uaTop');
-  const uaSq = [...Array(12)].map((_, i) => ({ x: 110 + i * 42, el: mk('rect', { class: 'sq', x: 101 + i * 42, y: 298, width: 18, height: 18, rx: 3 }, $('#uaSq')) }));
-  const drawA = (t) => {
-    const p = uaTrail.getPointAtLength(t * uaL), k = clamp((270 - p.y) / 160), w = 22 + 120 * k;
-    uaTrail.style.strokeDashoffset = 1 - t;
-    uaEye.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-    uaCone.setAttribute('points', `${p.x},${p.y} ${p.x - w},298 ${p.x + w},298`);
-    uaSq.forEach((s) => s.el.classList.toggle('is-lit', Math.abs(s.x - p.x) < w));
-    uaTop.setAttribute('opacity', (0.3 + 0.7 * k).toFixed(2));
-  };
-  const ubVars = [...$('#ubVars').children];
-  const drawB = (t) => ubVars.forEach((g, i) => {
-    const inner = i % 2 === 0, rx = inner ? 150 : 256, ry = inner ? 86 : 138;
-    const a = (i / 6) * Math.PI * 2 + t * Math.PI * 2 * (inner ? 1 : -0.6);
-    g.setAttribute('transform', `translate(${(320 + Math.cos(a) * rx).toFixed(1)} ${(170 + Math.sin(a) * ry).toFixed(1)}) rotate(${(t * 360 * (inner ? 1 : -1)).toFixed(0)})`);
-  });
-  const ucL = [0, 1, 2].map((i) => $('#ucL' + i)), ucC = [0, 1, 2].map((i) => $('#ucC' + i)), ucFly = [...$('#ucFly').children], ucIdea = $('#ucIdea');
-  const drawC = (t) => {
-    ucIdea.setAttribute('opacity', (0.5 + 0.5 * seg(t, 0, 0.15)).toFixed(2));
-    ucL.forEach((l, i) => {
-      const s = ease(seg(t, 0.1 + i * 0.14, 0.45 + i * 0.14)), L = l.getTotalLength(), p = l.getPointAtLength(s * L);
-      l.style.strokeDashoffset = 1 - s;
-      ucFly[i].setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(0.6 + 0.4 * Math.sin(Math.PI * s)).toFixed(2)})`);
-      ucFly[i].setAttribute('opacity', s > 0 && s < 1 ? 1 : 0);
-      ucC[i].setAttribute('opacity', (0.25 + 0.75 * seg(t, 0.4 + i * 0.14, 0.52 + i * 0.14)).toFixed(2));
-    });
-  };
-  const uDone = [false, false, false];
-  const unlockU = (k) => {
-    if (uDone[k] || locked()) return;
-    uDone[k] = true;
-    const n = uNodes[k], name = n.dataset.skill;
-    n.classList.add('is-on'); uSteps[k].classList.add('is-on');
-    learn(name); Sound.play('skill', 0.45);
-    toast(`スキル『${name}』を おぼえた！`);
-    const r = (RM ? n : uFigs[k]).getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 24, 5);
-    [$('#updVer'), ...$$('.js-updver')].forEach((e) => { e.textContent = `1.${uDone.filter(Boolean).length}.0`; });
-    gain(30);
-  };
-  const drawUpd = (v, top) => {
-    const tt = [0, 1, 2].map((i) => clamp(v * 3 - i));
-    drawA(tt[0]); drawB(tt[1]); drawC(tt[2]);
-    const k = Math.min(2, Math.floor(v * 3));
-    setCur(uFigs, k); setCur(uNodes, k);
-    if (top <= 0) for (let i = 0; i < 3; i++) if (v >= i / 3 + 0.04) unlockU(i);
-  };
-  if (RM) {
-    drawAbout(1); drawA(1); drawB(0.15); drawC(1);
-    const ioU = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !locked()) { unlockU(uNodes.indexOf(e.target)); ioU.unobserve(e.target); } }), { threshold: 0.7 });
-    uNodes.forEach((n) => ioU.observe(n));
-  }
-
-  /* --- 進め方：たいまつが道を進み、通った手順が CLEAR になる --- */
-  const road = $('#road'), roadSvg = $('#roadSvg'), torch = $('#torch'), qs = $$('.q', road), qNos = qs.map((q) => $('.q__no', q));
-  const rBase = mk('path', { class: 'road__base' }, roadSvg), rLit = mk('path', { class: 'road__lit' }, roadSvg);
-  // 01→02 収束、02→03 発散、03→04 収束、04→05 まっすぐ、05→06 往復（ループ）
-  const SHAPE = ['in', 'out', 'in', '', 'loop'];
-  const rSide = SHAPE.map((s) => (s ? [mk('path', { class: 'road__side' }, roadSvg), mk('path', { class: 'road__side' }, roadSvg)] : []));
-  const qClear = qs.map(() => false);
-  const clearQ = (i) => {
-    if (qClear[i] || locked()) return;
-    qClear[i] = true; const q = qs[i]; q.classList.add('is-clear');
-    if (q.hasAttribute('data-goal')) {
-      Sound.play('clear', 0.5);
-      const r = q.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 40, 60, 8);
-      learn('クエストの進め方'); gain(60);
-    } else { Sound.play('coin', 0.2); gain(15); }
-  };
-  const drawRoad = (vh) => {
-    const rr = road.getBoundingClientRect();
-    if (rr.bottom < -vh || rr.top > vh * 2) return;
-    const pts = qNos.map((n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - rr.left, y: r.top + r.height / 2 - rr.top }; });
-    const x = pts[0].x, y0 = pts[0].y, yN = pts[pts.length - 1].y, w = 17;
-    roadSvg.setAttribute('height', rr.height); roadSvg.style.height = rr.height + 'px';
-    rBase.setAttribute('d', `M${x} ${y0} V${yN}`);
-    SHAPE.forEach((s, i) => {
-      if (!s) return;
-      const a = pts[i].y + 30, b = pts[i + 1].y - 30, m = (a + b) / 2;
-      rSide[i].forEach((p, j) => {
-        const sx = j ? x + w : x - w;
-        const d = s === 'in' ? `M${sx} ${a} C${sx} ${m} ${x} ${m} ${x} ${b}`
-          : s === 'out' ? `M${x} ${a} C${x} ${m} ${sx} ${m} ${sx} ${b}`
-          : j ? `M${x} ${a} C${x + 2.4 * w} ${a} ${x + 2.4 * w} ${b} ${x} ${b}` : `M${x} ${b} C${x - 2.4 * w} ${b} ${x - 2.4 * w} ${a} ${x} ${a}`;
-        p.setAttribute('d', d);
-      });
-    });
-    // たいまつは番号の箱の下をくぐる。始まりは 01 の上、終わりは 06 の下
-    const reach = vh * 0.62 - rr.top, ty = RM ? yN + 50 : Math.max(y0 - 36, Math.min(yN + 50, reach));
-    rLit.setAttribute('d', `M${x} ${y0} V${Math.max(y0, Math.min(yN, ty))}`);
-    torch.style.transform = `translate(${x}px, ${ty}px)`;
-    pts.forEach((p, i) => { if (reach >= p.y) clearQ(i); });
-    SHAPE.forEach((s, i) => rSide[i].forEach((p) => p.classList.toggle('is-on', reach >= pts[i + 1].y)));
-  };
-
-  /* --- 下の再生プレーヤー：BGM の再生位置（Sound.bgm は audio 要素。Web Audio のときも同じ要素を通すので currentTime で動かせる） --- */
-  const seek = $('#seek'), seekTip = $('#seekTip'), tCur = $('#tCur'), tDur = $('#tDur'), bgm = Sound.bgm;
-  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-  const dur = () => (isFinite(bgm.duration) && bgm.duration > 0 ? bgm.duration : 0);
-  let drag = false, dragF = 0;
-  const showPos = (f) => {
-    const d = dur(), t = f * d;
-    seek.style.setProperty('--sk', f.toFixed(4));
-    tCur.textContent = fmt(t); seekTip.textContent = fmt(t);
-    seek.setAttribute('aria-valuenow', Math.floor(t)); seek.setAttribute('aria-valuetext', `${fmt(t)} / ${fmt(d)}`);
-  };
-  const onMeta = () => { const d = dur(); tDur.textContent = d ? fmt(d) : '-:--'; seek.setAttribute('aria-valuemax', Math.floor(d)); seek.setAttribute('aria-disabled', !d); if (!drag) showPos(d ? bgm.currentTime / d : 0); };
-  ['loadedmetadata', 'durationchange'].forEach((e) => bgm.addEventListener(e, onMeta));
-  bgm.addEventListener('timeupdate', () => { if (!drag && dur()) showPos(bgm.currentTime / dur()); });
-  onMeta();
-  // 押した位置・離した位置から再生（止まっていれば再生を始める）
-  const playAt = (f) => {
-    const d = dur(); if (!d) return;
-    bgm.currentTime = Math.min(d - 0.05, f * d); showPos(f);
-    if (!Sound.on) Sound.set(true);
-  };
-  const fAt = (x) => { const r = seek.getBoundingClientRect(); return clamp((x - r.left) / r.width); };
-  seek.addEventListener('pointerdown', (e) => {
-    if (!dur()) return;
-    drag = true; seek.setPointerCapture(e.pointerId); seek.classList.add('is-drag');
-    dragF = fAt(e.clientX); showPos(dragF); e.preventDefault();
-  });
-  seek.addEventListener('pointermove', (e) => { if (drag) { dragF = fAt(e.clientX); showPos(dragF); } });
-  const endDrag = (ok) => { if (!drag) return; drag = false; seek.classList.remove('is-drag'); if (ok) playAt(dragF); };
-  seek.addEventListener('pointerup', () => endDrag(true));
-  seek.addEventListener('pointercancel', () => endDrag(false));
-  seek.addEventListener('lostpointercapture', () => endDrag(true));
-  seek.addEventListener('keydown', (e) => {
-    const d = dur(); if (!d) return;
-    const map = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30 };
-    let t = null;
-    if (e.key in map) t = bgm.currentTime + map[e.key]; else if (e.key === 'Home') t = 0; else if (e.key === 'End') t = d - 1;
-    if (t !== null) { e.preventDefault(); playAt(clamp(t / d)); }
-  });
-
-  let spRaf = 0;
-  const spTick = () => {
-    spRaf = 0;
-    const vh = innerHeight, y = scrollY;
-    hdBar.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh || 1))})`;
-    if (Math.abs(y - lastY) > 6) { hd.classList.toggle('is-hide', y > 240 && y > lastY); lastY = y; }
-    sps.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const v = RM ? 1 : el.dataset.sp === 'track' ? clamp((vh * 0.7 - r.top) / r.height) : clamp((vh - r.top) / (Math.min(vh, 1100) * 0.55));
-      el.style.setProperty('--p', v.toFixed(3));
-    });
-    if (!RM) {
-      fvTxt.forEach((el, i) => el.style.setProperty('--up', Math.min(y, 700) * (0.08 + i * 0.05)));
-      if (fvImg && y < 900) fvImg.style.transform = `translateY(${y * 0.12}px)`;
-      const a = storyV(aSt, vh); if (a.near) drawAbout(a.v);
-      const u = storyV(uSt, vh); if (u.near) drawUpd(u.v, u.top); else if (u.v >= 1) [0, 1, 2].forEach(unlockU);
-    }
-    drawRoad(vh);
-  };
-  const reflow = spTick;
-  addEventListener('scroll', () => { if (!spRaf) spRaf = requestAnimationFrame(spTick); }, { passive: true });
-  addEventListener('resize', reflow);
-  new ResizeObserver(() => { if (!spRaf) spRaf = requestAnimationFrame(reflow); }).observe(document.body);
-  if (document.fonts) document.fonts.ready.then(reflow);
-  reflow();
-
-  /* ===== 事業内容：ジョブを選ぶ ===== */
-  const JOBS = [
-    { t: 'YouTube・SNS運用', items: ['企画・台本', '撮影・編集', 'ショート動画', 'サムネイル', '投稿と運用', 'X・Instagram の運用'] },
-    { t: '写真撮影・WEB制作', items: ['商品の撮影', '広報の写真', '画像の修正', 'LP 制作', 'HTML メール', 'WEB ページ'] },
-    { t: 'AI開発プログラム', items: ['AI を使った小さなツール', '手作業の自動化', '文書・データの整理', '使い方の手引き'] },
-    { t: '業務効率化Excel', items: ['管理表の作成', '集計の自動化', 'VBA・マクロ', 'Power Query', '入力ミスの防止', '手順書づくり'] },
-  ];
-  // v010：PC（900px〜）は右の窓を切り替える。スマホは押したカードの直下へ窓を移して開く（もう一度押すと閉じる）
-  const jobBtns = $$('.job'), jobList = $('#jobList'), jobsBox = $('#jobs'), jobInfo = $('#jobinfo'), jobIn = $('#jobIn');
-  const mqPC = matchMedia('(min-width:900px)');
-  let jobCur = -1;
-  const fillJob = (k) => {
-    const b = jobBtns[k];
-    $('#jobNo').textContent = 'JOB 0' + (k + 1);
-    $('#jobName').textContent = JOBS[k].t;
-    $('#jobP').textContent = $('.job__p', b).textContent;
-    $('#jobIc').replaceChildren($('.job__ic svg', b).cloneNode(true));
-    $('#jobT').textContent = `${JOBS[k].t} で できること`;
-    jobList.replaceChildren(...JOBS[k].items.map((s, i) => { const li = document.createElement('li'); li.textContent = s; li.style.setProperty('--i', i); return li; }));
-    $('#jobTags').replaceChildren(...$$('.job__tags i', b).map((t) => t.cloneNode(true)));
-    jobIn.classList.remove('is-sw'); void jobIn.offsetWidth; jobIn.classList.add('is-sw');
-  };
-  // スマホ：開いた窓が画面の下に隠れるときだけ、穏やかにスクロールする（下の HUD ぶん 100px をよける）
-  const jobReveal = (b) => {
-    if (RM) return;
-    const vh = innerHeight, c = b.getBoundingClientRect(), r = jobInfo.getBoundingClientRect(), bot = r.bottom + 12; // 開く動き（-10px）のぶんを足す
-    let d = 0;
-    if (c.top < 72) d = c.top - 72;
-    else if (bot > vh - 100) d = Math.min(c.top - 72, bot - (vh - 100));
-    if (Math.abs(d) > 4) scrollBy({ top: d, behavior: 'smooth' });
-  };
-  const pickJob = (k, opts = {}) => {
-    const pc = mqPC.matches;
-    if (!pc && k === jobCur && !opts.keep) k = -1; // スマホは同じカードで閉じる
-    if (pc && k < 0) k = 0;
-    const b = jobBtns[k], before = b ? b.getBoundingClientRect().top : 0;
-    jobBtns.forEach((x, i) => x.setAttribute('aria-expanded', i === k));
-    jobCur = k;
-    if (k < 0) { jobInfo.hidden = true; return; }
-    fillJob(k);
-    if (pc) { if (jobInfo.parentNode !== $('#biz') || jobInfo.previousElementSibling !== jobsBox) jobsBox.after(jobInfo); }
-    else b.after(jobInfo);
-    jobInfo.hidden = false;
-    if (!pc && opts.user) {
-      // 上の窓が閉じてカードが動いたぶんを戻してから、必要なら見える位置へ
-      const shift = b.getBoundingClientRect().top - before;
-      if (Math.abs(shift) > 1) scrollBy({ top: shift, behavior: 'instant' });
-      requestAnimationFrame(() => jobReveal(b));
-    }
-  };
-  jobBtns.forEach((b, i) => {
-    b.addEventListener('mouseenter', cursor);
-    b.addEventListener('click', () => { Sound.play('confirm', 0.5); pickJob(i, { user: true }); });
-    b.addEventListener('keydown', (e) => {
-      const n = jobBtns.length;
-      const to = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
-      if (to < 0) return;
-      e.preventDefault(); jobBtns[to].focus();
-      if (mqPC.matches) pickJob(to); // PC は矢印で選び替える。スマホは Enter／Space で開く
-    });
-  });
-  const jobLayout = () => { if (mqPC.matches) pickJob(jobCur < 0 ? 0 : jobCur, { keep: true }); else if (jobCur < 0) jobInfo.hidden = true; else pickJob(jobCur, { keep: true }); };
-  mqPC.addEventListener('change', jobLayout);
-  jobLayout();
-
-  /* ===== 動画と SNS =====
-     ・動画：VIDEOS に { id: 'YouTube の動画ID', title: '題名' } を並べる。
-       同じ場所に latest.json（[{ "id", "title", "published" }]）を置けば、そちらを優先して新しい順に出す。
-     ・SNS：URL を入れたものだけカードになる。空のものは出ない。
-     ・Instagram：同じ場所の instagram.json（[{ "permalink", "image", "caption", "timestamp" }]、image は "ig/ID.jpg" のような相対パス）を読み、最大6枚を並べる。読めなければ出さない。
-     ・どれも空なら、この欄ごと出さない。 */
-  const VIDEOS = [
-    { id: 'PL4149DOAkM', title: '私が買ったのは1つだけ｜10月のApple新製品まとめ' },
-    { id: '2K7YfBg6qOM', title: 'これもレベルアップ｜オリジナルMV' },
-    { id: 'B9wpUv3WD8E', title: 'Granolaの無料音声入力を使ってみた' },
-    { id: 'e07rAhZFwnc', title: '紅葉の黄色と赤は何が違う？' },
-    { id: '2jrNIdAyBDo', title: '構図は、撮った後でも選べる｜名画に隠れた構図5つ' },
-    { id: '4Y3hoD90r2c', title: 'AIの「できます」は、なぜこんなに面白い？' },
-  ];
-  const SNS = { youtube: 'https://www.youtube.com/@inforkus_fla', x: 'https://x.com/inforkus', instagram: 'https://www.instagram.com/inforkus/' };
-  const SNS_META = {
-    youtube: { n: 'YouTube', svg: '<rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/>' },
-    x: { n: 'X', svg: '<path d="M7 6 L25 26 M25 6 L7 26"/>' },
-    instagram: { n: 'Instagram', svg: '<rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1"/>' },
-  };
-  const okId = (s) => typeof s === 'string' && /^[\w-]{6,20}$/.test(s);
-  const media = $('#media'), vidsBox = $('#vids'), snsBox = $('#sns');
-  const instaBox = $('#insta');
-  const showMedia = () => { media.hidden = vidsBox.hidden && snsBox.hidden && instaBox.hidden; };
-  const renderVids = (list) => {
-    list = (Array.isArray(list) ? list : []).filter((v) => v && okId(v.id));
-    if (list.some((v) => v.published)) list.sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')));
-    list = list.slice(0, 6);
-    vidsBox.hidden = !list.length; showMedia();
-    if (!list.length) return false;
-    $('#vidsList').replaceChildren(...list.map((v) => {
-      const title = String(v.title || 'YouTube の動画');
-      const card = document.createElement('div'); card.className = 'vid';
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'vid__btn'; btn.setAttribute('aria-label', `動画を再生：${title}`);
-      const img = document.createElement('img'); img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; img.alt = ''; img.loading = 'lazy'; img.width = 480; img.height = 360;
-      const pl = document.createElement('span'); pl.className = 'vid__play'; pl.setAttribute('aria-hidden', 'true');
-      btn.append(img, pl);
-      const t = document.createElement('p'); t.className = 'vid__t'; t.textContent = title;
-      btn.addEventListener('click', () => {
-        Sound.play('confirm', 0.5);
-        const f = document.createElement('iframe');
-        f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1`; f.title = title;
-        f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
-        btn.replaceWith(f);
-      });
-      card.append(btn, t); return card;
-    }));
-    return true;
-  };
-  if (location.protocol === 'file:') renderVids(VIDEOS);
-  else fetch('latest.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => { if (!renderVids(d)) renderVids(VIDEOS); }).catch(() => renderVids(VIDEOS));
-  const snsCards = Object.entries(SNS).filter(([k, u]) => SNS_META[k] && /^https:\/\//.test(u)).map(([k, u]) => {
-    const a = document.createElement('a'); a.className = 'snsc'; a.href = u; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${SNS_META[k].svg}</svg><span><b></b><small>プロフィールを見る</small></span>`;
-    $('b', a).textContent = SNS_META[k].n;
-    a.addEventListener('mouseenter', cursor);
-    return a;
-  });
-  $('#snsList').replaceChildren(...snsCards); snsBox.hidden = !snsCards.length; showMedia();
-  const okImg = (p) => typeof p === 'string' && /^[\w-]+(\/[\w-]+)*\.(jpe?g|png|webp)$/i.test(p);
-  const okLink = (u) => typeof u === 'string' && /^https:\/\/www\.instagram\.com\/[\w\/-]+\/?$/.test(u);
-  if (location.protocol !== 'file:') fetch('instagram.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => {
-      const list = (Array.isArray(d) ? d : []).filter((p) => p && okImg(p.image) && okLink(p.permalink))
-        .sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || ''))).slice(0, 6);
-      if (!list.length) return;
-      $('#instaList').replaceChildren(...list.map((p) => {
-        const a = document.createElement('a'); a.className = 'igc'; a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
-        const cap = String(p.caption || '').replace(/\s+/g, ' ').slice(0, 60);
-        a.setAttribute('aria-label', cap ? `Instagram の投稿：${cap}` : 'Instagram の投稿');
-        const img = document.createElement('img'); img.src = p.image; img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 320;
-        a.append(img); a.addEventListener('mouseenter', cursor); return a;
-      }));
-      instaBox.hidden = false; showMedia();
-    }).catch(() => {});
-
-  /* ===== バトル（対応範囲のタブ） ===== */
-  let hp = 100, won = false;
-  /* v009：HP の段階でスライムの絵を替える（差分の画像が読めたときだけ。無ければ今の絵のまま） */
-  const SLIME = [[66, 'enemy_slime_HO09_dmg1.webp'], [33, 'enemy_slime_HO09_dmg2.webp'], [0, 'enemy_slime_HO09_down.webp']];
-  const slimeOk = {};
-  SLIME.forEach(([k, f]) => { const im = new Image(); im.onload = () => { slimeOk[k] = im.src; }; im.src = 'assets/' + f; });
-  const slimeFor = (h) => slimeOk[h === 0 ? 0 : h <= 33 ? 33 : h <= 66 ? 66 : -1];
-  const tabs = $$('.cmd__tabs [role="tab"]');
-  const log = $('#log');
-  tabs.forEach((t) => {
-    t.addEventListener('mouseenter', cursor);
-    t.addEventListener('click', async () => {
-      tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); $('#' + x.getAttribute('aria-controls')).hidden = x !== t; });
-      Sound.play('confirm', 0.5);
-      if (t.classList.contains('is-done') || won) { log.textContent = t.dataset.say; return; }
-      t.classList.add('is-done');
-      const dmg = +t.dataset.dmg; hp = Math.max(0, hp - dmg);
-      const en = $('#enemy'); en.classList.remove('is-hit'); void en.offsetWidth; en.classList.add('is-hit');
-      const n = document.createElement('span'); n.className = 'dmg'; n.textContent = dmg;
-      $('.field').appendChild(n); setTimeout(() => n.remove(), 1000);
-      $('#hpN').textContent = hp; $('#hpBar').style.width = hp + '%';
-      const img = slimeFor(hp); if (img) en.src = img;
-      log.textContent = t.dataset.say;
-      if (hp === 0) {
-        won = true; await wait(900);
-        en.classList.add('is-down'); Sound.play('clear', 0.6);
-        await wait(700);
-        $('#chest').classList.add('is-on');
-        const r = $('#chest').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 70, 8);
-        Sound.play('item', 0.6);
-        log.innerHTML = '手作業スライム は すっきり片づいた！<br>宝箱から『自由な時間』を 手に入れた！';
-        learn('自由な時間'); gain(100);
-      }
-    });
-    t.addEventListener('keydown', (e) => {
-      const i = tabs.indexOf(t);
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; tabs[j].focus();
-      }
-    });
-  });
-
-  /* ===== はい／いいえ ===== */
-  let saidYes = false;
-  $$('[data-choice]').forEach((b) => {
-    b.addEventListener('mouseenter', cursor);
-    b.addEventListener('click', () => {
-      Sound.play('confirm', 0.5);
-      if (b.dataset.choice === 'yes') {
-        type($('#choiceQ'), 'いいね！ 下のボタンから、冒険の相談を送ってね。', 35);
-        $('#closeCta').classList.add('is-on');
-        if (!saidYes) { saidYes = true; learn('つぎの冒険'); gain(200); }
-      } else {
-        type($('#choiceQ'), 'だいじょうぶ。準備ができたら、いつでもここで待ってるよ。', 40);
-      }
-    });
-  });
-
-  /* ===== v010：ご相談フォーム ===== */
-  const qf = $('#contactForm'), qfSend = $('#qfSend'), qfNote = $('#qfNote'), qfDone = $('#qfDone');
-  const qfName = $('#qfName'), qfEmail = $('#qfEmail'), qfMsg = $('#qfMsg'), qfKind = $('#qfKind');
-  const qfReady = !!GFORM.action;
-  if (!qfReady) { qfSend.disabled = true; qfNote.textContent = 'フォームは準備中です'; }
-  // 「相談フォームへ」：フォームまでスクロールして、最初の欄へ
-  $('#closeCta').addEventListener('click', (e) => {
-    e.preventDefault();
-    Sound.play('confirm', 0.4);
-    const target = qf.hidden ? qfDone : qf;
-    target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
-    if (!qf.hidden) setTimeout(() => qfName.focus({ preventScroll: true }), RM ? 0 : 700);
-  });
-  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const setErr = (el, errId, msg) => {
-    $('#' + errId).textContent = msg;
-    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-    return !msg;
-  };
-  const kindVal = () => { const r = $('input[name="kind"]:checked', qf); return r ? r.value : ''; };
-  const checkName = () => setErr(qfName, 'qfNameErr', qfName.value.trim() ? '' : 'お名前を 入れてください');
-  const checkEmail = () => { const v = qfEmail.value.trim(); return setErr(qfEmail, 'qfEmailErr', !v ? 'メールアドレスを 入れてください' : EMAIL.test(v) ? '' : 'メールアドレスの形を 確かめてください（例：example@mail.com）'); };
-  const checkKind = () => setErr(qfKind, 'qfKindErr', kindVal() ? '' : 'ご相談の種類を 選んでください');
-  const checkMsg = () => setErr(qfMsg, 'qfMsgErr', qfMsg.value.trim() ? '' : 'ご相談内容を 書いてください');
-  // 一度まちがいを出した欄は、直したらすぐ消す
-  [[qfName, checkName], [qfEmail, checkEmail], [qfMsg, checkMsg]].forEach(([el, fn]) => el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) fn(); }));
-  $$('input[name="kind"]', qf).forEach((r) => { r.addEventListener('change', () => { Sound.play('cursor', 0.25); if (qfKind.hasAttribute('aria-invalid')) checkKind(); }); });
-  let qfBusy = false;
-  qf.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!qfReady || qfBusy) return;
-    const oks = [checkName(), checkEmail(), checkKind(), checkMsg()];
-    if (oks.includes(false)) {
-      const first = [qfName, qfEmail, $('input[name="kind"]', qf), qfMsg][oks.indexOf(false)];
-      first.focus();
-      qfNote.textContent = '直してほしい欄が あります';
-      return;
-    }
-    qfBusy = true; qfSend.disabled = true; qfNote.textContent = 'おくっています…';
-    const body = new URLSearchParams();
-    body.append(GFORM.name, qfName.value.trim());
-    body.append(GFORM.email, qfEmail.value.trim());
-    body.append(GFORM.kind, kindVal());
-    body.append(GFORM.msg, qfMsg.value.trim());
-    try {
-      // Google フォームは返事を読めない（no-cors）。届いたかは分からないので、通信の例外がなければ送れた扱いにする
-      await fetch(GFORM.action, { method: 'POST', mode: 'no-cors', body });
-      qf.hidden = true; qfDone.hidden = false; qfNote.textContent = '';
-      $('#closeCta').textContent = '送ったご相談を見る ↓';
-      Sound.play('save', 0.5);
-      const r = qfDone.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 30, 50, 7);
-      learn('ぼうけんの しょ');
-      qfDone.focus({ preventScroll: true });
-      qfDone.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
-      type($('#qfDoneT'), 'ぼうけんの しょを おくった！', 45);
-    } catch (err) {
-      qfNote.textContent = 'うまく おくれませんでした。通信を確かめて、もう一度 おくってください。';
-      qfSend.disabled = false;
-    } finally { qfBusy = false; }
-  });
-
-})();
-</script>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
 </body>
 </html>

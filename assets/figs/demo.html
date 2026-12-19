@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>inforkus figs v011 見本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:ital,wght@0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans JP",sans-serif;color:#2B2825;background:#ECEAE5}
+  body.chk{background:#888}
+  header{padding:20px 24px 4px}
+  h1{font-size:20px;margin:0 0 6px}
+  h2{font-size:16px;margin:28px 24px 8px}
+  p{margin:0 0 8px;font-size:14px;line-height:1.7}
+  .bar{position:sticky;top:0;z-index:5;background:#ECEAE5;padding:8px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #D2CEC6;font-size:14px}
+  button{font:inherit;font-size:14px;padding:6px 14px;border:2px solid #2B2825;border-radius:8px;background:#fff;color:#2B2825;cursor:pointer}
+  .row{display:flex;gap:24px;align-items:flex-start;padding:0 24px;flex-wrap:wrap}
+  .fr{position:relative;overflow:hidden;border-radius:12px;flex:none}
+  .fr.light{background:#FFFFFF}.fr.dark{background:#2B2825}
+  .pc{width:min(1200px,calc(100vw - 48px));aspect-ratio:1200/640}
+  .sp{width:390px;height:520px;max-width:calc(100vw - 48px)}
+  .ctl{display:flex;gap:10px;align-items:center;padding:8px 24px 0;font-size:14px}
+  .ctl input[type=range]{width:min(420px,60vw)}
+  /* 確認用：コマを並べる */
+  .grid{display:flex;flex-wrap:wrap;gap:6px;padding:6px}
+  .cell{position:relative;flex:none;overflow:hidden}
+  .cell .in{transform-origin:0 0;position:absolute;left:0;top:0;overflow:hidden}
+  .cell .cap{position:absolute;left:4px;top:3px;font:700 12px/1 monospace;color:#fff;background:rgba(0,0,0,.55);padding:2px 5px;border-radius:3px;z-index:2}
+</style>
+</head>
+<body>
+<script src="figs.js"></script>
+<script>
+(function () {
+  var F = window.InforkusFigs, Q = new URLSearchParams(location.search), names = ['origin', 'totonoeru', 'tsutaeru', 'todokeru', 'michi'];
+  var title = { origin: 'origin　名前の由来（スクロール）', totonoeru: 'totonoeru　整える（再生）', tsutaeru: 'tsutaeru　伝える（再生）', todokeru: 'todokeru　届ける（再生）', michi: 'michi　ご依頼の道（スクロール）' };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  /* ---- 確認用：?fig=名前&theme=dark&mode=wide|tall&ps=0,0.2,...&t=1.2&z=0.5&cap=0 ---- */
+  if (Q.get('fig')) {
+    document.body.className = 'chk';
+    var name = Q.get('fig'), theme = Q.get('theme') || 'light', mode = Q.get('mode') || 'wide', z = +(Q.get('z') || (mode === 'wide' ? 0.5 : 1));
+    var W = +(Q.get('w') || (mode === 'wide' ? 1200 : 390)), H = +(Q.get('h') || (mode === 'wide' ? 640 : 520));
+    var ps = (Q.get('ps') || '0,0.25,0.5,0.75,1').split(',').map(Number), t0 = Q.get('t') == null ? 1.2 : +Q.get('t'), m = F.meta[name];
+    var grid = el('div', 'grid'); document.body.appendChild(grid); var insts = [];
+    ps.forEach(function (p, i) {
+      var cell = el('div', 'cell'), inn = el('div', 'in fr ' + theme); cell.style.width = W * z + 'px'; cell.style.height = H * z + 'px';
+      inn.style.width = W + 'px'; inn.style.height = H + 'px'; inn.style.borderRadius = '0'; inn.style.transform = 'scale(' + z + ')';
+      if (Q.get('cap') !== '0') cell.appendChild(el('div', 'cap', String(p)));
+      cell.appendChild(inn); grid.appendChild(cell);
+      var f = F.mount(inn, name, { theme: theme, autoplay: false, force: true, time: t0 + (Q.get('dt') ? i * +Q.get('dt') : 0) });
+      insts.push(f);
+      if (m.type === 'play' && p > 1) f.seek(m.duration + (p - 1) * m.loop); else f.setProgress(p, true);
+    });
+    window.__insts = insts;
+    // 行き来しても同じ絵か（1 → 0 → 0.5 と、いきなり 0.5）
+    window.__roundtrip = function () {
+      var cv = grid.querySelector('canvas'), f = insts[0], out = [];
+      [0.5, 0.2, 0.83].forEach(function (p) {
+        f.setProgress(p, true); var a = cv.toDataURL();
+        f.setProgress(1, true); f.setProgress(0, true); f.setProgress(p, true); var b = cv.toDataURL();
+        out.push(p + ':' + (a === b ? 'same' : 'DIFF'));
+      });
+      return out.join(' ');
+    };
+    // 1コマの処理時間（ms）
+    window.__perf = function (n) {
+      var f = insts[0], i, t, a, sum = 0, mx = 0, arr = []; n = n || 240;
+      for (i = 0; i < 30; i++) f.setProgress(i / 30, true);
+      for (i = 0; i < n; i++) {
+        var p = i / (n - 1); a = performance.now();
+        if (m.type === 'play' && i % 2) f.seek(m.duration + p * m.loop); else f.setProgress(p, true);
+        t = performance.now() - a; sum += t; if (t > mx) mx = t; arr.push(t);
+      }
+      arr.sort(function (x, y) { return x - y; });
+      return 'avg ' + (sum / n).toFixed(2) + 'ms / p95 ' + arr[Math.floor(n * 0.95)].toFixed(2) + 'ms / max ' + mx.toFixed(2) + 'ms (n=' + n + ', dpr=' + devicePixelRatio + ')';
+    };
+    F.whenReady().then(function () { insts.forEach(function (f) { f.redraw(); }); setTimeout(function () { insts.forEach(function (f) { f.redraw(); }); window.__ready = true; }, 150); });
+    return;
+  }
+
+  /* ---- 見本：5つを PC とスマホの大きさで ---- */
+  var theme = Q.get('theme') === 'dark' ? 'dark' : 'light', all = [];
+  var head = el('header', '', '<h1>inforkus figs v011 見本</h1><p>5つの図を、PC（1200×640）とスマホ（390×520）の大きさで単独で見られます。つなぎ方は README.md にあります。</p>');
+  var bar = el('div', 'bar'), bt = el('button', '', '地を切り替える（いま：' + (theme === 'dark' ? '墨' : '白') + '）'), br = el('button', '', 'ぜんぶ最初から');
+  bt.onclick = function () { Q.set('theme', theme === 'dark' ? 'light' : 'dark'); location.search = Q.toString(); };
+  br.onclick = function () { all.forEach(function (a) { a.f.replay(); }); };
+  bar.appendChild(bt); bar.appendChild(br); document.body.appendChild(head); document.body.appendChild(bar);
+  names.forEach(function (name) {
+    var m = F.meta[name]; document.body.appendChild(el('h2', '', title[name]));
+    var ctl = el('div', 'ctl'), fs = [];
+    var row = el('div', 'row'), pc = el('div', 'fr pc ' + theme), sp = el('div', 'fr sp ' + theme);
+    row.appendChild(pc); row.appendChild(sp);
+    [pc, sp].forEach(function (box) { var f = F.mount(box, name, { theme: theme }); fs.push(f); all.push({ f: f, m: m }); });
+    var b = el('button', '', m.type === 'scroll' ? '自動で通す' : 'もう一度');
+    b.onclick = function () { fs.forEach(function (f) { f.replay(); }); };
+    ctl.appendChild(b);
+    if (m.type === 'scroll') {
+      var r = el('input'); r.type = 'range'; r.min = 0; r.max = 1000; r.value = 0;
+      r.oninput = function () { fs.forEach(function (f) { f.setProgress(r.value / 1000); }); };
+      ctl.appendChild(el('span', '', '進み')); ctl.appendChild(r);
+    }
+    document.body.appendChild(ctl); document.body.appendChild(row);
+    var d = el('p', '', m.scenes.map(function (s) { return s.from + '〜' + s.to + '：' + s.text; }).join('　／　')); d.style.padding = '8px 24px 0'; d.style.color = '#6F6A61'; d.style.fontSize = '13px';
+    document.body.appendChild(d);
+  });
+  document.body.appendChild(el('div', '', '<div style="height:60px"></div>'));
+})();
+</script>
+</body>
+</html>
