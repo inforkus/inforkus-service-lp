@@ -22,7 +22,7 @@
   const still = () => new Promise(ok => { let y = scrollY, n = 0; const f = () => { n = scrollY === y ? n + 1 : 0; y = scrollY; if (n > 2) ok(); else setTimeout(f, 90); }; setTimeout(f, 90); });
   const load = async () => {
     if (api || loading) return; loading = true; await still();
-    const s = document.createElement('script'); s.src = 'assets/sec/origin3d.js?v=014'; s.async = true;
+    const s = document.createElement('script'); s.src = 'assets/sec/origin3d.js?v=015'; s.async = true;
     s.onload = async () => {
       await still();
       try { api = window.Origin3D && window.Origin3D.mount(stage, { reduced: RM, still, onLock, onGrab: () => sec.classList.add('is-used') }); } catch (e) { api = null; }
