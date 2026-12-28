@@ -10,6 +10,13 @@ export const seg = (p, a, b) => clamp((p - a) / (b - a));
 export const smooth = (t) => t * t * (3 - 2 * t);
 export const back = (t) => { t = clamp(t); const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 export const mix = (a, b, t) => a + (b - a) * t;
+/** 速さが途切れないばね。目標がどれだけ飛んでも、なめらかに加速し、行き過ぎずに止まる（time＝追いつく秒、max＝最高の速さ） */
+export function spring(v, time, max = Infinity) {
+  let vel = 0;
+  return { get v() { return v; }, set(x) { v = x; vel = 0; }, to(goal, dt) {
+    if (dt <= 0) return v; const o = 2 / time, x = o * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = clamp(v - goal, -max * time, max * time), end = v - d, tmp = (vel + o * d) * dt;
+    vel = (vel - o * tmp) * e; let n = end + (d + tmp) * e; if ((goal - v > 0) === (n > goal)) { n = goal; vel = 0; } v = n; return v; } };
+}
 export const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const small = matchMedia('(max-width:1000px)').matches;
 
@@ -17,7 +24,6 @@ const small = matchMedia('(max-width:1000px)').matches;
 export function stage(el, { fov = 30, env = 0.75, still = false, shadow = false, frame, layout }) {
   const canvas = document.createElement('canvas'); canvas.className = 'gl'; canvas.setAttribute('aria-hidden', 'true');
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2));
   renderer.toneMapping = T.NeutralToneMapping;
   if (shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; }
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(fov, 1, 0.1, 120);
@@ -25,18 +31,23 @@ export function stage(el, { fov = 30, env = 0.75, still = false, shadow = false,
   el.prepend(canvas);
   const S = { el, canvas, renderer, scene, camera, w: 1, h: 1, vis: false, dead: false };
   let raf = 0, last = 0, t = 0;
+  // 細かさは、描く点の総数で上限を決める（大きな画面で重くしない）。それでも遅い端末では、段階を下げる
+  let q = 1, slow = 0, seen = 0; const cap = small ? 1.1e6 : 3.4e6;
+  const ratio = () => Math.max(0.8, Math.min(devicePixelRatio || 1, small ? 2 : 2, Math.sqrt(cap / (S.w * S.h))) * q);
+  const watch = (dt) => { if (++seen < 30) return; slow += (dt * 1000 - slow) * 0.06; if (slow > 21 && q > 0.55) { q *= 0.8; slow = 0; seen = 0; renderer.setPixelRatio(ratio()); renderer.setSize(S.w, S.h, false); } };
   const size = () => {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
-    S.w = w; S.h = h; renderer.setSize(w, h, false); camera.aspect = w / h; if (layout) layout(S); camera.updateProjectionMatrix(); S.draw();
+    if (w === S.w && h === S.h) return; S.w = w; S.h = h; renderer.setPixelRatio(ratio()); renderer.setSize(w, h, false); camera.aspect = w / h; if (layout) layout(S); camera.updateProjectionMatrix(); S.draw();
   };
   S.draw = (dt = 0) => { if (S.dead) return; if (frame) frame(S, t, dt); renderer.render(scene, camera); };
-  const loop = (now) => { raf = 0; if (!S.vis || S.dead || document.hidden) return; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt; S.draw(dt); raf = requestAnimationFrame(loop); };
+  const loop = (now) => { raf = 0; if (!S.vis || S.dead || document.hidden) return; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt; S.draw(dt); watch(dt); raf = requestAnimationFrame(loop); };
   S.wake = () => { if (still) S.draw(); else if (!raf && S.vis) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   new ResizeObserver(size).observe(el);
   new IntersectionObserver(([e]) => { S.vis = e.isIntersecting; S.wake(); }, { rootMargin: '10% 0px' }).observe(el);
   document.addEventListener('visibilitychange', S.wake);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); S.dead = true; el.classList.remove('is-3d'); });
   S.size = size;
+  S.warm = () => renderer.compileAsync(scene, camera).then(() => scene.traverse((o) => { const m = o.material; if (m && m.map && m.map.image && !m.map.isVideoTexture) renderer.initTexture(m.map); })).catch(() => {}); // 見える前に用意を済ませ、入った瞬間に止まらないようにする
   return S;
 }
 

@@ -1,9 +1,11 @@
 // 名前の由来：焦点を合わせる → 分かれて広がる → 核が見つかる → ひとつの名前に（p は 0〜1）
-import { T, C, stage, phone, laptop, paper, envelope, bubble, camera, sticky, lens, lantern, flame, glow, tube, img, mix, seg, smooth, back, clamp, v3 } from './kit.js';
+import { T, C, stage, phone, laptop, paper, envelope, bubble, camera, sticky, lens, lantern, flame, glow, tube, img, mix, seg, smooth, back, clamp, v3, spring } from './kit.js';
 
 const base = (g) => { const l = []; g.traverse((o) => { if (o.isMesh && o.material.color && !l.some((m) => m.m === o.material)) l.push({ m: o.material, c: o.material.color.clone() }); }); return l; };
 export function origin(el, { still }) {
-  let P = still ? 0.9 : 0, cur = P;
+  // スクロールは「どの場面か」を選ぶだけ。場面から場面へは、時間をかけてばねで動く
+  const KEEP = [[0.02, 0.2], [0.37, 0.47], [0.65, 0.73], [0.92, 0.97]], goal = (p) => { const i = Math.min(3, Math.floor(p * 4)); return mix(KEEP[i][0], KEEP[i][1], smooth(clamp((p * 4 - i) * 1.8))); };
+  let P = still ? 0.95 : goal(0); const sp = spring(P, 0.42, 0.34);
   const shot = (id) => img(`assets/works/${id}.webp`);
   const lp = laptop(shot('opD3x_tUV-o_s'), 1.95), ph = phone(null), cover = (f, a) => { const m = f.material.map; if (m) { m.repeat.set(a, 1); m.offset.set((1 - a) / 2, 0); } };
   ph.userData.screen.material.map = shot('2hk96ZrpbGI'); ph.userData.screen.material.color.set('#fff'); cover(ph.userData.screen, 0.86);
@@ -30,7 +32,7 @@ export function origin(el, { still }) {
   const S = stage(el, {
     fov: 32, env: 0.55, still,
     frame(s, t, dt) {
-      cur = still ? P : cur + (P - cur) * Math.min(1, dt * 7); const p = cur;
+      const p = still ? P : sp.to(P, dt);
       const A = smooth(seg(p, 0.02, 0.17)), B = seg(p, 0.27, 0.47), K = smooth(seg(p, 0.5, 0.68)), D = smooth(seg(p, 0.76, 0.88)), pass = smooth(seg(p, 0.2, 0.33));
       const wide = s.w / s.h > 1.05, ox = wide ? mix(-0.17, 0, D) : 0, oy = wide ? mix(0, 0.165, D) : mix(0.17, 0.17, D);
       s.camera.setViewOffset(s.w, s.h, ox * s.w, oy * s.h, s.w, s.h);
@@ -55,7 +57,7 @@ export function origin(el, { still }) {
       halo.material.opacity = 0.4 * K; halo.scale.setScalar(mix(0.6, 1, K)); warm.intensity = mix(6 * A, 34, seg(p, 0.55, 0.7)) + Math.sin(t * 8) * 0.8; dust.rotation.y = t * 0.012; dust.material.opacity = 0.25 + 0.4 * K;
     },
   });
-  S.scene.add(world, key); S.setProgress = (p) => { P = p; if (still) S.draw(); };
+  S.scene.add(world, key); S.setProgress = (p) => { if (!still) P = goal(p); };
   T.DefaultLoadingManager.onLoad = ((f) => () => { f && f(); S.wake(); })(T.DefaultLoadingManager.onLoad);
   S.size(); return S;
 }

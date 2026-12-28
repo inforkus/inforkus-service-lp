@@ -54,7 +54,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.001ms!important
 .btn--line:hover,.btn--line:focus-visible{background:var(--ink);color:#fff;transform:translateY(-3px)}
 
 /* ---------- 上の帯 ---------- */
-.hd{position:fixed;inset:0 0 auto 0;z-index:70;height:var(--hd);display:flex;align-items:center;gap:20px;padding:0 var(--gut);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:70;height:var(--hd);display:flex;align-items:center;gap:20px;padding:0 var(--gut);background:rgba(255,255,255,.975);border-bottom:1px solid var(--line)}
 .hd__logo{flex:none;display:block}
 .hd__logo img{width:124px;height:auto}
 .hd__nav{margin-left:auto;display:flex;gap:28px}
@@ -350,8 +350,8 @@ html.js:not(.rm) .hero.is-fan .hero__scroll{opacity:1;transition:opacity 1s 1s}
 }
 
 /* ---------- 節の共通 ---------- */
-.sec{position:relative;isolation:isolate;padding:clamp(64px,7.6vw,112px) 0;background:var(--prev,#fff);overflow-x:clip}
-.sec::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg,#fff);clip-path:inset(0 calc((1 - var(--dock,1)) * 5vw) 0 calc((1 - var(--dock,1)) * 5vw) round calc((1 - var(--dock,1)) * 90px) calc((1 - var(--dock,1)) * 90px) 0 0)}
+.sec{position:relative;isolation:isolate;padding:clamp(64px,7.6vw,112px) 0;background:linear-gradient(var(--prev,#fff) 110vh,var(--bg,#fff) 110vh);overflow-x:clip}
+.sec::before{content:"";position:absolute;inset:0 0 auto;height:min(100%,120vh);z-index:-1;background:var(--bg,#fff);clip-path:inset(0 calc((1 - var(--dock,1)) * 5vw) 0 calc((1 - var(--dock,1)) * 5vw) round calc((1 - var(--dock,1)) * 90px) calc((1 - var(--dock,1)) * 90px) 0 0)}
 .sec--ink,.sec--green{color:#fff}
 .sh{position:relative;margin-bottom:clamp(26px,3.6vw,52px)}
 .sh__en{display:flex;align-items:center;gap:12px;font:italic 800 16px/1 var(--en);letter-spacing:.06em;color:var(--green)}

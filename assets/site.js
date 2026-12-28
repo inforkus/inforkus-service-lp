@@ -578,9 +578,9 @@
   $$('[data-waza-go]').forEach((a) => a.addEventListener('click', () => { pendingW = +a.dataset.wazaGo; Sound.play('confirm', 0.4); }));
 
   /* ===== 画面に固定して、スクロールで進む図（名前の由来・進め方） ===== */
-  const ORIGIN_SC = [{ from: 0, to: 0.27, peak: 0.2 }, { from: 0.27, to: 0.5, peak: 0.44 }, { from: 0.5, to: 0.76, peak: 0.68 }, { from: 0.76, to: 1, peak: 0.9 }];
-  const MICHI_SC = [0, 1, 2, 3, 4, 5].map((i) => ({ from: i ? i * 0.15 - 0.025 : 0, to: i < 5 ? i * 0.15 + 0.125 : 1 }));
-  const G3 = () => (G3.p ||= import('./3d.js?v=012').catch(() => null)); // 立体の図は、近づいてから読む
+  const ORIGIN_SC = [0, 1, 2, 3].map((i) => ({ from: i / 4, to: (i + 1) / 4, peak: (i + 0.55) / 4 }));
+  const MICHI_SC = [0, 1, 2, 3, 4, 5].map((i) => ({ from: i * 0.155, to: i < 5 ? (i + 1) * 0.155 : 1 }));
+  const G3 = () => (G3.p ||= import('./3d.js?v=013').catch(() => null)); // 立体の図は、近づいてから読む
   const noGL = !(() => { try { return document.createElement('canvas').getContext('webgl2'); } catch (e) { return null; } })();
   async function mount3(figEl, name, o3, o2) {
     const m = noGL ? null : await G3(), f = m && m.mount(figEl, name, o3);
@@ -591,7 +591,8 @@
     const track = $(o.track), stage = $(o.stage), figEl = $(o.fig), items = $$(o.items), dotsEl = o.dots ? $$(o.dots) : [];
     const sc = o.scenes;
     let cur = -1, near = false, fig = null;
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !RM && !fig && !figEl._wait) { figEl._wait = 1; mount3(figEl, o.name, {}, o.opt).then((f) => { fig = f; upd(); }); } }, { rootMargin: '110% 0px 110% 0px' }).observe(track);
+    const ready = () => (figEl._wait ||= mount3(figEl, o.name, {}, o.opt).then(async (f) => { fig = f; upd(); if (f && f.warm) await f.warm(); }));
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !RM) { ready(); upd(); } }, { rootMargin: '110% 0px 110% 0px' }).observe(track);
     const upd = () => {
       if (!near || RM) return;
       const r = track.getBoundingClientRect(), total = r.height - stage.offsetHeight;
@@ -601,13 +602,13 @@
       let k = sc.findIndex((s) => p < s.to); if (k < 0) k = sc.length - 1;
       items.forEach((it, i) => {
         const f = clamp((p - sc[i].from) / (sc[i].to - sc[i].from));
-        it.style.setProperty('--f', f.toFixed(3)); if (dotsEl[i]) dotsEl[i].style.setProperty('--f', f.toFixed(3));
+        if (dotsEl[i]) dotsEl[i].style.setProperty('--f', f.toFixed(3));
       });
-      stage.style.setProperty('--all', p.toFixed(3)); stage.classList.toggle('is-end', p >= (o.end || 2) && stage.clientWidth / stage.offsetHeight > 1.05);
+      stage.classList.toggle('is-end', p >= (o.end || 2) && stage.clientWidth / stage.offsetHeight > 1.05);
       if (k !== cur) { cur = k; items.forEach((it, i) => it.classList.toggle('is-cur', i === k)); if (o.onScene) o.onScene(k, p); }
       if (o.onProg) o.onProg(p, sc);
     };
-    return upd;
+    upd.ready = ready; return upd;
   }
   const originCaps = $$('#originCaps .ocap'), gotSkill = new Set();
   const updOrigin = pinned({ name: 'origin', track: '#originTrack', stage: '#originStage', fig: '#figOrigin', items: '#originCaps .ocap', dots: '.origin__dots li', scenes: ORIGIN_SC,
@@ -618,11 +619,13 @@
     }) });
   const updFlow = pinned({ name: 'flow', end: 0.945, track: '#flowTrack', stage: '#flowStage', fig: '#figMichi', items: '#steps .step', scenes: MICHI_SC, opt: { theme: 'light', bg: '#ffffff' },
     onScene: (k) => { if (k > 0) Sound.play('cursor', 0.25); $$('#flowNav button').forEach((b, i) => { b.classList.toggle('is-cur', i === k); b.classList.toggle('is-done', i < k); }); } });
-  $$('#flowNav button').forEach((b) => b.addEventListener('click', () => { const t = $('#flowTrack'), r = t.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - hdH() + (r.height - $('#flowStage').offsetHeight) * (+b.dataset.k * 0.15 + 0.045), behavior: RM ? 'auto' : 'smooth' }); }));
+  $$('#flowNav button').forEach((b) => b.addEventListener('click', () => { const t = $('#flowTrack'), r = t.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - hdH() + (r.height - $('#flowStage').offsetHeight) * (+b.dataset.k * 0.155 + 0.06), behavior: RM ? 'auto' : 'smooth' }); }));
   // 動きを減らす設定：完成の1枚を出す（固定はしない）
   if (RM) { mount3($('#figOrigin'), 'origin', { still: true }, { theme: 'dark', bg: '#2B2825' }); mount3($('#figMichi'), 'flow', { still: true }, { theme: 'light', bg: '#ffffff' }); }
   // 最初の画面の立体（スマホとノートPC）。見本の動画が流れ始めてから、手の空いたときに読む
-  const start3 = () => mount3($('#hero3d'), 'hero', { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM }).then((f) => { if (f) $('#heroStage').classList.add('is-3d'); });
+  const start3 = () => mount3($('#hero3d'), 'hero', { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM }).then((f) => { if (f) $('#heroStage').classList.add('is-3d'); (window.requestIdleCallback || setTimeout)(warm3); });
+  // 固定する2つの場面は、近づく前の手の空いたときに、1つずつ用意しておく
+  const warm3 = async () => { if (RM) return; for (const p of [updOrigin, updFlow]) { await p.ready(); await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 400))); } };
   (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => (noGL ? null : Promise.race([new Promise((r) => dv.addEventListener('playing', r, { once: true })), wait(2600)]).then(start3)), { timeout: 2500 });
 
   /* ===== 節の切り替わり：次の面が角丸の札で上がってきて、画面いっぱいに収まる ===== */

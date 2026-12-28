@@ -1,8 +1,8 @@
 // ご相談から形になるまで：段を上がる6つの台。灯りが道を進み、着いた台で AI社員と物が立ち上がる（p は 0〜1）
-import { T, C, stage, phone, laptop, paper, envelope, bubble, check, sticky, lantern, person, shade, slab, mesh, clay, group, tube, img, flame, glow, draw, mix, seg, smooth, back, clamp, v3, JP } from './kit.js';
+import { T, C, stage, phone, laptop, paper, envelope, bubble, check, sticky, lantern, person, shade, slab, mesh, clay, group, tube, img, flame, glow, draw, mix, seg, smooth, back, clamp, v3, spring, JP } from './kit.js';
 
 export function flow(el, { still }) {
-  let P = still ? 1 : 0, cur = P, S = null; const redraw = () => still && S && S.draw();
+  let P = 0, end = still ? 1 : 0, S = null; const sk = spring(0, 0.5, 2.4), sa = spring(end, 0.6, 1.2); const redraw = () => still && S && S.draw();
   const crew = (n, h = 1.55) => person(`assets/crew/${n}.webp`, h, redraw), shot = (id) => img(`assets/works/${id}.webp`, redraw);
   const put = (o, x, y, z, s = 1, ry = 0, rz = 0, rx = 0) => { const g = new T.Group(); g.add(o); g.position.set(x, y, z); g.scale.setScalar(s); g.rotation.set(rx, ry, rz); g.userData.s = s; g.userData.look = o.userData.look; return g; };
   const msg = draw(420, 860, (c, w, h) => { c.fillStyle = '#EEF5F1'; c.fillRect(0, 0, w, h); const b = (x, y, W, H, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, W, H, 30); c.fill(); }; b(30, 130, 250, 90, '#fff'); b(150, 250, 240, 90, C.green); b(30, 370, 300, 130, '#fff'); b(110, 530, 280, 90, C.green); b(30, 750, 360, 74, '#fff'); c.fillStyle = '#fff'; c.font = `700 34px ${JP}`; c.fillText('相談したい', 184, 308); c.fillText('お願いします', 146, 588); c.fillStyle = C.ink; c.fillText('こんにちは', 62, 188); c.fillText('どんなことで', 62, 426); c.fillText('お困りですか？', 62, 474); });
@@ -35,21 +35,21 @@ export function flow(el, { still }) {
   const sun = new T.DirectionalLight('#fff3df', 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -7, near: 1, far: 40 });
   const fill = new T.DirectionalLight('#cfeee0', 0.7); fill.position.set(6, 4, 8);
   const cA = new T.Color(C.greenL), cB = new T.Color(C.green), cW = new T.Color('#fff'), rA = new T.Color(C.kasumi), rB = new T.Color(C.akari), at = v3(), eye = v3();
+  let tick = 0;
   S = stage(el, {
     fov: 24, env: 0.7, still, shadow: true,
     frame(s, t, dt) {
-      cur = still ? P : cur + (P - cur) * Math.min(1, dt * 6); const wide = s.w / s.h > 1.05, run = clamp(cur / 0.9), all = wide ? smooth(seg(cur, 0.92, 1)) : 0;
-      // 6つの区切りごとに、着く → 少し止まる → 次へ
-      const f = run * 6, i0 = Math.min(5, Math.floor(f)), k = i0 + (i0 < 5 ? smooth(seg(f - i0, 0.62, 1)) : 0), u = clamp((k * 3 + 1) / (pts.length - 1)), q = path.getUtoTmapping ? u : u;
+      s.renderer.shadowMap.autoUpdate = still || Math.abs(sk.v - P) > 0.004 || tick++ % 4 === 0; // 止まっている間、影は4コマに1回
+      const wide = s.w / s.h > 1.05, all = !wide ? 0 : still ? 1 : sa.to(end, dt);
+      const k = still ? 5 : sk.to(P, dt), u = clamp((k * 3 + 1) / (pts.length - 1)), q = path.getUtoTmapping ? u : u;
       const bp = path.getPoint(q); ball.position.copy(bp); ball.position.y += 0.06; ball.children[0].userData.tick(t);
       hot.userData.grow(lenAt(q));
       sts.forEach((o, i) => {
-        const on = still || cur > 0.97 ? 1 : smooth(clamp((k - i) * 2.6 + 1)); const e = still ? 1 : clamp((k - i) * 1.9 + 1.05);
+        const on = still ? 1 : smooth(clamp((k - i) * 2.6 + 1)); const e = still ? 1 : clamp((k - i) * 1.9 + 1.05);
         o.objs.forEach((g, n) => { const b = back(clamp(e * 1.7 - n * 0.13)); g.scale.setScalar(Math.max(0.001, g.userData.s * b)); g.visible = b > 0.01; if (g.userData.look) g.children[0].userData.look(s.camera); else g.children[0].position.y = Math.sin(t * 1.3 + n * 1.7 + i) * 0.025; });
         if (Math.abs(on - o.on) > 0.004) { o.on = on; o.side.color.copy(cA).lerp(cB, on); o.ring.color.copy(rA).lerp(rB, on); o.no.color.copy(cB).lerp(cW, on * 0.85); }
       });
-      const a = Math.floor(k), b = Math.min(5, a + 1), m = k - a, A = sts[a].g.position, B = sts[b].g.position, hy = mix(sts[a].h, sts[b].h, m);
-      at.set(mix(A.x, B.x, m), hy + 0.98, mix(A.z, B.z, m) * 0.6); const dist = (wide ? 10.6 : clamp(12.2 / Math.max(0.6, s.w / s.h) * 0.92, 11, 18)), sway = Math.sin(t * 0.3) * 0.18;
+      view.getPoint(clamp(k / 5), at); const dist = (wide ? 10.6 : clamp(12.2 / Math.max(0.6, s.w / s.h) * 0.92, 11, 18)), sway = Math.sin(t * 0.3) * 0.18;
       eye.set(at.x + 1.7 + sway, at.y + 2.5, at.z + dist);
       const full = v3(0, 2.0, 0), fd = wide ? Math.max(26, 53 / (s.w / s.h)) : 24 / (s.w / s.h) * 1.95; at.lerp(full, all); eye.lerp(v3(1.5, 7.5, fd), all);
       s.camera.position.copy(eye); s.camera.lookAt(at);
@@ -57,9 +57,10 @@ export function flow(el, { still }) {
       const c = still || all > 0.01 ? mix(at.x, 0, all) : at.x; sun.position.set(c - 5, 13, 8); sun.target.position.set(c, 0, 0); const w = mix(7, 12.5, all); if (Math.abs(sun.shadow.camera.right - w) > 0.05) { Object.assign(sun.shadow.camera, { left: -w, right: w }); sun.shadow.camera.updateProjectionMatrix(); }
     },
   });
+  const view = new T.CatmullRomCurve3(sts.map((o) => v3(o.g.position.x, o.h + 0.98, o.g.position.z * 0.45)), false, 'catmullrom', 0.5); // カメラの見る先は、角のない1本の線で
   function lenAt(q) { return q; }
   // tube は長さで等分されるので、道の点の番号ではなく長さの割合で伸ばす
   const LN = 400, lens = path.getLengths(LN), tot = lens[LN]; lenAt = (q) => { const x = q * LN, i = Math.floor(x); return (i >= LN ? tot : mix(lens[i], lens[i + 1], x - i)) / tot; };
-  S.scene.add(world, sun, sun.target, fill); S.setProgress = (p) => { P = p; if (still) S.draw(); };
+  S.scene.add(world, sun, sun.target, fill); S.setProgress = (p) => { const i = Math.min(5, Math.floor(p / 0.155)); P = i + (i < 5 ? smooth(clamp(p / 0.155 - i)) * 0.08 : 0); end = p > 0.945 ? 1 : 0; };
   S.size(); return S;
 }
