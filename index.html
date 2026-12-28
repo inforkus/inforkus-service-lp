@@ -285,82 +285,111 @@
 </section>
 
 <!-- ▼SERVICE ここから（この中だけを書き換える） -->
-<!-- ===== できること（机を片づける遊び＋3つの図＋頼める仕事） ===== -->
+<!-- ===== できること（言葉が困りごとを演じる3つの見せ場＋頼める仕事） ===== -->
 <section class="sec sec--mist" id="service" data-exp="40" style="--prev:#fff;--bg:var(--mist)">
+  <!-- 前の「技の机」を site.js がまだ探すので、見えない受け皿だけ残す（site.js の該当部分を消したら、この1行も消す） -->
+  <div id="waza" hidden><div id="wazaScreen"><div id="desk"></div></div></div>
   <div class="wrap">
     <header class="sh">
       <p class="sh__en rv" data-rv>Service</p>
-      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>困りごとを、</span></span><span class="ln"><span>3つの技で片づける。</span></span></h2>
-      <p class="sh__lead rv" data-rv style="--i:2">困りごとを選ぶと、<span class="nb">「整える」「伝える」「届ける」の技で</span><span class="nb">片づけます。</span><span class="nb">3つとも片づけると…？</span></p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>困ったら、押す。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">できることは、<span class="nb">「整える」</span><span class="nb">「伝える」</span><span class="nb">「届ける」</span><span class="nb">の3つです。</span></p>
     </header>
+  </div>
 
-    <div class="waza" id="waza">
-      <!-- 困りごとを選ぶと、その技で片づく（散らかった机そのものは、右の図の中にある） -->
-      <div class="desk rv" data-rv id="desk">
-        <div class="desk__meter">
-          <span class="desk__lb" id="deskLb">ちらかり</span>
-          <span class="bar"><i id="deskBar"></i></span>
-          <span class="desk__n" id="deskNum"><b id="deskN">100</b>%</span>
-        </div>
-        <div class="cmds" role="group" aria-label="困りごとを選ぶ（3つの技）">
-          <button class="cmd" type="button" data-w="0" aria-pressed="false" data-say="「整える」。ばらばらの作業を、ひとつの流れにします。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">作業がばらばらで、<span class="nb">手間がかかる</span></span><span class="cmd__w"><b>整える</b><small>しくみ</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
-          <button class="cmd" type="button" data-w="1" aria-pressed="false" data-say="「伝える」。絡まった関係をほどいて、一目でわかる図と動画に。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">関係が絡まって、<span class="nb">説明が伝わらない</span></span><span class="cmd__w"><b>伝える</b><small>図と動画</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
-          <button class="cmd" type="button" data-w="2" aria-pressed="false" data-say="「届ける」。ひとつの形から、LP・メール・SNS へ届けます。"><span class="cmd__cur" aria-hidden="true">▶</span><span class="cmd__q">作った物が、<span class="nb">必要な人に届かない</span></span><span class="cmd__w"><b>届ける</b><small>発信</small></span><span class="cmd__ok" aria-hidden="true">済</span></button>
-        </div>
-        <p class="desk__msg" id="deskMsg" aria-live="polite">困りごとが 3つ たまっている！</p>
-        <p class="desk__prize" id="deskPrize"><small>手に入れた</small>自由な時間</p>
-      </div>
-      <!-- 図の画面（まいの図を入れる枠。技ごとに切り替わる） -->
-      <div class="scr rv" data-rv style="--i:1">
-        <div class="scr__screen" id="wazaScreen">
-          <div class="fig" id="figW0" data-fig="totonoeru"><div class="fig__alt"><p class="fig__alt-t">整える</p><ol><li>ばらばらの書類と表を、手で1枚ずつ運んでいる</li><li>灯りが線を引き、書類が列に並ぶ</li><li>ひとつの流れになって、自動で回り出す</li></ol></div></div>
-          <div class="fig" id="figW1" data-fig="tsutaeru" hidden><div class="fig__alt"><p class="fig__alt-t">伝える</p><ol><li>メモとメモが、絡まった糸でつながっている</li><li>糸がほどけ、一目で分かる図になる</li><li>そのまま動画の画面になり、再生が始まる</li></ol></div></div>
-          <div class="fig" id="figW2" data-fig="todokeru" hidden><div class="fig__alt"><p class="fig__alt-t">届ける</p><ol><li>ひとつの形がある</li><li>LP・メール・SNS の画面に姿を変える</li><li>それぞれの人へ届き、灯りがともる</li></ol></div></div>
-        </div>
-        <p class="scr__cap" id="wazaSay" aria-live="polite">困りごとを選ぶと、この画面で図が動きます。</p>
-      </div>
+  <!-- 1 整える：ぐちゃぐちゃ → すっきり。 -->
+  <div class="service-act service-act--pile" id="service-totonoeru" data-act="pile">
+    <div class="service-act__stage" aria-hidden="true"></div>
+    <div class="service-act__hd">
+      <h3 class="service-act__t">整える</h3>
+      <p class="service-act__say" aria-live="polite"><span class="service-act__a">作業がばらばらで、<span class="nb">手間がかかる。</span></span><span class="service-act__b">ばらばらの作業を、<span class="nb">ひとつの流れにします。</span></span></p>
     </div>
+    <div class="service-act__ft"><button class="service-btn" type="button" data-on="整える" data-off="また 散らかす">整える</button></div>
+  </div>
 
-    <!-- 頼める仕事（技を選ぶと、その技で引き受ける中身が光る） -->
-    <div class="jobs" id="jobs">
-      <p class="jobs__hd rv" data-rv><b>頼める仕事</b><span>色の付いた項目が、いま選んでいる技で引き受ける中身です。</span></p>
-      <ul class="jobs__list">
-        <li class="job rv" data-rv style="--i:0">
-          <img class="job__crew" src="assets/crew/production-assistant.webp" alt="AI社員のすすむ" width="189" height="480" loading="lazy">
-          <h3 class="job__name">業務効率化Excel</h3>
-          <p class="job__p">Excel・VBA・Power Query で、管理表と作業の自動化。</p>
-          <ul class="chips"><li data-w="0">管理表の作成</li><li data-w="0">集計の自動化</li><li data-w="0">VBA・マクロ</li><li data-w="0">Power Query</li><li data-w="0">入力ミスの防止</li><li data-w="0">手順書づくり</li></ul>
-          <a class="job__go" href="#contact" data-kind="業務効率化Excel">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-        </li>
-        <li class="job rv" data-rv style="--i:1">
-          <img class="job__crew" src="assets/crew/tech-engineer.webp" alt="AI社員のなおき" width="243" height="480" loading="lazy">
-          <h3 class="job__name">AI開発プログラム</h3>
-          <p class="job__p">AI を使った、業務用の小さなツールを作ります。いまは自分の仕事で使うものが中心です。</p>
-          <ul class="chips"><li data-w="0">AI を使った小さなツール</li><li data-w="0">手作業の自動化</li><li data-w="0">文書・データの整理</li><li data-w="0">使い方の手引き</li></ul>
-          <p class="job__ex">公開中の自作ツール：<a href="https://github.com/inforkus/codex-meter" target="_blank" rel="noopener">codex-meter</a><span>Mac に残る Codex の利用記録から、モデルや設定ごとの参考額と週間枠の変化を確認する非公式ツール（Python）。</span></p>
-          <a class="job__go" href="#contact" data-kind="AI開発プログラム">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-        </li>
-        <li class="job rv" data-rv style="--i:2">
-          <img class="job__crew" src="assets/crew/motion-designer.webp" alt="AI社員のまい" width="202" height="480" loading="lazy">
-          <h3 class="job__name">YouTube・SNS運用</h3>
-          <p class="job__p">YouTube のショートと通常の動画を、企画から投稿まで。2026年10月から続けています。</p>
-          <ul class="chips"><li data-w="1">企画・台本</li><li data-w="1">撮影・編集</li><li data-w="1">ショート動画</li><li data-w="2">サムネイル</li><li data-w="2">投稿と運用</li><li data-w="2">X・Instagram の運用</li></ul>
-          <a class="job__go" href="#contact" data-kind="YouTube・SNS運用">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-        </li>
-        <li class="job rv" data-rv style="--i:3">
-          <img class="job__crew" src="assets/crew/graphic-designer.webp" alt="AI社員のいろは" width="249" height="480" loading="lazy">
-          <h3 class="job__name">写真撮影・WEB制作</h3>
-          <p class="job__p">商品・広報の撮影と画像の修正。LP や HTML メールも作ります。</p>
-          <ul class="chips"><li data-w="1">商品の撮影</li><li data-w="1">広報の写真</li><li data-w="1">画像の修正</li><li data-w="2">LP 制作</li><li data-w="2">HTML メール</li><li data-w="2">WEB ページ</li></ul>
-          <a class="job__go" href="#contact" data-kind="写真撮影・WEB制作">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-        </li>
-      </ul>
-      <div class="jobs__etc rv" data-rv>
-        <p class="jobs__etc-t">ほかにも</p>
-        <ul class="chips"><li data-w="0">業務フローの整理</li><li data-w="0">データ集計・分析</li><li data-w="1">図解の制作</li><li data-w="1">解説動画（横長）</li><li data-w="2">MA・CRM の運用</li><li data-w="2">SNS 用の画像</li></ul>
-        <a class="job__go" href="#contact" data-kind="その他">ここに無いことも相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-      </div>
+  <!-- 2 伝える：長すぎる説明 → 右です。 -->
+  <div class="service-act service-act--wall" id="service-tsutaeru" data-act="wall">
+    <div class="service-act__stage" aria-hidden="true"></div>
+    <div class="service-act__hd">
+      <h3 class="service-act__t">伝える</h3>
+      <p class="service-act__say" aria-live="polite"><span class="service-act__a">たとえば、お手洗いを聞いたら、<span class="nb">説明が長い。</span></span><span class="service-act__b">長い説明を、<span class="nb">一目でわかる図と動画に。</span></span></p>
     </div>
+    <div class="service-act__ft"><button class="service-btn" type="button" data-on="伝える" data-off="また 長く話す">伝える</button></div>
+  </div>
+
+  <!-- 3 届ける：とどかない −「かな？」→ とどいた。 -->
+  <div class="service-act service-act--shelf" id="service-todokeru" data-act="shelf">
+    <div class="service-act__stage" aria-hidden="true"></div>
+    <div class="service-act__hd">
+      <h3 class="service-act__t">届ける</h3>
+      <p class="service-act__say" aria-live="polite"><span class="service-act__a">作った物が、<span class="nb">必要な人に届かない。</span></span><span class="service-act__b">ひとつの形から、<span class="nb">LP・メール・SNS へ届けます。</span></span></p>
+    </div>
+    <div class="service-act__ft"><button class="service-btn" type="button" data-on="届ける" data-off="また 棚に上げる">届ける</button></div>
+  </div>
+
+  <!-- 頼める仕事 -->
+  <div class="wrap service-jobs" id="jobs">
+    <h3 class="service-jobs__hd rv" data-rv>頼める仕事</h3>
+    <ul class="service-jobs__list">
+      <li class="service-job rv" data-rv>
+        <img class="service-job__crew" src="assets/crew/production-assistant.webp" alt="AI社員のすすむ" width="189" height="480" loading="lazy">
+        <div class="service-job__main">
+          <h4 class="service-job__name">業務効率化<wbr>Excel</h4>
+          <p class="service-job__p">Excel・VBA・Power Query で、管理表と作業の自動化。</p>
+          <a class="service-go" href="#contact" data-kind="業務効率化Excel">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <div class="service-job__pw">
+          <p class="service-pw service-pw--0">整える</p><ul class="service-items"><li>管理表の作成</li><li>集計の自動化</li><li>VBA・マクロ</li><li>Power Query</li><li>入力ミスの防止</li><li>手順書づくり</li></ul>
+        </div>
+      </li>
+      <li class="service-job rv" data-rv>
+        <img class="service-job__crew" src="assets/crew/tech-engineer.webp" alt="AI社員のなおき" width="243" height="480" loading="lazy">
+        <div class="service-job__main">
+          <h4 class="service-job__name">AI開発<wbr>プログラム</h4>
+          <p class="service-job__p">AI を使った、業務用の小さなツールを作ります。いまは自分の仕事で使うものが中心です。</p>
+          <p class="service-job__ex">公開中の自作ツール：<a href="https://github.com/inforkus/codex-meter" target="_blank" rel="noopener">codex-meter</a><span>Mac に残る Codex の利用記録から、モデルや設定ごとの参考額と週間枠の変化を確認する非公式ツール（Python）。</span></p>
+          <a class="service-go" href="#contact" data-kind="AI開発プログラム">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <div class="service-job__pw">
+          <p class="service-pw service-pw--0">整える</p><ul class="service-items"><li>AI を使った小さなツール</li><li>手作業の自動化</li><li>文書・データの整理</li><li>使い方の手引き</li></ul>
+        </div>
+      </li>
+      <li class="service-job rv" data-rv>
+        <img class="service-job__crew" src="assets/crew/motion-designer.webp" alt="AI社員のまい" width="202" height="480" loading="lazy">
+        <div class="service-job__main">
+          <h4 class="service-job__name">YouTube・<wbr>SNS運用</h4>
+          <p class="service-job__p">YouTube のショートと通常の動画を、企画から投稿まで。<span class="nb">2026年10月から</span>続けています。</p>
+          <a class="service-go" href="#contact" data-kind="YouTube・SNS運用">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <div class="service-job__pw">
+          <p class="service-pw service-pw--1">伝える</p><ul class="service-items"><li>企画・台本</li><li>撮影・編集</li><li>ショート動画</li></ul>
+          <p class="service-pw service-pw--2">届ける</p><ul class="service-items"><li>サムネイル</li><li>投稿と運用</li><li>X・Instagram の運用</li></ul>
+        </div>
+      </li>
+      <li class="service-job rv" data-rv>
+        <img class="service-job__crew" src="assets/crew/graphic-designer.webp" alt="AI社員のいろは" width="249" height="480" loading="lazy">
+        <div class="service-job__main">
+          <h4 class="service-job__name">写真撮影・<wbr>WEB制作</h4>
+          <p class="service-job__p">商品・広報の撮影と画像の修正。LP や HTML メールも作ります。</p>
+          <a class="service-go" href="#contact" data-kind="写真撮影・WEB制作">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <div class="service-job__pw">
+          <p class="service-pw service-pw--1">伝える</p><ul class="service-items"><li>商品の撮影</li><li>広報の写真</li><li>画像の修正</li></ul>
+          <p class="service-pw service-pw--2">届ける</p><ul class="service-items"><li>LP 制作</li><li>HTML メール</li><li>WEB ページ</li></ul>
+        </div>
+      </li>
+      <li class="service-job service-job--etc rv" data-rv>
+        <div class="service-job__main">
+          <h4 class="service-job__name">ほかにも</h4>
+          <a class="service-go" href="#contact" data-kind="その他">ここに無いことも相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <div class="service-job__pw">
+          <p class="service-pw service-pw--0">整える</p><ul class="service-items"><li>業務フローの整理</li><li>データ集計・分析</li></ul>
+          <p class="service-pw service-pw--1">伝える</p><ul class="service-items"><li>図解の制作</li><li>解説動画（横長）</li></ul>
+          <p class="service-pw service-pw--2">届ける</p><ul class="service-items"><li>MA・CRM の運用</li><li>SNS 用の画像</li></ul>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
