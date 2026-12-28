@@ -703,6 +703,8 @@ html.js:not(.rm) .dash:not(.is-in) .c-line{stroke-dashoffset:1}
 .qf__in:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(28,96,71,.16)}
 .dash__tb summary{padding:6px 0}
 .na__t,.wk__t,.pop__t{text-wrap:pretty}
+@media (min-width:1001px){.choice__torch{right:auto;left:-122px;bottom:0;height:122px;margin:0}}
+@media (min-width:701px) and (max-width:1000px){.choice{padding-right:112px}.choice__torch{right:14px;bottom:10px;height:96px;margin:0}}
 @media (min-width:701px){.crew__list{row-gap:26px}}
 @media (max-width:700px){
   .sh{margin-bottom:22px}
