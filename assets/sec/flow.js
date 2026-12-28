@@ -1,4 +1,4 @@
-/* flow の節：コマが画面に入ったら1回だけ「ドン」と入れる（スクロールの処理は持たない） */
+/* flow の節：扉絵が画面に入ったら1回だけ「ドン」と入れる（スクロールの処理は持たない） */
 (() => {
   const sec = document.getElementById('flow');
   if (!sec) return;
