@@ -1,1 +1,37 @@
-/* origin の節の動き */
+/* origin の節の動き：彫刻（origin3d.js）を節が近づいたら読み、角度が合ったら言葉と光で知らせる */
+(() => {
+  const sec = document.getElementById('origin'); if (!sec) return;
+  const stage = sec.querySelector('#originStage'); if (!stage) return;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const btns = [...sec.querySelectorAll('.origin-btn')], facts = [...sec.querySelectorAll('.origin-fact')];
+  const got = new Set(); let api = null, loading = false, want = null;
+  sec.classList.add('origin-js');
+
+  const onLock = (n, byUser) => {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === n)));
+    facts.forEach(f => f.classList.toggle('is-on', f.dataset.k === n || f.dataset.k === 'focus'));
+    if (byUser) {
+      window.INF?.play?.('confirm', 0.4);
+      if (!got.has(n)) { got.add(n); window.INF?.gain?.(20); }
+    }
+  };
+  const unlock = () => { btns.forEach(b => b.setAttribute('aria-pressed', 'false')); facts.forEach(f => f.classList.remove('is-on')); };
+  new MutationObserver(() => { if (!stage.dataset.lock) unlock(); }).observe(stage, { attributes: true, attributeFilter: ['data-lock'] });
+
+  const load = () => {
+    if (api || loading) return; loading = true;
+    const s = document.createElement('script'); s.src = 'assets/sec/origin3d.js?v=014'; s.async = true;
+    s.onload = () => {
+      try { api = window.Origin3D && window.Origin3D.mount(stage, { reduced: RM, onLock, onGrab: () => sec.classList.add('is-used') }); } catch (e) { api = null; }
+      if (api) { sec.__origin = api; if (want) { api.go(want); want = null; } }
+    };
+    document.head.appendChild(s);
+  };
+  btns.forEach(b => b.addEventListener('click', () => { sec.classList.add('is-used'); if (api) api.go(b.dataset.to); else { want = b.dataset.to; load(); } }));
+
+  if (!('IntersectionObserver' in window)) { load(); sec.querySelectorAll('.origin-name,.origin-facts,.origin-end').forEach(e => e.classList.add('is-in')); return; }
+  const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '900px 0px' });
+  near.observe(sec);
+  const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); once.unobserve(e.target); } }), { threshold: 0.3 });
+  sec.querySelectorAll('.origin-name,.origin-facts,.origin-end').forEach(e => once.observe(e));
+})();
