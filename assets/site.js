@@ -1,4 +1,4 @@
-/* inforkus サイト v011 の動き（外のライブラリなし） */
+/* inforkus サイト v012 の動き（立体の図だけ、assets/3d.js の Three.js を使う） */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -359,7 +359,6 @@
   }), { rootMargin: '0px 0px -10% 0px' });
   $$('[data-rv],#railBox,#wideBox').forEach((el) => ioRv.observe(el));
   $('#desk').addEventListener('transitionend', () => $('#desk').classList.add('is-ready'), { once: true });
-  $$('#rail .wk,#wideBox .wk').forEach((c) => c.style.setProperty('--n', [...c.parentNode.children].indexOf(c)));
   const ioExp = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { gain(+e.target.dataset.exp); ioExp.unobserve(e.target); }
   }), { rootMargin: '0px 0px -35% 0px' });
@@ -371,59 +370,23 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section').forEach((s) => ioNav.observe(s));
 
-  /* ===== 作品：送る・絞る・その場で再生 ===== */
-  const rail = $('#rail'), railBox = $('#railBox'), wideBox = $('#wideBox'), railProg = $('#railProg'), railN = $('#railN');
-  const [rPrev, rNext] = $$('.rail__btn'), cards = $$('.wk');
-  const railStep = () => { const v = $$('.wk:not([hidden])', rail); return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : rail.clientWidth; };
-  const onRail = () => {
-    const max = rail.scrollWidth - rail.clientWidth, per = rail.clientWidth / rail.scrollWidth;
-    railProg.style.width = Math.min(100, per * 100) + '%'; railProg.style.left = (max > 0 ? rail.scrollLeft / max : 0) * (100 - per * 100) + '%';
-    rPrev.disabled = rail.scrollLeft < 4; rNext.disabled = rail.scrollLeft > max - 4;
-  };
-  rail.addEventListener('scroll', () => requestAnimationFrame(onRail), { passive: true });
-  addEventListener('resize', onRail);
-  const railGo = (dir) => { const n = Math.max(1, Math.floor(rail.clientWidth / railStep()) - 1); rail.scrollBy({ left: dir * railStep() * n, behavior: RM ? 'auto' : 'smooth' }); Sound.play('cursor', 0.25); };
-  [rPrev, rNext].forEach((b) => b.addEventListener('click', () => railGo(+b.dataset.dir)));
-  rail.addEventListener('keydown', (e) => {
-    if (e.target !== rail) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({ left: railStep(), behavior: RM ? 'auto' : 'smooth' }); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: -railStep(), behavior: RM ? 'auto' : 'smooth' }); }
-  });
-  const countRail = () => { railN.textContent = $$('.wk:not([hidden])', rail).length + '本'; };
-  countRail(); onRail();
-  // 絞る：残る表紙は今の位置から新しい位置へ動く。新しく出る表紙は時間差で出る
-  $$('#filt button').forEach((b) => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-pressed') === 'true') return;
-    $$('#filt button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    Sound.play('confirm', 0.4);
-    if (closePlayer) closePlayer();
-    const cat = b.dataset.cat, first = new Map();
-    cards.forEach((c) => { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
-    cards.forEach((c) => (c.hidden = !(cat === 'all' || c.dataset.cat === cat)));
-    railBox.hidden = !$$('.wk:not([hidden])', rail).length; wideBox.hidden = !$$('.wk:not([hidden])', wideBox).length;
-    railBox.classList.add('is-in'); wideBox.classList.add('is-in');
-    rail.scrollLeft = 0; countRail(); onRail();
-    cards.filter((c) => !c.hidden).forEach(loadCover);
-    if (RM) return;
-    cards.filter((c) => !c.hidden).forEach((c, i) => {
-      const a = first.get(c), z = c.getBoundingClientRect();
-      const t = $('.wk__a', c);
-      if (a && Math.abs(a.left - z.left) + Math.abs(a.top - z.top) < innerWidth * 1.5) t.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.3,1.25,.5,1)', delay: i * 28 });
-      else t.animate([{ opacity: 0, transform: 'translateY(40px) scale(.86) rotate(4deg)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.3,1.4,.5,1)', delay: 120 + i * 45, fill: 'backwards' });
-    });
-  }));
-  // 表紙は近づいてから読む（最初の読み込みを軽くする）。並びを送る・絞るときは、見える分を先に読む
+  /* ===== 自動で取った中身（data/ の2つの JSON） ===== */
+  const load = (u) => (location.protocol === 'file:' ? Promise.reject(new Error('file')) : fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))));
+  const ytData = load('data/youtube.json');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const num = (n) => Number(n).toLocaleString('ja-JP');
+  const okId = (v) => v && /^[\w-]{11}$/.test(v.id);
+  const jst = (at) => new Date(new Date(at).getTime() + 9 * 36e5); // 見る人の時間帯に関わらず、日本の日付で出す
+  const day = (at) => { const d = jst(at); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+  const isNew = (at) => Date.now() - new Date(at) < 48 * 36e5;
+  const thumb = (id) => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
+
+  /* ===== 作品：新しい順に並べる・送る・絞る・その場で再生 ===== */
+  const rail = $('#rail'), railBox = $('#railBox'), wideBox = $('#wideBox'), mvBox = $('#mvBox'), railProg = $('#railProg');
+  const [rPrev, rNext] = $$('.rail__btn');
   const loadCover = (c) => { const im = $('img[data-src]', c); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
-  const loadShown = (n) => $$('.wk:not([hidden])', rail).slice(0, n).forEach(loadCover);
-  new IntersectionObserver((es, o) => es.forEach((e) => {
-    if (!e.isIntersecting) return; o.unobserve(e.target);
-    if (e.target === railBox) loadShown(7); else $$('.wk', wideBox).forEach(loadCover);
-  }), { rootMargin: '500px 0px' }).observe(railBox);
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $$('.wk', wideBox).forEach(loadCover); } }, { rootMargin: '500px 0px' }).observe(wideBox);
-  const onRailFirst = () => { if (rail.scrollLeft > 24) { loadShown(99); rail.removeEventListener('scroll', onRailFirst); } };
-  rail.addEventListener('scroll', onRailFirst, { passive: true });
   // その場で再生
-  cards.forEach((c) => {
+  function bindCard(c) {
     const a = $('.wk__a', c), title = $('.wk__t', c).textContent;
     a.setAttribute('aria-label', `動画をその場で再生：${title}`);
     a.addEventListener('click', (e) => {
@@ -432,22 +395,118 @@
       c.insertBefore(box, a); c.classList.add('is-playing');
       openPlayer(box, c.dataset.id, title, () => { box.remove(); c.classList.remove('is-playing'); a.focus({ preventScroll: true }); });
     });
-  });
-  // 動く表紙：見えている間だけ動く
-  if (!RM) {
-    const ioLoop = new IntersectionObserver((es) => es.forEach((e) => {
-      const c = e.target; let v = c._v;
-      if (e.isIntersecting) {
-        if (!v) {
-          v = c._v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true');
-          v.src = `assets/works/loop_${c.dataset.id}.mp4`; v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
-          $('.wk__cv', c).appendChild(v);
-        }
-        v.play().catch(() => {});
-      } else if (v) v.pause();
-    }), { threshold: 0.6 });
-    $$('.wk[data-loop]').forEach((c) => ioLoop.observe(c));
   }
+  bindCard($('.mv__card'));
+  function card(v, wide, n) {
+    const li = el('li', wide ? 'wk wk--wide' : 'wk'); li.dataset.cat = wide ? 'long' : 'short'; li.dataset.id = v.id; li.style.setProperty('--n', Math.min(n, 8));
+    const a = el('a', 'wk__a'); a.href = `https://youtu.be/${v.id}`; a.target = '_blank'; a.rel = 'noopener';
+    const cv = el('span', 'wk__cv'), im = el('img'); im.alt = ''; im.width = 1280; im.height = 720; im.dataset.src = thumb(v.id);
+    im.addEventListener('error', () => { if (!im.dataset.fb) { im.dataset.fb = 1; im.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; } });
+    cv.append(im); const tag = el('span', 'wk__tag' + (isNew(v.at) ? ' is-new' : '')); if (isNew(v.at)) tag.append(el('b', '', 'NEW'));
+    tag.append(el('time', '', day(v.at))); tag.lastChild.dateTime = v.at;
+    a.append(cv, tag, el('span', 'wk__t', v.t)); li.append(a); return li;
+  }
+  function initWorks(d) {
+    const S = d.shorts.filter(okId), W = d.longs.filter(okId).slice(0, 6);
+    rail.replaceChildren(...S.map((v, i) => card(v, false, i))); $('#wideList').replaceChildren(...W.map((v, i) => card(v, true, i)));
+    const cards = [...rail.children, ...$('#wideList').children]; cards.forEach(bindCard);
+    const railStep = () => { const v = rail.children; return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : rail.clientWidth; };
+    const onRail = () => {
+      const max = rail.scrollWidth - rail.clientWidth, per = rail.clientWidth / rail.scrollWidth;
+      railProg.style.width = Math.min(100, per * 100) + '%'; railProg.style.left = (max > 0 ? rail.scrollLeft / max : 0) * (100 - per * 100) + '%';
+      rPrev.disabled = rail.scrollLeft < 4; rNext.disabled = rail.scrollLeft > max - 4;
+    };
+    rail.addEventListener('scroll', () => requestAnimationFrame(onRail), { passive: true });
+    addEventListener('resize', onRail);
+    [rPrev, rNext].forEach((b) => b.addEventListener('click', () => { const n = Math.max(1, Math.floor(rail.clientWidth / railStep()) - 1); rail.scrollBy({ left: +b.dataset.dir * railStep() * n, behavior: RM ? 'auto' : 'smooth' }); Sound.play('cursor', 0.25); }));
+    rail.addEventListener('keydown', (e) => {
+      if (e.target !== rail) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); rail.scrollBy({ left: k * railStep(), behavior: RM ? 'auto' : 'smooth' });
+    });
+    onRail();
+    // 絞る：残した種類だけを出し直す
+    $$('#filt button').forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      $$('#filt button').forEach((x) => x.setAttribute('aria-pressed', x === b)); Sound.play('confirm', 0.4); if (closePlayer) closePlayer();
+      const cat = b.dataset.cat, on = (k) => cat === 'all' || cat === k;
+      railBox.hidden = !on('short'); wideBox.hidden = !on('long'); mvBox.hidden = !on('music'); [railBox, wideBox, mvBox].forEach((x) => x.classList.add('is-in'));
+      rail.scrollLeft = 0; onRail();
+      if (!RM) [railBox, wideBox, mvBox].filter((x) => !x.hidden).forEach((x) => x.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' }));
+    }));
+    // 表紙は近づいてから読む
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } }), { rootMargin: '500px 400px' });
+    cards.forEach((c) => io.observe(c));
+  }
+  ytData.then(initWorks).catch(() => { [railBox, wideBox].forEach((x) => (x.hidden = true)); $('#worksErr').hidden = false; });
+
+  /* ===== チャンネルの今：数字・日ごとの再生・登録者の歩み・よく見られている動画 ===== */
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const nice = (m) => { const p = Math.pow(10, Math.floor(Math.log10(m))); return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].map((x) => x * p).find((x) => x >= m); };
+  const man = (n) => (n >= 10000 ? `${+(n / 10000).toFixed(1)}万` : num(n));
+  const md = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}`;
+  // 1つの図に1つの数だけ（縦の目盛りは1本）。なぞると、その日の値が出る
+  function chart(box, rows, o) {
+    const paint = () => {
+      const W = box.clientWidth, H = box.clientHeight; if (W < 40) return;
+      const L = 46, R = o.line ? 62 : 8, T = 22, B = 28, iw = W - L - R, ih = H - T - B, mx = nice(Math.max(...rows.map((r) => r[1])) * 1.02), step = iw / rows.length;
+      const X = (i) => L + step * (i + 0.5), Y = (v) => T + ih * (1 - v / mx);
+      const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.label });
+      [0, 0.5, 1].forEach((f) => { s.append(sv('line', { x1: L, x2: W - R, y1: Y(mx * f), y2: Y(mx * f), class: f ? 'c-grid' : 'c-base' })); const t = sv('text', { x: L - 8, y: Y(mx * f) + 4, class: 'c-ax', 'text-anchor': 'end' }); t.textContent = man(mx * f); s.append(t); });
+      const every = Math.ceil(rows.length / (W < 480 ? 4 : 7)); rows.forEach((r, i) => { if (i % every || i > rows.length - every * 0.6) return; const t = sv('text', { x: X(i), y: H - 8, class: 'c-ax', 'text-anchor': 'middle' }); t.textContent = md(r[0]); s.append(t); });
+      const top = rows.reduce((a, r, i) => (r[1] > rows[a][1] ? i : a), 0); let bars = [], dot;
+      if (o.line) {
+        const pts = rows.map((r, i) => `${X(i).toFixed(1)},${Y(r[1]).toFixed(1)}`).join('L');
+        s.append(sv('path', { d: `M${X(0)},${Y(0)}L${pts}L${X(rows.length - 1)},${Y(0)}Z`, class: 'c-area' }), sv('path', { d: 'M' + pts, class: 'c-line', pathLength: 1 }));
+        const e = rows.length - 1; s.append(sv('circle', { cx: X(e), cy: Y(rows[e][1]), r: 5, class: 'c-dot' })); const t = sv('text', { x: X(e) + 11, y: Y(rows[e][1]) + 5, class: 'c-val' }); t.textContent = num(rows[e][1]) + '人'; s.append(t);
+        dot = sv('circle', { r: 5, class: 'c-dot c-dot--h', cx: -20, cy: -20 }); s.append(dot);
+      } else {
+        const w = Math.max(2, Math.min(24, step - 2)), r = Math.min(4, w / 2);
+        bars = rows.map((d, i) => { const x = X(i) - w / 2, y = Math.min(Y(d[1]), Y(0) - 1), h = Y(0) - y, q = Math.min(r, h); const b = sv('path', { d: `M${x},${y + h}V${y + q}Q${x},${y} ${x + q},${y}H${x + w - q}Q${x + w},${y} ${x + w},${y + q}V${y + h}Z`, class: 'c-bar', style: `--n:${i}` }); s.append(b); return b; });
+        const t = sv('text', { x: clamp(X(top), L + 60, W - R - 60), y: Y(rows[top][1]) - 8, class: 'c-val', 'text-anchor': 'middle' }); t.textContent = `最多 ${num(rows[top][1])}回`; s.append(t);
+      }
+      const rule = sv('line', { y1: T, y2: T + ih, x1: -9, x2: -9, class: 'c-rule' }); s.append(rule);
+      const tip = el('p', 'cht__tip'); tip.hidden = true;
+      const show = (i) => { bars.forEach((b, k) => b.classList.toggle('is-on', k === i)); if (i < 0) { tip.hidden = true; rule.setAttribute('x1', -9); rule.setAttribute('x2', -9); if (dot) dot.setAttribute('cx', -20); return; } const x = X(i); rule.setAttribute('x1', x); rule.setAttribute('x2', x); if (dot) { dot.setAttribute('cx', x); dot.setAttribute('cy', Y(rows[i][1])); } tip.hidden = false; tip.replaceChildren(el('small', '', md(rows[i][0])), el('b', '', num(rows[i][1]) + o.unit)); tip.style.left = clamp(x, 54, W - 54) + 'px'; };
+      let cur = -1; const at = (e) => { const r = s.getBoundingClientRect(); cur = clamp(Math.floor((e.clientX - r.left - L) / step), 0, rows.length - 1); show(cur); };
+      s.addEventListener('pointermove', at); s.addEventListener('pointerdown', at); s.addEventListener('pointerleave', () => show(cur = -1));
+      box.onkeydown = (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); cur = clamp((cur < 0 ? rows.length : cur) + k, 0, rows.length - 1); show(cur); }; box.onblur = () => show(cur = -1);
+      box.replaceChildren(s, tip);
+    };
+    box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', o.label + '（左右の矢印キーで、日ごとの値を読めます）'); paint();
+    let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; paint(); } }).observe(box);
+  }
+  const countUp = (e, to) => { if (RM) { e.textContent = num(to); return; } const t0 = performance.now(), f = (t) => { const k = clamp((t - t0) / 1300), q = 1 - Math.pow(1 - k, 4); e.textContent = num(Math.round(to * q)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  function initDash(d) {
+    const last28 = d.days.slice(-28).reduce((a, r) => a + r[1], 0), vals = { subs: d.subs, views: d.views, videos: d.videos, last28 };
+    const dash = $('#dash'), sd = d.subsDays, ref = sd[Math.max(0, sd.length - 29)], up = d.subs - ref[1];
+    if (up > 0) $('#dashUp').textContent = `${md(ref[0])} から ＋${num(up)}人`;
+    $('#chtVs').textContent = `${md(d.days[0][0])} 〜 ${md(d.days[d.days.length - 1][0])}`; $('#chtSs').textContent = `${md(sd[0][0])} 〜 ${md(sd[sd.length - 1][0])}`;
+    chart($('#chtViews'), d.days, { unit: '回', label: `日ごとの再生の棒グラフ。直近28日の合計は ${num(last28)}回` });
+    chart($('#chtSubs'), sd, { unit: '人', line: true, label: `登録者の推移の折れ線グラフ。いまは ${num(d.subs)}人` });
+    $('#popList').replaceChildren(...d.popular.filter(okId).map((v) => {
+      const li = el('li'), a = el('a'); a.href = `https://youtu.be/${v.id}`; a.target = '_blank'; a.rel = 'noopener';
+      const im = el('img'); im.src = thumb(v.id); im.alt = ''; im.loading = 'lazy'; im.width = 1280; im.height = 720; if (v.short) im.className = 'is-tall';
+      const c = el('span', 'pop__im'); c.append(im); a.append(c, el('span', 'pop__t', v.t), el('span', 'pop__n', num(v.views) + '回')); li.append(a); return li;
+    }));
+    const u = jst(d.updated); $('#dashAt').textContent = `${u.getUTCMonth() + 1}/${u.getUTCDate()} ${u.getUTCHours()}:${String(u.getUTCMinutes()).padStart(2, '0')} に更新。日ごとの再生は、YouTube の集計に合わせて2〜3日おくれて入ります。`;
+    const tb = el('table'), hd = el('tr'), by = new Map(sd); ['日付', '再生', '登録者'].forEach((t) => { const h = el('th', '', t); h.scope = 'col'; hd.append(h); }); tb.append(hd);
+    [...d.days].reverse().forEach((r) => { const tr = el('tr'); tr.append(el('td', '', md(r[0])), el('td', '', num(r[1])), el('td', '', by.has(r[0]) ? num(by.get(r[0])) : '—')); tb.append(tr); }); $('#dashTbl').append(tb);
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); dash.classList.add('is-in'); $$('[data-num]', dash).forEach((n) => countUp(n, vals[n.dataset.num])); }, { threshold: 0.2 }).observe(dash);
+  }
+  ytData.then(initDash).catch(() => { $('#channel').hidden = true; $$('a[href="#channel"]').forEach((a) => (a.parentNode.tagName === 'LI' ? a.parentNode : a).remove()); });
+
+  /* ===== 記事：note の新しい順 ===== */
+  load('data/note.json').then((d) => {
+    const L = d.items.filter((i) => /^https:\/\/note\.com\/inforkus\/n\/\w+$/.test(i.url)); if (L.length < 3) return;
+    $('#ntList').replaceChildren(...L.map((n, i) => {
+      const a = el('a', 'na' + (i ? '' : ' na--top')); a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
+      const c = el('span', 'na__im'); if (/^https:\/\/assets\.st-note\.com\//.test(n.img)) { const im = el('img'); im.src = n.img; im.alt = ''; im.loading = 'lazy'; im.width = 800; im.height = 418; im.addEventListener('error', () => im.remove()); c.append(im); }
+      const b = el('span', 'na__b'), t = el('time', 'na__d', day(n.at)); t.dateTime = n.at; if (isNew(n.at)) t.append(el('b', '', 'NEW'));
+      const [h, ...rest] = n.t.split('｜'); b.append(t, el('strong', 'na__t', h)); if (rest.length) b.append(el('span', 'na__s', rest.join('｜'))); if (!i && n.lead) b.append(el('span', 'na__l', n.lead + '…'));
+      a.append(c, b); return a;
+    }));
+  }).catch(() => {});
 
   /* ===== 図（まいの図解）をつなぐ。無いときは文の代わりを見せたままにする ===== */
   const Figs = window.InforkusFigs;
@@ -519,13 +578,20 @@
   $$('[data-waza-go]').forEach((a) => a.addEventListener('click', () => { pendingW = +a.dataset.wazaGo; Sound.play('confirm', 0.4); }));
 
   /* ===== 画面に固定して、スクロールで進む図（名前の由来・進め方） ===== */
-  const ORIGIN_SC = [{ from: 0, to: 0.3, peak: 0.25 }, { from: 0.3, to: 0.55, peak: 0.5 }, { from: 0.55, to: 0.78, peak: 0.74 }, { from: 0.78, to: 1, peak: 0.96 }];
-  const MICHI_SC = [{ from: 0, to: 0.13 }, { from: 0.13, to: 0.31 }, { from: 0.31, to: 0.49 }, { from: 0.49, to: 0.67 }, { from: 0.67, to: 0.85 }, { from: 0.85, to: 1 }];
+  const ORIGIN_SC = [{ from: 0, to: 0.27, peak: 0.2 }, { from: 0.27, to: 0.5, peak: 0.44 }, { from: 0.5, to: 0.76, peak: 0.68 }, { from: 0.76, to: 1, peak: 0.9 }];
+  const MICHI_SC = [0, 1, 2, 3, 4, 5].map((i) => ({ from: i ? i * 0.15 - 0.025 : 0, to: i < 5 ? i * 0.15 + 0.125 : 1 }));
+  const G3 = () => (G3.p ||= import('./3d.js?v=012').catch(() => null)); // 立体の図は、近づいてから読む
+  const noGL = !(() => { try { return document.createElement('canvas').getContext('webgl2'); } catch (e) { return null; } })();
+  async function mount3(figEl, name, o3, o2) {
+    const m = noGL ? null : await G3(), f = m && m.mount(figEl, name, o3);
+    if (f) { figEl._fig = f; figEl.classList.add('is-mounted'); return f; }
+    return o2 ? mountFig(figEl, o2) : null;
+  }
   function pinned(o) {
     const track = $(o.track), stage = $(o.stage), figEl = $(o.fig), items = $$(o.items), dotsEl = o.dots ? $$(o.dots) : [];
-    const sc = scenesOf(figEl.dataset.fig, o.scenes);
+    const sc = o.scenes;
     let cur = -1, near = false, fig = null;
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !fig) { fig = mountFig(figEl, o.opt); upd(); } }, { rootMargin: '60% 0px 60% 0px' }).observe(track);
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !RM && !fig && !figEl._wait) { figEl._wait = 1; mount3(figEl, o.name, {}, o.opt).then((f) => { fig = f; upd(); }); } }, { rootMargin: '110% 0px 110% 0px' }).observe(track);
     const upd = () => {
       if (!near || RM) return;
       const r = track.getBoundingClientRect(), total = r.height - stage.offsetHeight;
@@ -537,23 +603,27 @@
         const f = clamp((p - sc[i].from) / (sc[i].to - sc[i].from));
         it.style.setProperty('--f', f.toFixed(3)); if (dotsEl[i]) dotsEl[i].style.setProperty('--f', f.toFixed(3));
       });
-      stage.style.setProperty('--all', p.toFixed(3));
+      stage.style.setProperty('--all', p.toFixed(3)); stage.classList.toggle('is-end', p >= (o.end || 2) && stage.clientWidth / stage.offsetHeight > 1.05);
       if (k !== cur) { cur = k; items.forEach((it, i) => it.classList.toggle('is-cur', i === k)); if (o.onScene) o.onScene(k, p); }
       if (o.onProg) o.onProg(p, sc);
     };
     return upd;
   }
   const originCaps = $$('#originCaps .ocap'), gotSkill = new Set();
-  const updOrigin = pinned({ track: '#originTrack', stage: '#originStage', fig: '#figOrigin', items: '#originCaps .ocap', dots: '.origin__dots li', scenes: ORIGIN_SC,
+  const updOrigin = pinned({ name: 'origin', track: '#originTrack', stage: '#originStage', fig: '#figOrigin', items: '#originCaps .ocap', dots: '.origin__dots li', scenes: ORIGIN_SC,
     opt: { theme: 'dark', bg: '#2B2825' },
     onProg: (p, sc) => originCaps.forEach((c, i) => {
       const name = c.dataset.skill;
       if (name && !gotSkill.has(i) && p >= (sc[i].peak || sc[i].to)) { gotSkill.add(i); learn(name); gain(20); Sound.play('skill', 0.4); }
     }) });
-  const updFlow = pinned({ track: '#flowTrack', stage: '#flowStage', fig: '#figMichi', items: '#steps .step', scenes: MICHI_SC, opt: { theme: 'light', bg: '#ffffff' },
-    onScene: (k) => { if (k > 0) Sound.play('cursor', 0.25); } });
+  const updFlow = pinned({ name: 'flow', end: 0.945, track: '#flowTrack', stage: '#flowStage', fig: '#figMichi', items: '#steps .step', scenes: MICHI_SC, opt: { theme: 'light', bg: '#ffffff' },
+    onScene: (k) => { if (k > 0) Sound.play('cursor', 0.25); $$('#flowNav button').forEach((b, i) => { b.classList.toggle('is-cur', i === k); b.classList.toggle('is-done', i < k); }); } });
+  $$('#flowNav button').forEach((b) => b.addEventListener('click', () => { const t = $('#flowTrack'), r = t.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - hdH() + (r.height - $('#flowStage').offsetHeight) * (+b.dataset.k * 0.15 + 0.045), behavior: RM ? 'auto' : 'smooth' }); }));
   // 動きを減らす設定：完成の1枚を出す（固定はしない）
-  if (RM) { mountFig($('#figOrigin'), { theme: 'dark', bg: '#2B2825' }); mountFig($('#figMichi'), { theme: 'light', bg: '#ffffff' }); }
+  if (RM) { mount3($('#figOrigin'), 'origin', { still: true }, { theme: 'dark', bg: '#2B2825' }); mount3($('#figMichi'), 'flow', { still: true }, { theme: 'light', bg: '#ffffff' }); }
+  // 最初の画面の立体（スマホとノートPC）。見本の動画が流れ始めてから、手の空いたときに読む
+  const start3 = () => mount3($('#hero3d'), 'hero', { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM }).then((f) => { if (f) $('#heroStage').classList.add('is-3d'); });
+  (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => (noGL ? null : Promise.race([new Promise((r) => dv.addEventListener('playing', r, { once: true })), wait(2600)]).then(start3)), { timeout: 2500 });
 
   /* ===== 節の切り替わり：次の面が角丸の札で上がってきて、画面いっぱいに収まる ===== */
   const secs = $$('.sec');
@@ -595,6 +665,9 @@
     if (e.key !== 'Tab' || !menu.classList.contains('is-open')) return;
     e.preventDefault(); const f = $$('a', menu); (e.shiftKey ? f[f.length - 1] : f[0]).focus();
   });
+
+  /* ===== MV を見にいく：BGM を止めてから開く ===== */
+  $$('.js-mv').forEach((a) => a.addEventListener('click', () => { if (Sound.on) Sound.set(false); gain(10); }));
 
   /* ===== Lv と BGM の小窓 ===== */
   const lvPanel = $('#lvPanel');
@@ -724,6 +797,7 @@
   const typeInto = async (el, text) => { el.textContent = ''; if (RM) { el.textContent = text; return; } for (const ch of text) { el.textContent += ch; await wait(34); } };
   $$('[data-choice]').forEach((b) => b.addEventListener('click', () => {
     Sound.play('confirm', 0.5);
+    const tc = $('#choiceTorch'); tc.src = `assets/crew/torch_${b.dataset.choice === 'yes' ? 'wave' : 'stand'}.webp`; if (!RM) tc.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-3deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
     if (b.dataset.choice === 'yes') {
       typeInto(choiceQ, qf.hidden ? 'ありがとうございます。返信を お待ちください。' : 'いいね！ 上のフォームに書いて、送ってください。');
       if (!saidYes) { saidYes = true; learn('つぎの一歩'); gain(200); }

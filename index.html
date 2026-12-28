@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inforkus｜見慣れたものに、新しい見方をアップデート。</title>
 <meta name="robots" content="noindex">
-<!-- v011：共有カード（OGP）。検索に出さない noindex はそのまま -->
+<!-- v012：共有カード（OGP）。検索に出さない noindex はそのまま -->
 <meta name="description" content="わかりにくいことは、見てわかる図と動画に。手間のかかる作業は、回るしくみに。図解と動画の制作、業務の仕組みづくりを、inforkus がひとつながりで引き受けます。">
 <meta property="og:title" content="inforkus｜見慣れたものに、新しい見方をアップデート。">
 <meta property="og:description" content="図解と動画の制作、業務の仕組みづくりを、inforkus がひとつながりで引き受けます。">
@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 書体は3つ：本文と見出し＝Zen Kaku Gothic New／英字と数字＝Figtree／遊びの短い表示＝DotGothic16 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Figtree:ital,wght@0,600;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=012">
 <link rel="preload" as="image" href="assets/works/MeTJfGFATDo.webp" fetchpriority="high">
-<script src="assets/figs/figs.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/figs/figs.js?v=012" defer></script>
+<script src="assets/site.js?v=012" defer></script>
 </head>
 <body>
 <a class="skip" href="#works">本文へ進む</a>
@@ -40,6 +40,8 @@
   <a class="hd__logo" href="#top" aria-label="inforkus 先頭へ"><img src="assets/inforkus-logo-full-color.svg" alt="inforkus" width="124" height="32"></a>
   <nav class="hd__nav" aria-label="ページ内の案内">
     <a href="#works">作品</a>
+    <a href="#channel">チャンネル</a>
+    <a href="#note">記事</a>
     <a href="#service">できること</a>
     <a href="#origin">名前と考え方</a>
     <a href="#flow">進め方</a>
@@ -56,6 +58,7 @@
   <!-- レベルアップの知らせ：上の帯の中だけに出る（本文を隠さない・押すのを妨げない） -->
   <div class="lvup" id="lvup" aria-hidden="true">
     <span class="lvup__rays"></span>
+    <img class="lvup__torch" src="assets/crew/torch_wow.webp" alt="" width="395" height="420" loading="lazy">
     <p class="lvup__t" id="lvupT">LEVEL UP!</p>
     <p class="lvup__s">Lv.<b id="lvFrom">1</b><i>▶</i>Lv.<b id="lvTo">2</b></p>
     <p class="lvup__m" id="lvMsg">新しい見方 を おぼえた！</p>
@@ -87,6 +90,10 @@
         <p class="np__time"><span id="tCur">0:00</span><span id="tDur">-:--</span></p>
       </div>
     </div>
+    <a class="mvlink js-mv" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener">
+      <span class="mvlink__cv"><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450" loading="lazy"></span>
+      <span class="mvlink__t"><b>この曲の MV を見る</b><small>YouTube で開きます・BGM は止まります</small></span>
+    </a>
     <p class="lvpanel__ttl lvpanel__ttl--se">効果音</p>
     <div class="seg" id="seSeg" role="group" aria-label="効果音の大きさ">
       <button type="button" data-se="0" aria-pressed="false">なし</button>
@@ -102,17 +109,20 @@
   <div class="menu__bg" data-close></div>
   <nav class="menu__panel" aria-label="メニュー">
     <ol class="menu__list">
-      <li style="--i:0"><a href="#works"><b>01</b><span>作品<small>作った動画</small></span></a></li>
-      <li style="--i:1"><a href="#service"><b>02</b><span>できること<small>整える・伝える・届ける</small></span></a></li>
-      <li style="--i:2"><a href="#origin"><b>03</b><span>名前と考え方<small>inforkus の由来</small></span></a></li>
-      <li style="--i:3"><a href="#flow"><b>04</b><span>進め方<small>ご相談から形になるまで</small></span></a></li>
-      <li style="--i:4"><a href="#people"><b>05</b><span>案内する3人<small>aoi・あかり・ふら</small></span></a></li>
-      <li style="--i:5"><a href="#contact"><b>06</b><span>相談する<small>ご相談フォーム</small></span></a></li>
+      <li style="--i:0"><a href="#works"><b>01</b><span>作品<small>新しい動画から順に</small></span></a></li>
+      <li style="--i:1"><a href="#channel"><b>02</b><span>チャンネルの今<small>登録者と再生の数字</small></span></a></li>
+      <li style="--i:2"><a href="#note"><b>03</b><span>記事<small>note で書いていること</small></span></a></li>
+      <li style="--i:3"><a href="#service"><b>04</b><span>できること<small>整える・伝える・届ける</small></span></a></li>
+      <li style="--i:4"><a href="#origin"><b>05</b><span>名前と考え方<small>inforkus の由来</small></span></a></li>
+      <li style="--i:5"><a href="#flow"><b>06</b><span>進め方<small>ご相談から形になるまで</small></span></a></li>
+      <li style="--i:6"><a href="#people"><b>07</b><span>案内する3人と AI社員<small>inforkus の仲間</small></span></a></li>
+      <li style="--i:7"><a href="#contact"><b>08</b><span>相談する<small>ご相談フォーム</small></span></a></li>
     </ol>
-    <ul class="menu__sns" style="--i:6">
-      <li><a href="https://www.youtube.com/@inforkus_fla" target="_blank" rel="noopener">YouTube</a></li>
+    <ul class="menu__sns" style="--i:8">
+      <li><a href="https://www.youtube.com/@inforkus" target="_blank" rel="noopener">YouTube</a></li>
       <li><a href="https://x.com/inforkus" target="_blank" rel="noopener">X</a></li>
       <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://note.com/inforkus" target="_blank" rel="noopener">note</a></li>
     </ul>
   </nav>
 </div>
@@ -148,6 +158,7 @@
     <div class="hero__stage" id="heroStage">
       <div class="hero__floor">
         <span class="hero__arch" aria-hidden="true"></span>
+        <div class="hero3d" id="hero3d" aria-hidden="true"></div>
         <div class="demo" id="demo">
           <div class="demo__frame" id="demoFrame">
             <video class="demo__v" id="demoV" muted playsinline preload="none" poster="assets/works/MeTJfGFATDo.webp" aria-label="作った動画の見本（音なし・5秒）"></video>
@@ -178,19 +189,13 @@
     <header class="sh">
       <p class="sh__en rv" data-rv>Works</p>
       <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>作った動画を、</span></span><span class="ln"><span>その場で。</span></span></h2>
-      <p class="sh__lead rv" data-rv style="--i:2">YouTube で公開している自作の動画です。<span class="nb">企画から投稿まで手がけています。</span></p>
-      <div class="guide guide--r works__aoi" data-guide="aoi_53">
-        <p class="guide__say"><b>aoi</b>気になる表紙を、押してみてください。</p>
-        <span class="guide__body"><img src="assets/guide/aoi_53.webp" alt="下の作品を指さす aoi" width="320" height="480" loading="lazy"></span>
-      </div>
+      <p class="sh__lead rv" data-rv style="--i:2">YouTube で公開している自作の動画です。<span class="nb">押すと、その場で再生します。</span></p>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>たくみ<small>AI社員・編集オペレーター</small></b>新しい動画から順に、自動で並びます。</p><img class="peek__im" src="assets/crew/editor.webp" alt="AI社員のたくみ" width="198" height="480" loading="lazy"></div>
     </header>
 
     <div class="filt rv" data-rv id="filt" role="group" aria-label="分野で絞る">
       <button type="button" data-cat="all" aria-pressed="true">すべて</button>
-      <button type="button" data-cat="zukai" aria-pressed="false">仕組みの図解</button>
-      <button type="button" data-cat="camera" aria-pressed="false">カメラ</button>
-      <button type="button" data-cat="new" aria-pressed="false">新製品</button>
-      <button type="button" data-cat="ai" aria-pressed="false">AI</button>
+      <button type="button" data-cat="short" aria-pressed="false">ショート</button>
       <button type="button" data-cat="long" aria-pressed="false">長い動画</button>
       <button type="button" data-cat="music" aria-pressed="false">音楽</button>
     </div>
@@ -198,36 +203,25 @@
 
   <div class="rail" id="railBox">
     <div class="rail__hd wrap">
-      <p class="rail__ttl">ショート動画<small id="railN"></small></p>
+      <p class="rail__ttl">ショート<small id="railN">新しい順</small></p>
       <div class="rail__nav"><button class="rail__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button><button class="rail__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button></div>
     </div>
     <ul class="rail__list" id="rail" tabindex="0" aria-label="ショート動画の一覧（左右の矢印キーで送れます）">
-      <li class="wk" data-cat="zukai" data-id="MeTJfGFATDo" data-loop><a class="wk__a" href="https://youtu.be/MeTJfGFATDo" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/MeTJfGFATDo.webp" alt="" width="404" height="718"><noscript><img src="assets/works/MeTJfGFATDo.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">冬のバチッは3,000ボルト。なのに、なぜ「痛っ」で済む？</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="2hk96ZrpbGI" data-loop><a class="wk__a" href="https://youtu.be/2hk96ZrpbGI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2hk96ZrpbGI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/2hk96ZrpbGI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">auの決済リング「TaP RING」、充電しないのに払えるのはなぜ？</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="GAhDiNzHS98" data-loop><a class="wk__a" href="https://youtu.be/GAhDiNzHS98" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/GAhDiNzHS98.webp" alt="" width="404" height="718"><noscript><img src="assets/works/GAhDiNzHS98.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">モバイルバッテリー、帰りの飛行機はNG？｜1月1日から変わる会社も</span></a></li>
-      <li class="wk" data-cat="camera" data-id="RIYrBgRuDDU"><a class="wk__a" href="https://youtu.be/RIYrBgRuDDU" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/RIYrBgRuDDU.webp" alt="" width="404" height="718"><noscript><img src="assets/works/RIYrBgRuDDU.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ニコンZ70発表！D500からほぼ11年、APS-Cで4102万画素</span></a></li>
-      <li class="wk" data-cat="ai" data-id="6meIicsO8KI"><a class="wk__a" href="https://youtu.be/6meIicsO8KI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/6meIicsO8KI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/6meIicsO8KI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">AI</span><span class="wk__t">GPT-6.3 Astraで動画制作｜ペリカンの羽に隠れた仕掛け</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="fU77SaBPXkI"><a class="wk__a" href="https://youtu.be/fU77SaBPXkI" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/fU77SaBPXkI.webp" alt="" width="404" height="718"><noscript><img src="assets/works/fU77SaBPXkI.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">Bluetoothのマーク、実は王様の頭文字</span></a></li>
-      <li class="wk" data-cat="camera" data-id="yTXLx3-NYgw"><a class="wk__a" href="https://youtu.be/yTXLx3-NYgw" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/yTXLx3-NYgw.webp" alt="" width="404" height="718"><noscript><img src="assets/works/yTXLx3-NYgw.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">FUJIFILM X-T6 発表！X-T5から何が変わった？</span></a></li>
-      <li class="wk" data-cat="new" data-id="inOTmZFsZRg"><a class="wk__a" href="https://youtu.be/inOTmZFsZRg" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/inOTmZFsZRg.webp" alt="" width="404" height="718"><noscript><img src="assets/works/inOTmZFsZRg.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">新製品</span><span class="wk__t">INFOBAR ZERO登場｜休日の2台目に何ができる？</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="2RNn7nmc0fA"><a class="wk__a" href="https://youtu.be/2RNn7nmc0fA" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2RNn7nmc0fA.webp" alt="" width="404" height="718"><noscript><img src="assets/works/2RNn7nmc0fA.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">iPhoneが80%で止まるのは故障？わざと止める理由を図解</span></a></li>
-      <li class="wk" data-cat="ai" data-id="uaAodo86WjE"><a class="wk__a" href="https://youtu.be/uaAodo86WjE" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/uaAodo86WjE.webp" alt="" width="404" height="718"><noscript><img src="assets/works/uaAodo86WjE.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">AI</span><span class="wk__t">Claude Codeに動画編集を丸投げしたら？</span></a></li>
-      <li class="wk" data-cat="camera" data-id="TbuWDl_8nPE"><a class="wk__a" href="https://youtu.be/TbuWDl_8nPE" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/TbuWDl_8nPE.webp" alt="" width="404" height="718"><noscript><img src="assets/works/TbuWDl_8nPE.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ニコンZ70とX-T6、どっち向き？画素の差はたった約82万</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="j7Ruqp4NXq0"><a class="wk__a" href="https://youtu.be/j7Ruqp4NXq0" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/j7Ruqp4NXq0.webp" alt="" width="404" height="718"><noscript><img src="assets/works/j7Ruqp4NXq0.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">iPhoneのLive Photos、押す前から撮ってた</span></a></li>
-      <li class="wk" data-cat="camera" data-id="4WvX8ZZhSp0"><a class="wk__a" href="https://youtu.be/4WvX8ZZhSp0" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/4WvX8ZZhSp0.webp" alt="" width="404" height="718"><noscript><img src="assets/works/4WvX8ZZhSp0.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">カメラ</span><span class="wk__t">ついに発売！ライカQ3 43モノクロームの見どころ全部</span></a></li>
-      <li class="wk" data-cat="zukai" data-id="e07rAhZFwnc"><a class="wk__a" href="https://youtu.be/e07rAhZFwnc" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/e07rAhZFwnc.webp" alt="" width="404" height="718"><noscript><img src="assets/works/e07rAhZFwnc.webp" alt="" width="404" height="718"></noscript></span><span class="wk__tag">仕組みの図解</span><span class="wk__t">紅葉の黄色と赤は何が違う？色づく仕組みと2026年の見頃</span></a></li>
     </ul>
     <div class="rail__prog wrap" aria-hidden="true"><span><i id="railProg"></i></span></div>
   </div>
 
   <div class="wrap">
     <div class="wide" id="wideBox">
-      <p class="rail__ttl">長い動画・音楽</p>
-      <ul class="wide__list">
-        <li class="wk wk--wide" data-cat="long" data-id="opD3x_tUV-o"><a class="wk__a" href="https://youtu.be/opD3x_tUV-o" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/opD3x_tUV-o_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/opD3x_tUV-o_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">長い動画</span><span class="wk__t">新しいMacに入れたアプリ35個と最初に変えた設定</span></a></li>
-        <li class="wk wk--wide" data-cat="long" data-id="PL4149DOAkM"><a class="wk__a" href="https://youtu.be/PL4149DOAkM" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/PL4149DOAkM_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/PL4149DOAkM_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">長い動画</span><span class="wk__t">私が買ったのは1つだけ｜10月のApple新製品まとめ</span></a></li>
-        <li class="wk wk--wide" data-cat="music" data-id="2K7YfBg6qOM"><a class="wk__a" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener"><span class="wk__cv"><img data-src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450"><noscript><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450"></noscript></span><span class="wk__tag">音楽</span><span class="wk__t">これもレベルアップ｜オリジナルMV</span></a></li>
-      </ul>
+      <p class="rail__ttl">長い動画<small>新しい順</small></p>
+      <ul class="wide__list" id="wideList"></ul>
+    </div>
+    <p class="works__err" id="worksErr" hidden>いま一覧を読み込めません。<a href="https://www.youtube.com/@inforkus/videos" target="_blank" rel="noopener">YouTube のチャンネル</a>でご覧ください。</p>
+    <noscript><p class="works__err">動画の一覧は <a href="https://www.youtube.com/@inforkus/videos">YouTube のチャンネル</a>でご覧ください。</p></noscript>
+
+    <div class="mv rv" data-rv id="mvBox">
+      <div class="wk wk--wide mv__card" data-cat="music" data-id="2K7YfBg6qOM"><a class="wk__a" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener"><span class="wk__cv"><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450" loading="lazy"></span><span class="sr wk__t">これもレベルアップ｜オリジナルMV</span></a></div>
+      <div class="mv__copy"><p class="mv__en">Original Song</p><h3 class="mv__t">これもレベルアップ</h3><p class="mv__p">このページで流れている BGM の、もとの曲です。</p></div>
     </div>
 
     <div class="insta" id="insta" hidden>
@@ -238,16 +232,55 @@
     <div class="sns rv" data-rv>
       <p class="sns__lead">ほかの動画と日々の発信は、こちらで。</p>
       <ul class="sns__list">
-        <li><a href="https://www.youtube.com/@inforkus_fla" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/></svg>YouTube</a></li>
+        <li><a href="https://www.youtube.com/@inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/></svg>YouTube</a></li>
         <li><a href="https://x.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6 L25 26 M25 6 L7 26"/></svg>X</a></li>
         <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1"/></svg>Instagram</a></li>
+        <li><a href="https://note.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V7h11l7 7v12z M12 20v-7h2.5a3 3 0 0 1 3 3v4"/></svg>note</a></li>
       </ul>
     </div>
   </div>
 </section>
 
+<!-- ===== チャンネルの今（data/youtube.json を読んで描く） ===== -->
+<section class="sec sec--mist chan" id="channel" data-exp="20" style="--prev:var(--ink);--bg:var(--mist)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Channel</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>チャンネルの、</span></span><span class="ln"><span>いまの数字。</span></span></h2>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>こたえ<small>AI社員・調査アシスタント</small></b>数字は YouTube から、自動で取っています。</p><img class="peek__im" src="assets/crew/fact-checker.webp" alt="AI社員のこたえ" width="209" height="480" loading="lazy"></div>
+    </header>
+    <div class="dash" id="dash">
+      <div class="dash__subs"><p class="dash__k">登録者</p><p class="dash__v dash__v--xl"><span data-num="subs">—</span><small>人</small></p><p class="dash__d" id="dashUp"></p>
+        <a class="btn btn--cta" href="https://www.youtube.com/@inforkus?sub_confirmation=1" target="_blank" rel="noopener">チャンネル登録<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+      <dl class="dash__tiles">
+        <div><dt>総再生</dt><dd><span data-num="views">—</span><small>回</small></dd></div>
+        <div><dt>直近28日の再生</dt><dd><span data-num="last28">—</span><small>回</small></dd></div>
+        <div><dt>公開した動画</dt><dd><span data-num="videos">—</span><small>本</small></dd></div>
+      </dl>
+      <figure class="cht cht--v"><figcaption>日ごとの再生<small id="chtVs"></small></figcaption><div class="cht__plot" id="chtViews"></div></figure>
+      <figure class="cht cht--s"><figcaption>登録者の歩み<small id="chtSs"></small></figcaption><div class="cht__plot" id="chtSubs"></div></figure>
+      <div class="pop"><p class="pop__h">よく見られている動画</p><ol class="pop__list" id="popList"></ol></div>
+    </div>
+    <div class="dash__ft"><p id="dashAt"></p><details class="dash__tb"><summary>数字を表で見る</summary><div class="dash__tbl" id="dashTbl"></div></details></div>
+  </div>
+</section>
+
+<!-- ===== 記事（data/note.json を読んで並べる） ===== -->
+<section class="sec notes" id="note" data-exp="20" style="--prev:var(--mist);--bg:#fff">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Note</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>調べたことを、</span></span><span class="ln"><span>読み物にも。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">note で公開している記事です。<span class="nb">こちらも、新しい順に並びます。</span></p>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>つむぎ<small>AI社員・構成作家</small></b>読みやすい順番に、言葉を並べています。</p><img class="peek__im" src="assets/crew/scriptwriter.webp" alt="AI社員のつむぎ" width="219" height="480" loading="lazy"></div>
+    </header>
+    <div class="nt" id="ntList"><p class="works__err">記事は <a href="https://note.com/inforkus" target="_blank" rel="noopener">note のページ</a>でご覧ください。</p></div>
+    <p class="nt__more"><a class="btn btn--line" href="https://note.com/inforkus" target="_blank" rel="noopener">note で全部の記事を見る</a></p>
+  </div>
+</section>
+
 <!-- ===== できること（机を片づける遊び＋3つの図＋頼める仕事） ===== -->
-<section class="sec sec--mist" id="service" data-exp="40" style="--prev:var(--ink);--bg:var(--mist)">
+<section class="sec sec--mist" id="service" data-exp="40" style="--prev:#fff;--bg:var(--mist)">
   <div class="wrap">
     <header class="sh">
       <p class="sh__en rv" data-rv>Service</p>
@@ -287,12 +320,14 @@
       <p class="jobs__hd rv" data-rv><b>頼める仕事</b><span>色の付いた項目が、いま選んでいる技で引き受ける中身です。</span></p>
       <ul class="jobs__list">
         <li class="job rv" data-rv style="--i:0">
+          <img class="job__crew" src="assets/crew/production-assistant.webp" alt="AI社員のすすむ" width="189" height="480" loading="lazy">
           <h3 class="job__name">業務効率化Excel</h3>
           <p class="job__p">Excel・VBA・Power Query で、管理表と作業の自動化。</p>
           <ul class="chips"><li data-w="0">管理表の作成</li><li data-w="0">集計の自動化</li><li data-w="0">VBA・マクロ</li><li data-w="0">Power Query</li><li data-w="0">入力ミスの防止</li><li data-w="0">手順書づくり</li></ul>
           <a class="job__go" href="#contact" data-kind="業務効率化Excel">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
         <li class="job rv" data-rv style="--i:1">
+          <img class="job__crew" src="assets/crew/tech-engineer.webp" alt="AI社員のなおき" width="243" height="480" loading="lazy">
           <h3 class="job__name">AI開発プログラム</h3>
           <p class="job__p">AI を使った、業務用の小さなツールを作ります。いまは自分の仕事で使うものが中心です。</p>
           <ul class="chips"><li data-w="0">AI を使った小さなツール</li><li data-w="0">手作業の自動化</li><li data-w="0">文書・データの整理</li><li data-w="0">使い方の手引き</li></ul>
@@ -300,12 +335,14 @@
           <a class="job__go" href="#contact" data-kind="AI開発プログラム">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
         <li class="job rv" data-rv style="--i:2">
+          <img class="job__crew" src="assets/crew/motion-designer.webp" alt="AI社員のまい" width="202" height="480" loading="lazy">
           <h3 class="job__name">YouTube・SNS運用</h3>
           <p class="job__p">YouTube のショートと通常の動画を、企画から投稿まで。2026年10月から続けています。</p>
           <ul class="chips"><li data-w="1">企画・台本</li><li data-w="1">撮影・編集</li><li data-w="1">ショート動画</li><li data-w="2">サムネイル</li><li data-w="2">投稿と運用</li><li data-w="2">X・Instagram の運用</li></ul>
           <a class="job__go" href="#contact" data-kind="YouTube・SNS運用">この内容で相談する<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </li>
         <li class="job rv" data-rv style="--i:3">
+          <img class="job__crew" src="assets/crew/graphic-designer.webp" alt="AI社員のいろは" width="249" height="480" loading="lazy">
           <h3 class="job__name">写真撮影・WEB制作</h3>
           <p class="job__p">商品・広報の撮影と画像の修正。LP や HTML メールも作ります。</p>
           <ul class="chips"><li data-w="1">商品の撮影</li><li data-w="1">広報の写真</li><li data-w="1">画像の修正</li><li data-w="2">LP 制作</li><li data-w="2">HTML メール</li><li data-w="2">WEB ページ</li></ul>
@@ -325,24 +362,32 @@
 <section class="sec sec--ink origin" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
   <div class="origin__track" id="originTrack">
     <div class="origin__stage" id="originStage">
+      <div class="origin__figbox">
+        <div class="fig fig--origin" id="figOrigin" data-fig="origin" role="img" aria-label="散らばった物の中の一枚にレンズの焦点が合い、そこから道が分かれて広がり、集まった中心に灯りがともる図"><div class="fig__alt"><p class="fig__alt-t">inforkus（インフォーカス）</p><p>散らばった中から一点に焦点を合わせ、そこから道が分かれて広がり、核になる情報が見つかる。三つの言葉が重なって、inforkus の名前になります。</p></div></div>
+      </div>
       <header class="origin__hd wrap">
         <p class="sh__en">Name &amp; Thinking</p>
         <h2 class="origin__h">名前の由来と、考え方。</h2>
-        <ol class="origin__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
       </header>
-      <div class="origin__figbox">
-        <div class="fig fig--origin" id="figOrigin" data-fig="origin"><div class="fig__alt"><p class="fig__alt-t">inforkus（インフォーカス）</p><p>散らばった中から一点に焦点を合わせ、そこから道が分かれて広がり、核になる情報が見つかる。三つの言葉が重なって、inforkus の名前になります。</p></div></div>
-      </div>
-      <div class="origin__capbox"><ol class="origin__caps wrap" id="originCaps">
-        <li class="ocap is-cur" data-skill="視点の上げ下げ"><p class="ocap__no">01</p><div><p class="ocap__en">Focus</p><h3 class="ocap__ja">焦点を合わせる</h3><p class="ocap__p">散らばった情報から、見るべき一点を決める。寄って、引いて、また見ます。</p></div></li>
-        <li class="ocap" data-skill="形にする力"><p class="ocap__no">02</p><div><p class="ocap__en">Fork us</p><h3 class="ocap__ja">分かれて、広がる</h3><p class="ocap__p">その一点から、別の見方へ道を広げる。図・動き・言葉で、形にします。</p></div></li>
-        <li class="ocap" data-skill="変えない核"><p class="ocap__no">03</p><div><p class="ocap__en">Info</p><h3 class="ocap__ja">核となる情報</h3><p class="ocap__p">集めて、広げる。その往復の中で、変えない核が見つかります。</p></div></li>
-        <li class="ocap"><p class="ocap__no">04</p><div><p class="ocap__en">inforkus</p><h3 class="ocap__ja">三つを、ひとつの名前に</h3><p class="ocap__p">Info と Fork us を重ねて inforkus。読みは「インフォーカス」です。</p></div></li>
-      </ol></div>
+      <ol class="origin__caps wrap" id="originCaps">
+        <li class="ocap is-cur" data-skill="視点の上げ下げ"><p class="ocap__no">01</p><p class="ocap__en" lang="en">Focus</p><h3 class="ocap__ja">焦点を合わせる</h3><p class="ocap__p">散らばった情報から、見るべき一点を決める。寄って、引いて、また見ます。</p></li>
+        <li class="ocap" data-skill="形にする力"><p class="ocap__no">02</p><p class="ocap__en" lang="en">Fork us</p><h3 class="ocap__ja">分かれて、広がる</h3><p class="ocap__p">その一点から、別の見方へ道を広げる。図・動き・言葉で、形にします。</p></li>
+        <li class="ocap" data-skill="変えない核"><p class="ocap__no">03</p><p class="ocap__en" lang="en">Info</p><h3 class="ocap__ja">核となる情報</h3><p class="ocap__p">集めて、広げる。その往復の中で、変えない核が見つかります。</p></li>
+        <li class="ocap ocap--name"><h3 class="sr">三つを、ひとつの名前に</h3>
+          <div class="word" role="img" aria-label="inforkus の文字のうち、はじめの4文字が Info、3文字目からの6文字が Fork us。fo の2文字が重なっている">
+            <p class="word__b word__b--info"><b>Info</b><span>核となる情報</span></p>
+            <p class="word__l" lang="en" aria-hidden="true"><i>i</i><i>n</i><i>f</i><i>o</i><i>r</i><i>k</i><i>u</i><i>s</i></p>
+            <p class="word__b word__b--fork"><b>Fork us</b><span>分かれて、広がる</span></p>
+          </div>
+          <p class="word__yomi">読みは「イン<em>フォーカス</em>」。<span class="nb">声に出すと、Focus も聞こえます。</span></p>
+        </li>
+      </ol>
+      <ol class="origin__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
     </div>
   </div>
   <!-- 締め：本人（ふら）の言葉 -->
   <div class="origin__end wrap">
+    <div class="torchsay rv" data-rv><img src="assets/crew/torch_left.webp" alt="inforkus のマスコット、トーチ" width="354" height="420" loading="lazy"><p class="torchsay__p"><b>トーチ</b>inforkus のマスコットです。Fork・Hawk・Focus をつなぐ、灯りの尾をもつ鷹です。</p></div>
     <blockquote class="quote">
       <p class="quote__who rv" data-rv>ふら<small>inforkus を作っている本人</small></p>
       <p class="quote__t rv-mask" data-rv><span class="ln"><span>ふと気になったことに近づいて見つめ、</span></span><span class="ln"><span>少し引いて眺めてみる。</span></span></p>
@@ -357,27 +402,28 @@
     <header class="sh">
       <p class="sh__en rv" data-rv>Flow</p>
       <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>ご相談から、</span></span><span class="ln"><span>形になるまで。</span></span></h2>
-      <p class="sh__lead rv" data-rv style="--i:2">焦点を合わせる、広げて考える。<span class="nb">この往復で、6つの場所を進みます。</span><span class="nb">下の道を、灯りが順に進みます。</span></p>
+      <p class="sh__lead rv" data-rv style="--i:2">焦点を合わせる、広げて考える。<span class="nb">この往復で、6つの段を上がります。</span></p>
     </header>
   </div>
   <div class="flow__track" id="flowTrack">
     <div class="flow__stage" id="flowStage">
-      <div class="flow__figbox wrap">
-        <div class="fig fig--michi" id="figMichi" data-fig="michi"><div class="fig__alt"><p class="fig__alt-t">6つの場所を進む道</p><p>狭まったり広がったりする道を、灯りが順に進みます。</p></div></div>
+      <div class="flow__figbox">
+        <div class="fig fig--michi" id="figMichi" data-fig="michi" role="img" aria-label="6つの台が階段のように並び、灯りが道を進むと、着いた台で AI社員と道具が立ち上がる図"><div class="fig__alt"><p class="fig__alt-t">6つの段を上がる道</p><p>お問い合わせから振り返りまで、灯りが順に進みます。</p></div></div>
       </div>
       <ol class="steps wrap" id="steps">
-        <li class="step is-cur"><p class="step__no">01</p><h3 class="step__t">お問い合わせ</h3><p class="step__p">困っていることや作りたいものを、一言でお送りください。</p></li>
-        <li class="step"><p class="step__no">02</p><h3 class="step__t">ヒアリング</h3><p class="step__p"><span class="ph">オンラインで</span><span class="ph">現状と目的を</span><span class="ph">伺い、</span><span class="ph">いちばん効く</span><span class="ph">ところに</span><span class="ph">焦点を</span><span class="ph">合わせます。</span></p></li>
-        <li class="step"><p class="step__no">03</p><h3 class="step__t">広げて考える</h3><p class="step__p">仕組みで解くか、図や動画で伝えるか。いくつかの道筋を並べて比べます。</p></li>
-        <li class="step"><p class="step__no">04</p><h3 class="step__t">ご提案</h3><p class="step__p">道筋を一つに絞り、内容・進め方・期間・費用をまとめてご提案します。</p></li>
-        <li class="step"><p class="step__no">05</p><h3 class="step__t">制作</h3><p class="step__p"><span class="ph">途中で一度</span><span class="ph">お見せし、</span><span class="ph">方向を</span><span class="ph">合わせながら</span><span class="ph">仕上げます。</span></p></li>
-        <li class="step"><p class="step__no">06</p><h3 class="step__t">振り返って、次へ</h3><p class="step__p">使って分かったことを持ち寄り、次の改善へつなげます。</p></li>
+        <li class="step is-cur"><p class="step__no">01<small>/06</small></p><h3 class="step__t">お問い合わせ</h3><p class="step__p">困っていることや作りたいものを、一言でお送りください。</p><p class="step__out"><small>ここで形になるもの</small>ご相談の一言</p><p class="step__crew"><span class="step__face"><img src="assets/crew/fact-checker.webp" alt="" width="209" height="480" loading="lazy"></span><span><b>こたえ</b>まとまる前の一言で、始められます。</span></p></li>
+        <li class="step"><p class="step__no">02<small>/06</small></p><h3 class="step__t">ヒアリング</h3><p class="step__p">オンラインで現状と目的を伺い、いちばん効くところに焦点を合わせます。</p><p class="step__out"><small>ここで形になるもの</small>焦点（いちばん効くところ）</p><p class="step__crew"><span class="step__face"><img src="assets/crew/researcher.webp" alt="" width="212" height="480" loading="lazy"></span><span><b>しらべ</b>思い込みと事実を、分けて整理します。</span></p></li>
+        <li class="step"><p class="step__no">03<small>/06</small></p><h3 class="step__t">広げて考える</h3><p class="step__p">仕組みで解くか、図や動画で伝えるか。いくつかの道筋を並べて比べます。</p><p class="step__out"><small>ここで形になるもの</small>比べられる道筋</p><p class="step__crew"><span class="step__face"><img src="assets/crew/storyboard.webp" alt="" width="216" height="480" loading="lazy"></span><span><b>わかる</b>一目で比べられる形に、並べます。</span></p></li>
+        <li class="step"><p class="step__no">04<small>/06</small></p><h3 class="step__t">ご提案</h3><p class="step__p">道筋を一つに絞り、内容・進め方・期間・費用をまとめてご提案します。</p><p class="step__out"><small>ここで形になるもの</small>ご提案書</p><p class="step__crew"><span class="step__face"><img src="assets/crew/producer.webp" alt="" width="200" height="480" loading="lazy"></span><span><b>さだめ</b>選んだ理由まで、お見せします。</span></p></li>
+        <li class="step"><p class="step__no">05<small>/06</small></p><h3 class="step__t">制作</h3><p class="step__p">途中で一度お見せし、方向を合わせながら仕上げます。</p><p class="step__out"><small>ここで形になるもの</small>途中の版と、完成した物</p><p class="step__crew"><span class="step__face"><img src="assets/crew/editor.webp" alt="" width="198" height="480" loading="lazy"></span><span><b>たくみ</b>ここは、いちばん人数の多い段です。</span></p></li>
+        <li class="step"><p class="step__no">06<small>/06</small></p><h3 class="step__t">振り返って、次へ</h3><p class="step__p">使って分かったことを持ち寄り、次の改善へつなげます。</p><p class="step__out"><small>ここで形になるもの</small>次の改善の種</p><p class="step__crew"><span class="step__face"><img src="assets/crew/qc.webp" alt="" width="240" height="480" loading="lazy"></span><span><b>まもる</b>確かめてから、次の灯りへ渡します。</span></p></li>
       </ol>
+      <ol class="flow__nav wrap" id="flowNav" aria-label="段を選ぶ"><li><button type="button" data-k="0"><span>お問い合わせ</span></button></li><li><button type="button" data-k="1"><span>ヒアリング</span></button></li><li><button type="button" data-k="2"><span>広げて考える</span></button></li><li><button type="button" data-k="3"><span>ご提案</span></button></li><li><button type="button" data-k="4"><span>制作</span></button></li><li><button type="button" data-k="5"><span>振り返って、次へ</span></button></li></ol>
     </div>
   </div>
 </section>
 
-<!-- ===== 案内する3人 ===== -->
+<!-- ===== 案内する3人と AI社員 ===== -->
 <section class="sec sec--green people" id="people" data-exp="20" style="--prev:#fff;--bg:var(--green)">
   <div class="wrap">
     <header class="sh">
@@ -405,6 +451,10 @@
         <p class="pp3__p">複雑な関係や手順を、図と順番に分けて解きほぐします。</p>
       </li>
     </ul>
+    <div class="crew">
+      <h3 class="crew__h rv" data-rv>ともに働く AI社員<small>動画づくりの仕事を、役割ごとに受け持つ AI です。</small></h3>
+      <ul class="crew__list"><li class="cw rv" data-rv style="--i:0"><span class="cw__im"><img src="assets/crew/producer.webp" alt="" width="200" height="480" loading="lazy"></span><b>合否　さだめ</b><small>プロデューサー</small></li><li class="cw rv" data-rv style="--i:1"><span class="cw__im"><img src="assets/crew/researcher.webp" alt="" width="212" height="480" loading="lazy"></span><b>白黒　しらべ</b><small>リサーチャー</small></li><li class="cw rv" data-rv style="--i:2"><span class="cw__im"><img src="assets/crew/fact-checker.webp" alt="" width="209" height="480" loading="lazy"></span><b>即答　こたえ</b><small>調査<wbr>アシスタント</small></li><li class="cw rv" data-rv style="--i:3"><span class="cw__im"><img src="assets/crew/scriptwriter.webp" alt="" width="219" height="480" loading="lazy"></span><b>言葉　つむぎ</b><small>構成作家</small></li><li class="cw rv" data-rv style="--i:4"><span class="cw__im"><img src="assets/crew/storyboard.webp" alt="" width="216" height="480" loading="lazy"></span><b>一目　わかる</b><small>絵コンテ作家</small></li><li class="cw rv" data-rv style="--i:5"><span class="cw__im"><img src="assets/crew/editor.webp" alt="" width="198" height="480" loading="lazy"></span><b>組立　たくみ</b><small>編集<wbr>オペレーター</small></li><li class="cw rv" data-rv style="--i:0"><span class="cw__im"><img src="assets/crew/motion-designer.webp" alt="" width="202" height="480" loading="lazy"></span><b>緩急　まい</b><small>モーション<wbr>デザイナー</small></li><li class="cw rv" data-rv style="--i:1"><span class="cw__im"><img src="assets/crew/graphic-designer.webp" alt="" width="249" height="480" loading="lazy"></span><b>配色　いろは</b><small>グラフィック<wbr>デザイナー</small></li><li class="cw rv" data-rv style="--i:2"><span class="cw__im"><img src="assets/crew/vfx-artist.webp" alt="" width="220" height="480" loading="lazy"></span><b>一閃　きらり</b><small>VFXアーティスト</small></li><li class="cw rv" data-rv style="--i:3"><span class="cw__im"><img src="assets/crew/production-assistant.webp" alt="" width="189" height="480" loading="lazy"></span><b>段取　すすむ</b><small>制作進行</small></li><li class="cw rv" data-rv style="--i:4"><span class="cw__im"><img src="assets/crew/tech-engineer.webp" alt="" width="243" height="480" loading="lazy"></span><b>改修　なおき</b><small>技術エンジニア</small></li><li class="cw rv" data-rv style="--i:5"><span class="cw__im"><img src="assets/crew/qc.webp" alt="" width="240" height="480" loading="lazy"></span><b>関所　まもる</b><small>品質チェック</small></li></ul>
+    </div>
   </div>
 </section>
 
@@ -458,6 +508,7 @@
         <noscript><p class="qform__nojs">このフォームは JavaScript を使って送ります。動かないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSepdLgKCwcPGBJKYdjjmpFOfrKvU8FZFDrbHaPdpBKFR_PCcw/viewform" target="_blank" rel="noopener">Google フォーム</a>から送れます。</p></noscript>
       </form>
       <div class="qdone" id="qfDone" tabindex="-1" hidden>
+        <img class="qdone__torch" src="assets/crew/torch_wave.webp" alt="手をふるトーチ" width="333" height="420" loading="lazy">
         <p class="qdone__s">SAVE</p>
         <p class="qdone__t" id="qfDoneT">ご相談を送りました。</p>
         <p class="qdone__p">ご相談を受け取りました。いただいたメールアドレスへ、inforkus から返信します。</p>
@@ -465,6 +516,7 @@
 
       <!-- 遊び：はい／まだ ちょっと… -->
       <div class="choice rv" data-rv>
+        <img class="choice__torch" id="choiceTorch" src="assets/crew/torch_stand.webp" alt="" width="287" height="420" loading="lazy">
         <p class="choice__q" id="choiceQ">送る準備は できた？</p>
         <div class="choice__btns">
           <button type="button" data-choice="yes"><span aria-hidden="true">▶</span>はい</button>
@@ -482,6 +534,8 @@
     <img src="assets/inforkus-logo-full-white.svg" alt="inforkus あたらしい視点で、つながる知識。" width="150" height="39" loading="lazy">
     <ul class="ft__nav">
       <li><a href="#works">作品</a></li>
+      <li><a href="#channel">チャンネル</a></li>
+      <li><a href="#note">記事</a></li>
       <li><a href="#service">できること</a></li>
       <li><a href="#origin">名前と考え方</a></li>
       <li><a href="#flow">進め方</a></li>
