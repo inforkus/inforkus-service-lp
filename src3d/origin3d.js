@@ -2,7 +2,7 @@
 // 形は読み込み時に1回だけ計算する（2つの文字の押し出しの交差を、高さごとの帯で厳密に作る）。影は頂点に焼く。
 import { WebGLRenderer, Scene, OrthographicCamera, BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, PlaneGeometry, MeshBasicMaterial, CanvasTexture, Group, Color, Vector3, DoubleSide, SRGBColorSpace } from 'three';
 
-const PI = Math.PI, W = 0.82, T = 0.22, S = 1.0, SPAN = 3 * S + W, SEG = 0.125;
+const PI = Math.PI, W = 0.82, T = 0.22, S = 1.0, SPAN = 3 * S + W, SEG = 0.125, S5 = 0.95, SPAN5 = 4 * S5 + W;
 const r4 = v => Math.round(v * 1e4) / 1e4;
 const arc = (cx, cy, r, a0, a1, n) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p; };
 const rrect = (x0, y0, x1, y1, r, n) => [...arc(x1 - r, y0 + r, r, -PI / 2, 0, n), ...arc(x1 - r, y1 - r, r, 0, PI / 2, n), ...arc(x0 + r, y1 - r, r, PI / 2, PI, n), ...arc(x0 + r, y0 + r, r, PI, 1.5 * PI, n)];
@@ -17,10 +17,13 @@ const GLYPH = {
   R: [[[0, 0], [T, 0], [T, .4], [.27, .4], [.56, 0], [W, 0], [.535, .4], ...arc(W - .3, .7, .3, -PI / 2, PI / 2, 14).slice(1), [0, 1]],
       [[T, .6], ...arc(W - .3, .7, .1, -PI / 2, PI / 2, 8), [T, .8]]],
   K: [[[0, 0], [T, 0], [T, .265], [.344, .417], [.53, 0], [W, 0], [.499, .607], [W, 1], [.53, 1], [T, .62], [T, 1], [0, 1]]],
+  C: [[...arc(W - .38, .38, .38, -PI / 2, -.2, 8), ...arc(W - T - .16, .38, .16, -.4915, -PI / 2, 5), ...arc(.38, .38, .16, 1.5 * PI, PI, 6), ...arc(.38, .62, .16, PI, PI / 2, 6), ...arc(W - T - .16, .62, .16, PI / 2, .4915, 5), ...arc(W - .38, .62, .38, .2, PI / 2, 8), ...arc(.38, .62, .38, PI / 2, PI, 9), ...arc(.38, .38, .38, PI, 1.5 * PI, 9)]],
+  U: [[[0, 1], ...arc(.38, .38, .38, PI, 1.5 * PI, 9), ...arc(W - .38, .38, .38, 1.5 * PI, 2 * PI, 9), [W, 1], [W - T, 1], ...arc(W - T - .16, T + .16, .16, 0, -PI / 2, 6), ...arc(T + .16, T + .16, .16, 1.5 * PI, PI, 6), [T, 1]]],
+  S: [[[0, 0], ...arc(W - .3, .3, .3, -PI / 2, 0, 8), ...arc(W - .3, .31, .3, 0, PI / 2, 8), ...arc(T + .08, .69, .08, 1.5 * PI, PI, 4), ...arc(T + .08, .70, .08, PI, PI / 2, 4), [W, .78], [W, 1], ...arc(.3, .7, .3, PI / 2, PI, 8), ...arc(.3, .69, .3, PI, 1.5 * PI, 8), ...arc(W - T - .08, .31, .08, PI / 2, 0, 4), ...arc(W - T - .08, .30, .08, 0, -PI / 2, 4), [0, .22]]],
 };
 
-function makeLetter(name) {
-  const cs = GLYPH[name].map(c => { const o = []; for (const p of c) { const q = [r4(p[0]), r4(p[1])]; const l = o[o.length - 1]; if (!l || Math.abs(l[0] - q[0]) + Math.abs(l[1] - q[1]) > 1e-6) o.push(q); } const f = o[0], l = o[o.length - 1]; if (Math.abs(l[0] - f[0]) + Math.abs(l[1] - f[1]) < 1e-6) o.pop(); return o; });
+function makeLetter(name, mir) {
+  const cs = GLYPH[name].map(c => { const o = []; for (const p of c) { const q = [r4(mir ? W - p[0] : p[0]), r4(p[1])]; const l = o[o.length - 1]; if (!l || Math.abs(l[0] - q[0]) + Math.abs(l[1] - q[1]) > 1e-6) o.push(q); } const f = o[0], l = o[o.length - 1]; if (Math.abs(l[0] - f[0]) + Math.abs(l[1] - f[1]) < 1e-6) o.pop(); return o; });
   const raw = [];
   for (const c of cs) for (let i = 0; i < c.length; i++) { const a = c[i], b = c[(i + 1) % c.length]; raw.push([a[0], a[1], b[0], b[1]]); }
   const inside = (x, y) => { let n = 0; for (const e of raw) { if ((e[1] > y) !== (e[3] > y)) { const xx = e[0] + (e[2] - e[0]) * (y - e[1]) / (e[3] - e[1]); if (xx > x) n++; } } return (n & 1) === 1; };
@@ -54,13 +57,14 @@ function makeLetter(name) {
   return { ys: [...ys], ends, hit };
 }
 
-function buildGeometry() {
+function buildGeometry(second) {
   const pos = [], nor = [], ta = [], foot = [];
-  const words = ['IF', 'NO', 'FR', 'OK'];   // 正面の字・横の字
-  const L = {}; for (const k of 'INFORK') L[k] = makeLetter(k);
+  // 1つ目：正面 INFO・横 FORK。2つ目：横 FORK・裏 FOCUS（K のかたまりが U と S に分かれる。裏から読むので字は左右を返す）
+  const spec = second
+    ? [['F', 'F', 0, 0], ['O', 'O', 1, 1], ['C', 'R', 2, 2], ['U', 'K', 3, 3], ['S', 'K', 4, 3]].map(q => ({ A: makeLetter(q[0], true), B: makeLetter(q[1]), ox: SPAN5 / 2 - W - q[2] * S5, oz: -q[3] * S + SPAN / 2 }))
+    : ['IF', 'NO', 'FR', 'OK'].map((w, bi) => ({ A: makeLetter(w[0]), B: makeLetter(w[1]), ox: bi * S - SPAN / 2, oz: -bi * S + SPAN / 2 }));
   const TAN = []; for (let k = 0; k < 6; k++) TAN.push(k * PI / 3);
-  words.forEach((w, bi) => {
-    const A = L[w[0]], B = L[w[1]], ox = bi * S - SPAN / 2, oz = -bi * S + SPAN / 2;
+  spec.forEach(({ A, B, ox, oz }) => {
     const solid = (x, y, u) => y < 0 ? 1 : (y >= 1 ? 0 : (A.hit(x, y) && B.hit(u, y)) ? 1 : 0);
     const aoAt = (p, n) => {
       // 接する向き2本
@@ -133,7 +137,7 @@ const VS = `attribute vec2 aTA; varying vec3 vN; varying vec3 vWN; varying vec3 
 void main(){ vTA=aTA; vP=position; vWN=normalize(mat3(modelMatrix)*normal); vN=normalize(normalMatrix*normal);
   vec4 mv=modelViewMatrix*vec4(position,1.); vZ=-mv.z; gl_Position=projectionMatrix*mv; }`;
 const FS = `precision highp float;
-uniform vec3 cA,cB,cC,uBg,uL; uniform float uLock,uFlash,uZ0;
+uniform vec3 cA,cB,cC,uBg,uL; uniform float uLock,uFlash,uZ0,uFlat;
 varying vec3 vN; varying vec3 vWN; varying vec3 vP; varying vec2 vTA; varying float vZ;
 float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
@@ -150,8 +154,8 @@ void main(){
   vec3 col=alb*(amb*ao+vec3(1.,.96,.9)*(d*.82+hl*hl*.16)*mix(1.,ao,.55));
   vec3 Hh=normalize(L+vec3(0.,0.,1.)); col+=pow(max(dot(N,Hh),0.),48.)*.10*ao;
   col+=pow(1.-max(N.z,0.),4.)*.04*alb;
-  col=mix(col,uBg,clamp((vZ-uZ0)*.11,0.,.42)*(1.-uLock));
-  col=mix(col,alb*1.04,uLock*.86);
+  col=mix(col,uBg,clamp((vZ-uZ0)*.11,0.,.42)*(1.-max(uLock,uFlat)));
+  col=mix(col,alb*1.04,max(uLock*.86,uFlat));
   col+=alb*uFlash*.45;
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
@@ -177,9 +181,9 @@ export function mount(stage, opt = {}) {
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene(), cam = new OrthographicCamera(-1, 1, 1, -1, 0.1, 60), grp = new Group();
   const { g, foot } = buildGeometry();
-  const U = { cA: { value: new Color('#C15332') }, cB: { value: new Color('#F1EDE4') }, cC: { value: new Color('#B9B2A5') }, uBg: { value: new Color('#2B2825') }, uL: { value: new Vector3(-.5, .62, .66) }, uLock: { value: 0 }, uFlash: { value: 0 }, uZ0: { value: 17 } };
+  const U = { cA: { value: new Color('#C15332') }, cB: { value: new Color('#F1EDE4') }, cC: { value: new Color('#B9B2A5') }, uBg: { value: new Color('#2B2825') }, uL: { value: new Vector3(-.5, .62, .66) }, uLock: { value: 0 }, uFlash: { value: 0 }, uZ0: { value: 17 }, uFlat: { value: 0 } };
   const mat = new ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: U, side: DoubleSide });
-  grp.add(new Mesh(g, mat));
+  const m1 = new Mesh(g, mat); grp.add(m1); let m2 = null, fl2 = null, MAXA = A1, pend = false, dir = 1;
   const fl = new Mesh(new PlaneGeometry(9, 9), new MeshBasicMaterial({ map: floorTexture(foot), transparent: true, depthWrite: false }));
   fl.rotation.x = -PI / 2; fl.position.y = -0.002; fl.renderOrder = -1; grp.add(fl);
   scene.add(grp);
@@ -187,7 +191,8 @@ export function mount(stage, opt = {}) {
 
   let th = RM ? 0 : 0.86, v = 0, target = 0, soft = !RM, lock = null, lockT = RM ? 1 : 0, flash = 0, dirty = true, inView = false, raf = 0, last = 0;
   let drag = null, userAt = -1e9, dwell = 0, byUser = false, w = 0, h = 0, started = false, hold = false, ready = false;
-  const names = ['info', 'fork'], ang = { info: 0, fork: A1 };
+  const names = ['info', 'fork', 'focus'], ang = { info: 0, fork: A1, focus: PI };
+  const nameOf = a => a < A1 / 2 ? 'info' : a < A1 * 1.5 ? 'fork' : 'focus', near = a => ang[nameOf(Math.min(a, MAXA))];
 
   function size() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -195,19 +200,22 @@ export function mount(stage, opt = {}) {
     w = r.width; h = r.height; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); dirty = true;
   }
   function frame() {
-    const c = Math.max(0, Math.min(A1, th)), s2 = Math.sin(2 * c) ** 2, asp = w / h;
+    const c = Math.max(0, Math.min(PI, th)), s2 = Math.sin(2 * c) ** 2, asp = w / h, two = !!m2 && th > A1;
+    m1.visible = fl.visible = !two; if (m2) m2.visible = fl2.visible = two;
+    const e = Math.max(0, Math.min(1, (th - A1) / A1)), span = SPAN + (SPAN5 - SPAN) * e * e * (3 - 2 * e);
+    U.uFlat.value = m2 ? Math.max(0, Math.min(1, (0.15 - Math.abs(th - A1)) / 0.12)) : 0;
     grp.rotation.y = -th;
     const tilt = 0.36 * s2, D = 20;
     cam.position.set(0, 0.5 + D * Math.sin(tilt), D * Math.cos(tilt)); cam.lookAt(0, 0.5 - 0.1 * s2, 0);
-    const pad = w < 600 ? 0.16 : 0.5;
-    let hw = (SPAN / 2 + pad) + (3.0 - SPAN / 2 - pad + 0.25) * s2; hw = Math.max(hw, 0.82 * asp);
+    const pad = w < 600 ? 0.16 + 0.1 * e : 0.5;
+    let hw = (span / 2 + pad) + ((two ? 3.35 : 3.0) - span / 2 - pad + 0.25) * s2; hw = Math.max(hw, 0.82 * asp);
     cam.left = -hw; cam.right = hw; cam.top = hw / asp; cam.bottom = -hw / asp; cam.updateProjectionMatrix();
     U.uLock.value = lockT; U.uFlash.value = flash;
     renderer.render(scene, cam);
   }
   function setLock(n) {
     if (lock === n) return; lock = n; stage.dataset.lock = n || '';
-    if (n) { flash = RM ? 0 : 1; opt.onLock && opt.onLock(n, byUser); }
+    if (n) { flash = RM ? 0 : (n === 'focus' ? 1.7 : 1); opt.onLock && opt.onLock(n, byUser); }
     dirty = true;
   }
   function tick(now) {
@@ -217,9 +225,9 @@ export function mount(stage, opt = {}) {
       if (!RM && !lock) {
         const k = soft ? 11 : 110, c = soft ? 6.4 : 14.5;
         v += (-k * (th - target) - c * v) * dt; th += v * dt; dirty = true;
-        if (Math.abs(th - target) < (soft ? 0.004 : 0.01) && Math.abs(v) < (soft ? 0.03 : 0.12)) { th = target; v = 0; setLock(target === 0 ? 'info' : 'fork'); dwell = now; }
-      } else if (RM && !lock) { th = target; setLock(target === 0 ? 'info' : 'fork'); }
-      else if (!RM && lock && now - userAt > 7000 && now - dwell > 3400) { byUser = false; soft = true; target = lock === 'info' ? A1 : 0; setLock(null); }
+        if (Math.abs(th - target) < (soft ? 0.004 : 0.01) && Math.abs(v) < (soft ? 0.03 : 0.12)) { th = target; v = 0; setLock(nameOf(target)); dwell = now; }
+      } else if (RM && !lock) { th = target; setLock(nameOf(target)); }
+      else if (!RM && lock && now - userAt > 7000 && now - dwell > 3400) { byUser = false; soft = true; const i = names.indexOf(lock), nn = m2 ? 2 : 1; if (i + dir < 0 || i + dir > nn) dir = -dir; target = ang[names[Math.max(0, Math.min(nn, i + dir))]]; setLock(null); }
     }
     const lt = lock ? 1 : 0;
     if (lockT !== lt) { lockT += (lt - lockT) * Math.min(1, dt * (lt ? 9 : 16)); if (Math.abs(lockT - lt) < 0.004) lockT = lt; dirty = true; }
@@ -231,7 +239,7 @@ export function mount(stage, opt = {}) {
   function go(n, user = true) {
     byUser = user; if (user) userAt = performance.now();
     hold = false;
-    target = ang[n]; soft = false;
+    target = Math.min(ang[n], MAXA); pend = ang[n] > MAXA; soft = false;
     if (lock && lock !== n) setLock(null);
     if (RM) { th = target; setLock(null); }
     dirty = true; kick();
@@ -243,7 +251,7 @@ export function mount(stage, opt = {}) {
   stage.addEventListener('pointermove', e => {
     if (drag && e.pointerId === drag.id) {
       const now = performance.now(); let n = drag.th - (e.clientX - drag.x) * kpx();
-      if (n < 0) n = n * 0.28; else if (n > A1) n = A1 + (n - A1) * 0.28;
+      if (n < 0) n = n * 0.28; else if (n > MAXA) n = MAXA + (n - MAXA) * 0.28;
       const dtt = Math.max(1, now - drag.t); drag.v = drag.v * 0.6 + ((n - th) / dtt * 1000) * 0.4; drag.t = now;
       th = n; if (lock && Math.abs(th - ang[lock]) > 0.035) setLock(null); dirty = true; kick(); return;
     }
@@ -260,13 +268,13 @@ export function mount(stage, opt = {}) {
     cand = null; if (!drag || e.pointerId !== drag.id) return;
     const vv = performance.now() - drag.t < 90 ? drag.v : 0; drag = null; stage.classList.remove('is-drag');
     userAt = performance.now(); byUser = true; soft = false; v = Math.max(-6, Math.min(6, vv));
-    target = (th + v * 0.16) > A1 / 2 ? A1 : 0;
+    target = near(th + v * 0.16);
     if (RM) { th = target; v = 0; }
     if (lock && Math.abs(th - ang[lock]) < 1e-4) { /* 動かしていない */ } else setLock(null);
     dirty = true; kick();
   };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go('fork'); e.preventDefault(); } else if (e.key === 'ArrowRight') { go('info'); e.preventDefault(); } });
+  stage.addEventListener('keydown', e => { const i = names.indexOf(nameOf(target)); if (e.key === 'ArrowLeft') { go(names[Math.min(2, i + 1)]); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(names[Math.max(0, i - 1)]); e.preventDefault(); } });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); });
   canvas.addEventListener('webglcontextrestored', () => { dirty = true; kick(); });
 
@@ -279,6 +287,13 @@ export function mount(stage, opt = {}) {
     const still = opt.still || (() => Promise.resolve());
     try { await renderer.compileAsync(scene, cam); } catch (e) { /* 下の1枚目でまとめて用意する */ }
     await still(); size(); if (!w) return; frame(); started = true; ready = true; stage.classList.add('is-3d'); dwell = performance.now(); dirty = true; kick();
+    // 2つ目の彫刻（FORK の先の FOCUS）は、最初の1枚が出たあと、止まっている間に用意する
+    await still(); await new Promise(r => setTimeout(r, 150)); await still();
+    const b2 = buildGeometry(true);
+    m2 = new Mesh(b2.g, new ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...U, cB: { value: new Color('#8FD0B4') } }, side: DoubleSide })); grp.add(m2);
+    fl2 = new Mesh(new PlaneGeometry(9, 9), new MeshBasicMaterial({ map: floorTexture(b2.foot), transparent: true, depthWrite: false })); fl2.rotation.x = -PI / 2; fl2.position.y = -0.002; fl2.renderOrder = -1; grp.add(fl2);
+    await still(); renderer.render(scene, cam); MAXA = PI; frame(); dirty = true;
+    if (pend) { pend = false; go('focus', byUser); } kick();
   })();
-  return { go, get lock() { return lock; }, get angle() { return th; }, set(a) { hold = true; th = a; target = a < A1 / 2 ? 0 : A1; v = 0; lock = null; lockT = 0; stage.dataset.lock = ''; userAt = performance.now() + 1e9; drag = null; dirty = true; frame(); }, verts: g.attributes.position.count };
+  return { go, get lock() { return lock; }, get angle() { return th; }, set(a) { hold = true; th = a; target = near(a); v = 0; lock = null; lockT = 0; stage.dataset.lock = ''; userAt = performance.now() + 1e9; drag = null; dirty = true; frame(); }, verts: g.attributes.position.count };
 }

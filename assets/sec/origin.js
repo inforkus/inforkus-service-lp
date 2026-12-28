@@ -9,13 +9,14 @@
 
   const onLock = (n, byUser) => {
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.to === n)));
-    facts.forEach(f => f.classList.toggle('is-on', f.dataset.k === n || f.dataset.k === 'focus'));
+    facts.forEach(f => f.classList.toggle('is-on', f.dataset.k === n));
     if (byUser) {
-      window.INF?.play?.('confirm', 0.4);
+      window.INF?.play?.('confirm', n === 'focus' ? 0.6 : 0.4);
       if (!got.has(n)) { got.add(n); window.INF?.gain?.(20); }
     }
   };
-  const unlock = () => { btns.forEach(b => b.setAttribute('aria-pressed', 'false')); facts.forEach(f => f.classList.remove('is-on')); };
+  const unlock = () => { btns.forEach(b => b.setAttribute('aria-pressed', 'false')); }; // 説明は、次の言葉に合うまで前の物を残す
+  facts.forEach(f => f.classList.toggle('is-on', f.dataset.k === 'info'));
   new MutationObserver(() => { if (!stage.dataset.lock) unlock(); }).observe(stage, { attributes: true, attributeFilter: ['data-lock'] });
 
   // 指を離して止まっている間だけ進む（動いている間は、重い用意をしない）
