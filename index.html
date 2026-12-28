@@ -38,18 +38,18 @@
 <script src="assets/sec/flow.js?v=015" defer></script>
 </head>
 <body>
-<a class="skip" href="#works">本文へ進む</a>
+<a class="skip" href="#service">本文へ進む</a>
 
 <!-- ===== 上の帯：ロゴ・案内・Lv と音（畳める1つの部品）・相談・メニュー ===== -->
 <header class="hd" id="hd">
   <a class="hd__logo" href="#top" aria-label="inforkus 先頭へ"><img src="assets/inforkus-logo-full-color.svg" alt="inforkus" width="124" height="32"></a>
   <nav class="hd__nav" aria-label="ページ内の案内">
+    <a href="#service">できること</a>
     <a href="#works">作品</a>
+    <a href="#flow">進め方</a>
+    <a href="#origin">名前と考え方</a>
     <a href="#channel">チャンネル</a>
     <a href="#note">記事</a>
-    <a href="#service">できること</a>
-    <a href="#origin">名前と考え方</a>
-    <a href="#flow">進め方</a>
   </nav>
   <div class="hd__tools">
     <button class="lvp" id="lvBtn" type="button" aria-expanded="false" aria-controls="lvPanel" aria-label="レベルと音の設定を開く">
@@ -114,12 +114,12 @@
   <div class="menu__bg" data-close></div>
   <nav class="menu__panel" aria-label="メニュー">
     <ol class="menu__list">
-      <li style="--i:0"><a href="#works"><b>01</b><span>作品<small>新しい動画から順に</small></span></a></li>
-      <li style="--i:1"><a href="#channel"><b>02</b><span>チャンネルの今<small>登録者と再生の数字</small></span></a></li>
-      <li style="--i:2"><a href="#note"><b>03</b><span>記事<small>note で書いていること</small></span></a></li>
-      <li style="--i:3"><a href="#service"><b>04</b><span>できること<small>整える・伝える・届ける</small></span></a></li>
-      <li style="--i:4"><a href="#origin"><b>05</b><span>名前と考え方<small>inforkus の由来</small></span></a></li>
-      <li style="--i:5"><a href="#flow"><b>06</b><span>進め方<small>ご相談から形になるまで</small></span></a></li>
+      <li style="--i:0"><a href="#service"><b>01</b><span>できること<small>整える・伝える・届ける</small></span></a></li>
+      <li style="--i:1"><a href="#works"><b>02</b><span>作品<small>新しい動画から順に</small></span></a></li>
+      <li style="--i:2"><a href="#flow"><b>03</b><span>進め方<small>ご相談から形になるまで</small></span></a></li>
+      <li style="--i:3"><a href="#origin"><b>04</b><span>名前と考え方<small>inforkus の由来</small></span></a></li>
+      <li style="--i:4"><a href="#channel"><b>05</b><span>チャンネルの今<small>登録者と再生の数字</small></span></a></li>
+      <li style="--i:5"><a href="#note"><b>06</b><span>記事<small>note で書いていること</small></span></a></li>
       <li style="--i:6"><a href="#people"><b>07</b><span>案内する3人と AI社員<small>inforkus の仲間</small></span></a></li>
       <li style="--i:7"><a href="#contact"><b>08</b><span>相談する<small>ご相談フォーム</small></span></a></li>
     </ol>
@@ -188,102 +188,6 @@
   </div>
   <span class="af" id="af" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <p class="hero__scroll" aria-hidden="true">SCROLL<i></i><span>読むと 経験値がたまります</span></p>
-</section>
-
-<!-- ===== 作品 ===== -->
-<section class="sec sec--ink" id="works" data-exp="40" style="--prev:#fff;--bg:var(--ink)">
-  <div class="wrap">
-    <header class="sh">
-      <p class="sh__en rv" data-rv>Works</p>
-      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>作った動画を、</span></span><span class="ln"><span>その場で。</span></span></h2>
-      <p class="sh__lead rv" data-rv style="--i:2">YouTube で公開している自作の動画です。<span class="nb">押すと、その場で再生します。</span></p>
-      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>たくみ<small>AI社員・編集オペレーター</small></b>新しい動画から順に、自動で並びます。</p><img class="peek__im" src="assets/crew/editor.webp" alt="AI社員のたくみ" width="198" height="480" loading="lazy"></div>
-    </header>
-
-    <div class="filt rv" data-rv id="filt" role="group" aria-label="分野で絞る">
-      <button type="button" data-cat="all" aria-pressed="true">すべて</button>
-      <button type="button" data-cat="short" aria-pressed="false">ショート</button>
-      <button type="button" data-cat="long" aria-pressed="false">長い動画</button>
-      <button type="button" data-cat="music" aria-pressed="false">音楽</button>
-    </div>
-  </div>
-
-  <div class="rail" id="railBox">
-    <div class="rail__hd wrap">
-      <p class="rail__ttl">ショート<small id="railN">新しい順</small></p>
-      <div class="rail__nav"><button class="rail__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button><button class="rail__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button></div>
-    </div>
-    <ul class="rail__list" id="rail" tabindex="0" aria-label="ショート動画の一覧（左右の矢印キーで送れます）">
-    </ul>
-    <div class="rail__prog wrap" aria-hidden="true"><span><i id="railProg"></i></span></div>
-  </div>
-
-  <div class="wrap">
-    <div class="wide" id="wideBox">
-      <p class="rail__ttl">長い動画<small>新しい順</small></p>
-      <ul class="wide__list" id="wideList"></ul>
-    </div>
-    <p class="works__err" id="worksErr" hidden>いま一覧を読み込めません。<a href="https://www.youtube.com/@inforkus/videos" target="_blank" rel="noopener">YouTube のチャンネル</a>でご覧ください。</p>
-    <noscript><p class="works__err">動画の一覧は <a href="https://www.youtube.com/@inforkus/videos">YouTube のチャンネル</a>でご覧ください。</p></noscript>
-
-    <div class="mv rv" data-rv id="mvBox">
-      <div class="wk wk--wide mv__card" data-cat="music" data-id="2K7YfBg6qOM"><a class="wk__a" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener"><span class="wk__cv"><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450" loading="lazy"></span><span class="sr wk__t">これもレベルアップ｜オリジナルMV</span></a></div>
-      <div class="mv__copy"><p class="mv__en">Original Song</p><h3 class="mv__t">これもレベルアップ</h3><p class="mv__p">このページで流れている BGM の、もとの曲です。</p></div>
-    </div>
-
-    <div class="insta" id="insta" hidden>
-      <p class="rail__ttl">Instagram<small>最近の投稿</small></p>
-      <div class="insta__list" id="instaList"></div>
-    </div>
-
-    <div class="sns rv" data-rv>
-      <p class="sns__lead">ほかの動画と日々の発信は、こちらで。</p>
-      <ul class="sns__list">
-        <li><a href="https://www.youtube.com/@inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/></svg>YouTube</a></li>
-        <li><a href="https://x.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6 L25 26 M25 6 L7 26"/></svg>X</a></li>
-        <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1"/></svg>Instagram</a></li>
-        <li><a href="https://note.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V7h11l7 7v12z M12 20v-7h2.5a3 3 0 0 1 3 3v4"/></svg>note</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== チャンネルの今（data/youtube.json を読んで描く） ===== -->
-<section class="sec sec--mist chan" id="channel" data-exp="20" style="--prev:var(--ink);--bg:var(--mist)">
-  <div class="wrap">
-    <header class="sh">
-      <p class="sh__en rv" data-rv>Channel</p>
-      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>チャンネルの、</span></span><span class="ln"><span>いまの数字。</span></span></h2>
-      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>こたえ<small>AI社員・調査アシスタント</small></b>数字は YouTube から、自動で取っています。</p><img class="peek__im" src="assets/crew/fact-checker.webp" alt="AI社員のこたえ" width="209" height="480" loading="lazy"></div>
-    </header>
-    <div class="dash" id="dash">
-      <div class="dash__subs"><p class="dash__k">登録者</p><p class="dash__v dash__v--xl"><span data-num="subs">—</span><small>人</small></p><p class="dash__d" id="dashUp"></p>
-        <a class="btn btn--cta" href="https://www.youtube.com/@inforkus?sub_confirmation=1" target="_blank" rel="noopener">チャンネル登録<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
-      <dl class="dash__tiles">
-        <div><dt>総再生</dt><dd><span data-num="views">—</span><small>回</small></dd></div>
-        <div><dt>直近28日の再生</dt><dd><span data-num="last28">—</span><small>回</small></dd></div>
-        <div><dt>公開した動画</dt><dd><span data-num="videos">—</span><small>本</small></dd></div>
-      </dl>
-      <figure class="cht cht--v"><figcaption>日ごとの再生<small id="chtVs"></small></figcaption><div class="cht__plot" id="chtViews"></div></figure>
-      <figure class="cht cht--s"><figcaption>登録者の歩み<small id="chtSs"></small></figcaption><div class="cht__plot" id="chtSubs"></div></figure>
-      <div class="pop"><p class="pop__h">よく見られている動画</p><ol class="pop__list" id="popList"></ol></div>
-    </div>
-    <div class="dash__ft"><p id="dashAt"></p><details class="dash__tb"><summary>数字を表で見る</summary><div class="dash__tbl" id="dashTbl"></div></details></div>
-  </div>
-</section>
-
-<!-- ===== 記事（data/note.json を読んで並べる） ===== -->
-<section class="sec notes" id="note" data-exp="20" style="--prev:var(--mist);--bg:#fff">
-  <div class="wrap">
-    <header class="sh">
-      <p class="sh__en rv" data-rv>Note</p>
-      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>調べたことを、</span></span><span class="ln"><span>読み物にも。</span></span></h2>
-      <p class="sh__lead rv" data-rv style="--i:2">note で公開している記事です。<span class="nb">こちらも、新しい順に並びます。</span></p>
-      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>つむぎ<small>AI社員・構成作家</small></b>読みやすい順番に、言葉を並べています。</p><img class="peek__im" src="assets/crew/scriptwriter.webp" alt="AI社員のつむぎ" width="219" height="480" loading="lazy"></div>
-    </header>
-    <div class="nt" id="ntList"><p class="works__err">記事は <a href="https://note.com/inforkus" target="_blank" rel="noopener">note のページ</a>でご覧ください。</p></div>
-    <p class="nt__more"><a class="btn btn--line" href="https://note.com/inforkus" target="_blank" rel="noopener">note で全部の記事を見る</a></p>
-  </div>
 </section>
 
 <!-- ▼SERVICE ここから（この中だけを書き換える） -->
@@ -407,9 +311,117 @@
 
 <!-- ▲SERVICE ここまで -->
 
+<!-- ===== 作品 ===== -->
+<section class="sec sec--ink" id="works" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Works</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>作った動画を、</span></span><span class="ln"><span>その場で。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">YouTube で公開している自作の動画です。<span class="nb">押すと、その場で再生します。</span></p>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>たくみ<small>AI社員・編集オペレーター</small></b>新しい動画から順に、自動で並びます。</p><img class="peek__im" src="assets/crew/editor.webp" alt="AI社員のたくみ" width="198" height="480" loading="lazy"></div>
+    </header>
+
+    <div class="filt rv" data-rv id="filt" role="group" aria-label="分野で絞る">
+      <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+      <button type="button" data-cat="short" aria-pressed="false">ショート</button>
+      <button type="button" data-cat="long" aria-pressed="false">長い動画</button>
+      <button type="button" data-cat="music" aria-pressed="false">音楽</button>
+    </div>
+  </div>
+
+  <div class="rail" id="railBox">
+    <div class="rail__hd wrap">
+      <p class="rail__ttl">ショート<small id="railN">新しい順</small></p>
+      <div class="rail__nav"><button class="rail__btn" type="button" data-dir="-1" aria-label="前の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg></button><button class="rail__btn" type="button" data-dir="1" aria-label="次の作品へ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button></div>
+    </div>
+    <ul class="rail__list" id="rail" tabindex="0" aria-label="ショート動画の一覧（左右の矢印キーで送れます）">
+    </ul>
+    <div class="rail__prog wrap" aria-hidden="true"><span><i id="railProg"></i></span></div>
+  </div>
+
+  <div class="wrap">
+    <div class="wide" id="wideBox">
+      <p class="rail__ttl">長い動画<small>新しい順</small></p>
+      <ul class="wide__list" id="wideList"></ul>
+    </div>
+    <p class="works__err" id="worksErr" hidden>いま一覧を読み込めません。<a href="https://www.youtube.com/@inforkus/videos" target="_blank" rel="noopener">YouTube のチャンネル</a>でご覧ください。</p>
+    <noscript><p class="works__err">動画の一覧は <a href="https://www.youtube.com/@inforkus/videos">YouTube のチャンネル</a>でご覧ください。</p></noscript>
+
+    <div class="mv rv" data-rv id="mvBox">
+      <div class="wk wk--wide mv__card" data-cat="music" data-id="2K7YfBg6qOM"><a class="wk__a" href="https://youtu.be/2K7YfBg6qOM" target="_blank" rel="noopener"><span class="wk__cv"><img src="assets/works/2K7YfBg6qOM_s.webp" alt="" width="800" height="450" loading="lazy"></span><span class="sr wk__t">これもレベルアップ｜オリジナルMV</span></a></div>
+      <div class="mv__copy"><p class="mv__en">Original Song</p><h3 class="mv__t">これもレベルアップ</h3><p class="mv__p">このページで流れている BGM の、もとの曲です。</p></div>
+    </div>
+
+    <div class="insta" id="insta" hidden>
+      <p class="rail__ttl">Instagram<small>最近の投稿</small></p>
+      <div class="insta__list" id="instaList"></div>
+    </div>
+
+    <div class="sns rv" data-rv>
+      <p class="sns__lead">ほかの動画と日々の発信は、こちらで。</p>
+      <ul class="sns__list">
+        <li><a href="https://www.youtube.com/@inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6"/><polygon points="13,11 13,21 21,16"/></svg>YouTube</a></li>
+        <li><a href="https://x.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6 L25 26 M25 6 L7 26"/></svg>X</a></li>
+        <li><a href="https://www.instagram.com/inforkus/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1"/></svg>Instagram</a></li>
+        <li><a href="https://note.com/inforkus" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V7h11l7 7v12z M12 20v-7h2.5a3 3 0 0 1 3 3v4"/></svg>note</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ▼FLOW ここから（この中だけを書き換える） -->
+<!-- ===== 進め方（6つの段を1枚の扉絵に。まんが本編は manga.html） ===== -->
+<section class="sec flow" id="flow" data-exp="40" style="--prev:var(--ink);--bg:#fff">
+<svg class="flow-defs" width="0" height="0" aria-hidden="true"><defs>
+<path id="flow-b1" vector-effect="non-scaling-stroke" d="M48 1.5C76 .5 97 8 98.5 47C99.500 86 78 98.500 51 98.500C22 99 2 90 1.500 52C1 12 20 2 48 1.500Z"/>
+<path id="flow-b2" vector-effect="non-scaling-stroke" d="M95.5 49.0L85.6 56.4L95.9 66.0L84.8 73.2L85.9 84.1L73.5 81.3L72.6 92.5L62.0 88.9L53.2 99.0L45.8 85.9L37.3 97.5L30.8 86.8L19.3 88.2L19.1 77.7L8.4 75.8L15.7 63.4L1.1 57.4L13.5 49.9L2.5 39.5L12.3 34.0L7.9 23.9L20.5 22.7L19.1 11.3L34.3 16.5L34.7 2.9L45.8 12.4L54.2 3.3L61.6 14.8L71.3 6.5L74.0 19.0L86.2 16.2L84.0 28.2L94.4 34.4L85.9 42.0z"/>
+<g id="flow-cl"><path d="M14 230C16 186 44 164 84 158C70 150 52 128 50 98C44 96 40 88 46 82C38 74 42 62 50 62C46 48 58 38 66 40C68 24 86 16 96 22C104 8 124 6 132 18C146 10 164 20 164 34C178 34 188 48 183 60C194 64 195 78 188 84C194 90 192 98 186 100C182 130 168 150 154 158C194 164 222 186 226 230Z" fill="#2B2825"/><path d="M58 70C62 52 74 40 90 36M20 226C24 192 48 174 84 168" fill="none" stroke="#A7A196" stroke-width="4" stroke-linecap="round"/></g>
+</defs></svg>
+<div class="wrap">
+  <header class="flow-hd">
+    <h2 class="flow-hd__t"><span class="nb">ご相談から、</span><span class="nb">形になるまで。</span></h2>
+    <p class="flow-hd__p">あなたの最初の一手は、<b>一言だけ。</b></p>
+  </header>
+  <ol class="flow-strip" data-k>
+    <li class="flow-k flow-h1 " style="--n:1">
+      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus.svg);"></i><svg class="flow-p" viewBox="0 0 300 300" aria-hidden="true" style="--x:6%;--y:31%;--w:2.35;--mx:27%;--my:13%;--mw:2;z-index:2;"><ellipse cx="150" cy="150" rx="142" ry="66" fill="#2B2825"/><path d="M8 128v24h284v-24z" fill="#2B2825"/><ellipse cx="150" cy="128" rx="142" ry="62" fill="#C15332" stroke="#2B2825" stroke-width="8"/><path d="M34 112C54 86 104 74 150 74" fill="none" stroke="#F0A27F" stroke-width="8" stroke-linecap="round"/><text x="80" y="144" text-anchor="middle" font-size="50" font-weight="900" fill="#fff">送信</text><path d="M150 300C146 240 142 200 146 150C148 118 196 116 200 148C202 176 206 186 214 200C234 196 262 206 270 226C290 256 286 300 286 520H156C152 440 152 360 150 300Z" fill="#fff" stroke="#2B2825" stroke-width="8" stroke-linejoin="round"/><path d="M156 150C156 130 188 130 190 148C190 158 157 160 156 150Z" fill="#fff" stroke="#2B2825" stroke-width="5"/><path d="M216 204C222 216 224 230 222 244" fill="none" stroke="#2B2825" stroke-width="6" stroke-linecap="round"/></svg></div></div><span class="flow-p flow-sfx " aria-hidden="true" style="--x:3%;--y:-6%;--mx:0%;--my:-8%;z-index:4;--r:-8deg;--f:0.82;--mf:0.68"><b style="--lr:-3deg;--ls:1.16;--ly:-0.04em">ポ</b><b style="--lr:9deg;--ls:1.00;--ly:-0.02em">チ</b><b style="--lr:-2deg;--ls:0.97;--ly:-0.04em">ッ</b></span><span class="flow-p flow-you" style="--x:56%;--y:18%;--mx:58%;--my:9%;z-index:5;--r:5deg;">あなたは、<br>ここから</span>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">1</span><h3 class="flow-cap__t">お問い合わせ</h3><p class="flow-cap__p">一言で送る</p></div>
+    </li>
+    <li class="flow-k flow-h2 " style="--n:2">
+      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);opacity:.5"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_shirabe.webp" alt="焦点を合わせる しらべ" width="604" height="820" loading="lazy" style="--x:4%;--y:-6%;--w:2.05;--mx:2%;--my:-22%;--mw:2.3;z-index:2;"></div></div><span class="flow-p flow-sfx flow-sfx--a" aria-hidden="true" style="--x:28%;--y:-6%;--mx:50%;--my:-9%;z-index:4;--r:-6deg;--f:0.6;--mf:0.52"><b style="--lr:-2deg;--ls:1.16;--ly:0.05em">ビ</b><b style="--lr:6deg;--ls:0.93;--ly:-0.01em">シ</b><b style="--lr:-9deg;--ls:0.92;--ly:0.00em">ッ</b></span><p class="flow-p flow-b flow-b--n" style="--x:72%;--y:17%;--mx:69%;--my:16%;z-index:5;--d:2"><svg class="flow-b__t " viewBox="0 0 30 40" style="left:-14%;top:64%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><svg class="flow-b__s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#flow-b1"/></svg><svg class="flow-b__t flow-b__t--f" viewBox="0 0 30 40" style="left:-14%;top:64%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><span class="flow-b__x"><span class="sr">しらべ：</span>ここだ！</span></p>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">2</span><h3 class="flow-cap__t">ヒアリング</h3><p class="flow-cap__p">いちばん効くところに焦点</p></div>
+    </li>
+    <li class="flow-k flow-h3 " style="--n:3">
+      <div class="flow-k__bg"><div class="flow-k__in"><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_iroha.webp" alt="案をひろげる いろは" width="664" height="820" loading="lazy" style="--x:15%;--y:-8%;--w:2.05;--mx:27%;--my:-24%;--mw:2.3;z-index:2;"></div></div><span class="flow-p flow-pick " style="--x:16%;--y:5%;--mx:4%;--my:8%;z-index:4;--r:-9deg;">仕組み</span><span class="flow-p flow-pick flow-pick--g" style="--x:60%;--y:3%;--mx:74%;--my:2%;z-index:4;--r:7deg;">図</span><span class="flow-p flow-pick flow-pick--a" style="--x:68%;--y:18%;--mx:70%;--my:30%;z-index:4;--r:-5deg;">動画</span>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">3</span><h3 class="flow-cap__t">広げて考える</h3><p class="flow-cap__p">道筋を並べて比べる</p></div>
+    </li>
+    <li class="flow-k flow-h4 " style="--n:4">
+      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus.svg);"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_sadame.webp" alt="提案書を出す さだめ" width="570" height="820" loading="lazy" style="--x:16%;--y:-6%;--w:2.1;--mx:20%;--my:-22%;--mw:2.4;z-index:2;"></div></div><span class="flow-p flow-sfx flow-sfx--a" aria-hidden="true" style="--x:9%;--y:-7%;--mx:10%;--my:-9%;z-index:4;--r:-9deg;--f:0.76;--mf:0.62"><b style="--lr:-6deg;--ls:1.16;--ly:0.06em">バ</b><b style="--lr:-8deg;--ls:1.04;--ly:0.02em">ン</b><b style="--lr:5deg;--ls:0.91;--ly:0.00em">ッ</b></span><span class="flow-p flow-note" style="--x:67%;--y:15%;--mx:64%;--my:8%;z-index:5;--r:6deg;">怒って<br>ません</span>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">4</span><h3 class="flow-cap__t">ご提案</h3><p class="flow-cap__p">内容・進め方・<span class="nb">期間・費用</span></p></div>
+    </li>
+    <li class="flow-k flow-h5 " style="--n:5">
+      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);opacity:.6"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_kirari.webp" alt="手を動かす きらり" width="474" height="640" loading="lazy" style="--x:0%;--y:-6%;--w:2.1;--mx:0%;--my:-24%;--mw:2.4;z-index:2;"></div></div><p class="flow-p flow-b flow-b--n" style="--x:66%;--y:-5%;--mx:69%;--my:-5%;z-index:5;--d:2"><svg class="flow-b__t " viewBox="0 0 30 40" style="left:-14%;top:66%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><svg class="flow-b__s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#flow-b1"/></svg><svg class="flow-b__t flow-b__t--f" viewBox="0 0 30 40" style="left:-14%;top:66%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><span class="flow-b__x"><span class="sr">きらり：</span>爆発、<br>足していい？</span></p>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">5</span><h3 class="flow-cap__t">制作</h3><p class="flow-cap__p">途中で一度お見せ</p></div>
+    </li>
+    <li class="flow-k flow-h6 " style="--n:6">
+      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--dn" style="background-image:url(assets/sec/img/flow_tone_g.svg);opacity:.5"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_aoi_memo.webp" alt="メモを取るアオイ" width="451" height="572" loading="lazy" style="--x:-7%;--y:-6%;--w:1.9;--mx:2%;--my:-24%;--mw:2.3;z-index:2;"><svg class="flow-p" viewBox="0 0 100 110" aria-hidden="true" style="--x:62%;--y:51%;--w:0.72;--mx:76%;--my:41%;--mw:0.68;z-index:3;"><path d="M50 104C52 80 50 66 48 48" fill="none" stroke="#2B2825" stroke-width="8" stroke-linecap="round"/><path d="M48 52C18 54 6 36 6 14C32 12 48 26 48 52Z" fill="#1C6047" stroke="#2B2825" stroke-width="6" stroke-linejoin="round"/><path d="M50 44C50 20 68 6 94 6C96 32 78 48 50 44Z" fill="#8FD0B4" stroke="#2B2825" stroke-width="6" stroke-linejoin="round"/></svg></div></div><span class="flow-p flow-sfx " aria-hidden="true" style="--x:17%;--y:7%;--mx:40%;--my:-5%;z-index:4;--r:-8deg;--f:0.4;--mf:0.44"><b style="--lr:10deg;--ls:1.16;--ly:-0.05em">ニ</b><b style="--lr:1deg;--ls:0.97;--ly:-0.02em">ョ</b><b style="--lr:7deg;--ls:0.89;--ly:0.03em">キ</b><b style="--lr:-8deg;--ls:1.05;--ly:-0.02em">ッ</b></span>
+      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">6</span><h3 class="flow-cap__t">振り返って、<span class="nb">次へ</span></h3><p class="flow-cap__p">次の改善へ</p></div>
+    </li>
+  </ol>
+  <a class="flow-in" href="manga.html" data-k>
+    <span class="flow-in__bg"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);"></i><svg class="flow-p flow-cl " viewBox="0 0 240 230" aria-hidden="true" style="--x:0%;--y:0%;z-index:3;"><use href="#flow-cl"/></svg></span>
+    <div class="flow-p flow-cal " aria-hidden="true" style="--x:0%;--y:0%;z-index:2;--r:0deg;--f:1;--mf:1"><span class="flow-cal__h">月末</span><span class="flow-cal__n">31</span></div>
+    <span class="flow-in__tx"><span class="flow-in__s">まんがで読む<i>全6話</i></span><span class="flow-in__t">月末が、来る。</span><span class="flow-in__b">1話から読む<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    <span class="flow-p flow-sfx flow-sfx--v flow-sfx--w" aria-hidden="true" style="--x:0%;--y:0%;z-index:4;--r:4deg;--f:0.6;--mf:0.6"><b style="--lr:-6deg;--ls:1.16;--ly:0.06em">ゴ</b><b style="--lr:10deg;--ls:1.01;--ly:0.05em">ゴ</b><b style="--lr:4deg;--ls:0.90;--ly:-0.03em">ゴ</b></span>
+  </a>
+</div>
+</section>
+
+<!-- ▲FLOW ここまで -->
+
 <!-- ▼ORIGIN ここから（この中だけを書き換える） -->
 <!-- ===== 名前の由来（まいの彫刻 origin。正面で INFO、横で FORK、さらに回すと FOCUS と読める。指で回す。固定しない） ===== -->
-<section class="sec sec--ink origin-sec" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
+<section class="sec sec--ink origin-sec" id="origin" data-exp="40" style="--prev:var(--kasumi);--bg:var(--ink)">
   <header class="origin-hd wrap">
     <p class="sh__en">Name &amp; Thinking</p>
     <h2 class="origin-h">名前の由来は、<span class="nb">回すと分かる。</span></h2>
@@ -463,58 +475,46 @@
 
 <!-- ▲ORIGIN ここまで -->
 
-<!-- ▼FLOW ここから（この中だけを書き換える） -->
-<!-- ===== 進め方（6つの段を1枚の扉絵に。まんが本編は manga.html） ===== -->
-<section class="sec flow" id="flow" data-exp="40" style="--prev:var(--ink);--bg:#fff">
-<svg class="flow-defs" width="0" height="0" aria-hidden="true"><defs>
-<path id="flow-b1" vector-effect="non-scaling-stroke" d="M48 1.5C76 .5 97 8 98.5 47C99.500 86 78 98.500 51 98.500C22 99 2 90 1.500 52C1 12 20 2 48 1.500Z"/>
-<path id="flow-b2" vector-effect="non-scaling-stroke" d="M95.5 49.0L85.6 56.4L95.9 66.0L84.8 73.2L85.9 84.1L73.5 81.3L72.6 92.5L62.0 88.9L53.2 99.0L45.8 85.9L37.3 97.5L30.8 86.8L19.3 88.2L19.1 77.7L8.4 75.8L15.7 63.4L1.1 57.4L13.5 49.9L2.5 39.5L12.3 34.0L7.9 23.9L20.5 22.7L19.1 11.3L34.3 16.5L34.7 2.9L45.8 12.4L54.2 3.3L61.6 14.8L71.3 6.5L74.0 19.0L86.2 16.2L84.0 28.2L94.4 34.4L85.9 42.0z"/>
-<g id="flow-cl"><path d="M14 230C16 186 44 164 84 158C70 150 52 128 50 98C44 96 40 88 46 82C38 74 42 62 50 62C46 48 58 38 66 40C68 24 86 16 96 22C104 8 124 6 132 18C146 10 164 20 164 34C178 34 188 48 183 60C194 64 195 78 188 84C194 90 192 98 186 100C182 130 168 150 154 158C194 164 222 186 226 230Z" fill="#2B2825"/><path d="M58 70C62 52 74 40 90 36M20 226C24 192 48 174 84 168" fill="none" stroke="#A7A196" stroke-width="4" stroke-linecap="round"/></g>
-</defs></svg>
-<div class="wrap">
-  <header class="flow-hd">
-    <h2 class="flow-hd__t"><span class="nb">ご相談から、</span><span class="nb">形になるまで。</span></h2>
-    <p class="flow-hd__p">あなたの最初の一手は、<b>一言だけ。</b></p>
-  </header>
-  <ol class="flow-strip" data-k>
-    <li class="flow-k flow-h1 " style="--n:1">
-      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus.svg);"></i><svg class="flow-p" viewBox="0 0 300 300" aria-hidden="true" style="--x:6%;--y:31%;--w:2.35;--mx:27%;--my:13%;--mw:2;z-index:2;"><ellipse cx="150" cy="150" rx="142" ry="66" fill="#2B2825"/><path d="M8 128v24h284v-24z" fill="#2B2825"/><ellipse cx="150" cy="128" rx="142" ry="62" fill="#C15332" stroke="#2B2825" stroke-width="8"/><path d="M34 112C54 86 104 74 150 74" fill="none" stroke="#F0A27F" stroke-width="8" stroke-linecap="round"/><text x="80" y="144" text-anchor="middle" font-size="50" font-weight="900" fill="#fff">送信</text><path d="M150 300C146 240 142 200 146 150C148 118 196 116 200 148C202 176 206 186 214 200C234 196 262 206 270 226C290 256 286 300 286 520H156C152 440 152 360 150 300Z" fill="#fff" stroke="#2B2825" stroke-width="8" stroke-linejoin="round"/><path d="M156 150C156 130 188 130 190 148C190 158 157 160 156 150Z" fill="#fff" stroke="#2B2825" stroke-width="5"/><path d="M216 204C222 216 224 230 222 244" fill="none" stroke="#2B2825" stroke-width="6" stroke-linecap="round"/></svg></div></div><span class="flow-p flow-sfx " aria-hidden="true" style="--x:3%;--y:-6%;--mx:0%;--my:-8%;z-index:4;--r:-8deg;--f:0.82;--mf:0.68"><b style="--lr:-3deg;--ls:1.16;--ly:-0.04em">ポ</b><b style="--lr:9deg;--ls:1.00;--ly:-0.02em">チ</b><b style="--lr:-2deg;--ls:0.97;--ly:-0.04em">ッ</b></span><span class="flow-p flow-you" style="--x:56%;--y:18%;--mx:58%;--my:9%;z-index:5;--r:5deg;">あなたは、<br>ここから</span>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">1</span><h3 class="flow-cap__t">お問い合わせ</h3><p class="flow-cap__p">一言で送る</p></div>
-    </li>
-    <li class="flow-k flow-h2 " style="--n:2">
-      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);opacity:.5"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_shirabe.webp" alt="焦点を合わせる しらべ" width="604" height="820" loading="lazy" style="--x:4%;--y:-6%;--w:2.05;--mx:2%;--my:-22%;--mw:2.3;z-index:2;"></div></div><span class="flow-p flow-sfx flow-sfx--a" aria-hidden="true" style="--x:28%;--y:-6%;--mx:50%;--my:-9%;z-index:4;--r:-6deg;--f:0.6;--mf:0.52"><b style="--lr:-2deg;--ls:1.16;--ly:0.05em">ビ</b><b style="--lr:6deg;--ls:0.93;--ly:-0.01em">シ</b><b style="--lr:-9deg;--ls:0.92;--ly:0.00em">ッ</b></span><p class="flow-p flow-b flow-b--n" style="--x:72%;--y:17%;--mx:69%;--my:16%;z-index:5;--d:2"><svg class="flow-b__t " viewBox="0 0 30 40" style="left:-14%;top:64%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><svg class="flow-b__s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#flow-b1"/></svg><svg class="flow-b__t flow-b__t--f" viewBox="0 0 30 40" style="left:-14%;top:64%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><span class="flow-b__x"><span class="sr">しらべ：</span>ここだ！</span></p>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">2</span><h3 class="flow-cap__t">ヒアリング</h3><p class="flow-cap__p">いちばん効くところに焦点</p></div>
-    </li>
-    <li class="flow-k flow-h3 " style="--n:3">
-      <div class="flow-k__bg"><div class="flow-k__in"><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_iroha.webp" alt="案をひろげる いろは" width="664" height="820" loading="lazy" style="--x:15%;--y:-8%;--w:2.05;--mx:27%;--my:-24%;--mw:2.3;z-index:2;"></div></div><span class="flow-p flow-pick " style="--x:16%;--y:5%;--mx:4%;--my:8%;z-index:4;--r:-9deg;">仕組み</span><span class="flow-p flow-pick flow-pick--g" style="--x:60%;--y:3%;--mx:74%;--my:2%;z-index:4;--r:7deg;">図</span><span class="flow-p flow-pick flow-pick--a" style="--x:68%;--y:18%;--mx:70%;--my:30%;z-index:4;--r:-5deg;">動画</span>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">3</span><h3 class="flow-cap__t">広げて考える</h3><p class="flow-cap__p">道筋を並べて比べる</p></div>
-    </li>
-    <li class="flow-k flow-h4 " style="--n:4">
-      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus.svg);"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_sadame.webp" alt="提案書を出す さだめ" width="570" height="820" loading="lazy" style="--x:16%;--y:-6%;--w:2.1;--mx:20%;--my:-22%;--mw:2.4;z-index:2;"></div></div><span class="flow-p flow-sfx flow-sfx--a" aria-hidden="true" style="--x:9%;--y:-7%;--mx:10%;--my:-9%;z-index:4;--r:-9deg;--f:0.76;--mf:0.62"><b style="--lr:-6deg;--ls:1.16;--ly:0.06em">バ</b><b style="--lr:-8deg;--ls:1.04;--ly:0.02em">ン</b><b style="--lr:5deg;--ls:0.91;--ly:0.00em">ッ</b></span><span class="flow-p flow-note" style="--x:67%;--y:15%;--mx:64%;--my:8%;z-index:5;--r:6deg;">怒って<br>ません</span>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">4</span><h3 class="flow-cap__t">ご提案</h3><p class="flow-cap__p">内容・進め方・<span class="nb">期間・費用</span></p></div>
-    </li>
-    <li class="flow-k flow-h5 " style="--n:5">
-      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);opacity:.6"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_kirari.webp" alt="手を動かす きらり" width="474" height="640" loading="lazy" style="--x:0%;--y:-6%;--w:2.1;--mx:0%;--my:-24%;--mw:2.4;z-index:2;"></div></div><p class="flow-p flow-b flow-b--n" style="--x:66%;--y:-5%;--mx:69%;--my:-5%;z-index:5;--d:2"><svg class="flow-b__t " viewBox="0 0 30 40" style="left:-14%;top:66%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><svg class="flow-b__s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#flow-b1"/></svg><svg class="flow-b__t flow-b__t--f" viewBox="0 0 30 40" style="left:-14%;top:66%;--tr:60deg" aria-hidden="true"><path d="M4 2C8 16 12 28 16 38C20 26 25 14 27 2"/></svg><span class="flow-b__x"><span class="sr">きらり：</span>爆発、<br>足していい？</span></p>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">5</span><h3 class="flow-cap__t">制作</h3><p class="flow-cap__p">途中で一度お見せ</p></div>
-    </li>
-    <li class="flow-k flow-h6 " style="--n:6">
-      <div class="flow-k__bg"><div class="flow-k__in"><i class="flow-fx flow-fx--dn" style="background-image:url(assets/sec/img/flow_tone_g.svg);opacity:.5"></i><img class="flow-p flow-c  flow-c--b" src="assets/sec/img/flow_aoi_memo.webp" alt="メモを取るアオイ" width="451" height="572" loading="lazy" style="--x:-7%;--y:-6%;--w:1.9;--mx:2%;--my:-24%;--mw:2.3;z-index:2;"><svg class="flow-p" viewBox="0 0 100 110" aria-hidden="true" style="--x:62%;--y:51%;--w:0.72;--mx:76%;--my:41%;--mw:0.68;z-index:3;"><path d="M50 104C52 80 50 66 48 48" fill="none" stroke="#2B2825" stroke-width="8" stroke-linecap="round"/><path d="M48 52C18 54 6 36 6 14C32 12 48 26 48 52Z" fill="#1C6047" stroke="#2B2825" stroke-width="6" stroke-linejoin="round"/><path d="M50 44C50 20 68 6 94 6C96 32 78 48 50 44Z" fill="#8FD0B4" stroke="#2B2825" stroke-width="6" stroke-linejoin="round"/></svg></div></div><span class="flow-p flow-sfx " aria-hidden="true" style="--x:17%;--y:7%;--mx:40%;--my:-5%;z-index:4;--r:-8deg;--f:0.4;--mf:0.44"><b style="--lr:10deg;--ls:1.16;--ly:-0.05em">ニ</b><b style="--lr:1deg;--ls:0.97;--ly:-0.02em">ョ</b><b style="--lr:7deg;--ls:0.89;--ly:0.03em">キ</b><b style="--lr:-8deg;--ls:1.05;--ly:-0.02em">ッ</b></span>
-      <div class="flow-cap"><span class="flow-cap__n" aria-hidden="true">6</span><h3 class="flow-cap__t">振り返って、<span class="nb">次へ</span></h3><p class="flow-cap__p">次の改善へ</p></div>
-    </li>
-  </ol>
-  <a class="flow-in" href="manga.html" data-k>
-    <span class="flow-in__bg"><i class="flow-fx flow-fx--big" style="background-image:url(assets/sec/img/flow_focus_w.svg);"></i><svg class="flow-p flow-cl " viewBox="0 0 240 230" aria-hidden="true" style="--x:0%;--y:0%;z-index:3;"><use href="#flow-cl"/></svg></span>
-    <div class="flow-p flow-cal " aria-hidden="true" style="--x:0%;--y:0%;z-index:2;--r:0deg;--f:1;--mf:1"><span class="flow-cal__h">月末</span><span class="flow-cal__n">31</span></div>
-    <span class="flow-in__tx"><span class="flow-in__s">まんがで読む<i>全6話</i></span><span class="flow-in__t">月末が、来る。</span><span class="flow-in__b">1話から読む<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    <span class="flow-p flow-sfx flow-sfx--v flow-sfx--w" aria-hidden="true" style="--x:0%;--y:0%;z-index:4;--r:4deg;--f:0.6;--mf:0.6"><b style="--lr:-6deg;--ls:1.16;--ly:0.06em">ゴ</b><b style="--lr:10deg;--ls:1.01;--ly:0.05em">ゴ</b><b style="--lr:4deg;--ls:0.90;--ly:-0.03em">ゴ</b></span>
-  </a>
-</div>
+<!-- ===== チャンネルの今（data/youtube.json を読んで描く） ===== -->
+<section class="sec sec--mist chan" id="channel" data-exp="20" style="--prev:var(--ink);--bg:var(--mist)">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Channel</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>チャンネルの、</span></span><span class="ln"><span>いまの数字。</span></span></h2>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>こたえ<small>AI社員・調査アシスタント</small></b>数字は YouTube から、自動で取っています。</p><img class="peek__im" src="assets/crew/fact-checker.webp" alt="AI社員のこたえ" width="209" height="480" loading="lazy"></div>
+    </header>
+    <div class="dash" id="dash">
+      <div class="dash__subs"><p class="dash__k">登録者</p><p class="dash__v dash__v--xl"><span data-num="subs">—</span><small>人</small></p><p class="dash__d" id="dashUp"></p>
+        <a class="btn btn--cta" href="https://www.youtube.com/@inforkus?sub_confirmation=1" target="_blank" rel="noopener">チャンネル登録<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+      <dl class="dash__tiles">
+        <div><dt>総再生</dt><dd><span data-num="views">—</span><small>回</small></dd></div>
+        <div><dt>直近28日の再生</dt><dd><span data-num="last28">—</span><small>回</small></dd></div>
+        <div><dt>公開した動画</dt><dd><span data-num="videos">—</span><small>本</small></dd></div>
+      </dl>
+      <figure class="cht cht--v"><figcaption>日ごとの再生<small id="chtVs"></small></figcaption><div class="cht__plot" id="chtViews"></div></figure>
+      <figure class="cht cht--s"><figcaption>登録者の歩み<small id="chtSs"></small></figcaption><div class="cht__plot" id="chtSubs"></div></figure>
+      <div class="pop"><p class="pop__h">よく見られている動画</p><ol class="pop__list" id="popList"></ol></div>
+    </div>
+    <div class="dash__ft"><p id="dashAt"></p><details class="dash__tb"><summary>数字を表で見る</summary><div class="dash__tbl" id="dashTbl"></div></details></div>
+  </div>
 </section>
 
-<!-- ▲FLOW ここまで -->
+<!-- ===== 記事（data/note.json を読んで並べる） ===== -->
+<section class="sec notes" id="note" data-exp="20" style="--prev:var(--mist);--bg:#fff">
+  <div class="wrap">
+    <header class="sh">
+      <p class="sh__en rv" data-rv>Note</p>
+      <h2 class="sh__h rv-mask" data-rv><span class="ln"><span>調べたことを、</span></span><span class="ln"><span>読み物にも。</span></span></h2>
+      <p class="sh__lead rv" data-rv style="--i:2">note で公開している記事です。<span class="nb">こちらも、新しい順に並びます。</span></p>
+      <div class="peek rv peek--sh" data-rv><p class="peek__say"><b>つむぎ<small>AI社員・構成作家</small></b>読みやすい順番に、言葉を並べています。</p><img class="peek__im" src="assets/crew/scriptwriter.webp" alt="AI社員のつむぎ" width="219" height="480" loading="lazy"></div>
+    </header>
+    <div class="nt" id="ntList"><p class="works__err">記事は <a href="https://note.com/inforkus" target="_blank" rel="noopener">note のページ</a>でご覧ください。</p></div>
+    <p class="nt__more"><a class="btn btn--line" href="https://note.com/inforkus" target="_blank" rel="noopener">note で全部の記事を見る</a></p>
+  </div>
+</section>
 
 <!-- ===== 案内する3人と AI社員 ===== -->
-<section class="sec sec--green people" id="people" data-exp="20" style="--prev:var(--kasumi);--bg:var(--green)">
+<section class="sec sec--green people" id="people" data-exp="20" style="--prev:#fff;--bg:var(--green)">
   <div class="wrap">
     <header class="sh">
       <p class="sh__en rv" data-rv>Guides</p>
@@ -623,12 +623,12 @@
   <div class="wrap ft__in">
     <img src="assets/inforkus-logo-full-white.svg" alt="inforkus あたらしい視点で、つながる知識。" width="150" height="39" loading="lazy">
     <ul class="ft__nav">
+      <li><a href="#service">できること</a></li>
       <li><a href="#works">作品</a></li>
+      <li><a href="#flow">進め方</a></li>
+      <li><a href="#origin">名前と考え方</a></li>
       <li><a href="#channel">チャンネル</a></li>
       <li><a href="#note">記事</a></li>
-      <li><a href="#service">できること</a></li>
-      <li><a href="#origin">名前と考え方</a></li>
-      <li><a href="#flow">進め方</a></li>
       <li><a href="#contact">相談する</a></li>
     </ul>
     <p class="ft__c">© 2026 inforkus</p>
