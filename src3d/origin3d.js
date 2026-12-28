@@ -186,11 +186,12 @@ export function mount(stage, opt = {}) {
   stage.prepend(canvas);
 
   let th = RM ? 0 : 0.86, v = 0, target = 0, soft = !RM, lock = null, lockT = RM ? 1 : 0, flash = 0, dirty = true, inView = false, raf = 0, last = 0;
-  let drag = null, userAt = -1e9, dwell = 0, byUser = false, w = 0, h = 0, started = false, hold = false;
+  let drag = null, userAt = -1e9, dwell = 0, byUser = false, w = 0, h = 0, started = false, hold = false, ready = false;
   const names = ['info', 'fork'], ang = { info: 0, fork: A1 };
 
   function size() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
+    if (r.width === w && r.height === h) return; // 同じ大きさなら作り直さない
     w = r.width; h = r.height; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); dirty = true;
   }
   function frame() {
@@ -210,7 +211,7 @@ export function mount(stage, opt = {}) {
     dirty = true;
   }
   function tick(now) {
-    raf = 0; if (!inView) return;
+    raf = 0; if (!inView || !ready) return;
     const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now;
     if (!drag && !hold) {
       if (!RM && !lock) {
@@ -223,10 +224,10 @@ export function mount(stage, opt = {}) {
     const lt = lock ? 1 : 0;
     if (lockT !== lt) { lockT += (lt - lockT) * Math.min(1, dt * (lt ? 9 : 16)); if (Math.abs(lockT - lt) < 0.004) lockT = lt; dirty = true; }
     if (flash > 0) { flash *= Math.exp(-dt * 4.2); if (flash < 0.004) flash = 0; dirty = true; }
-    if (dirty) { dirty = false; frame(); if (!started) { started = true; stage.classList.add('is-3d'); } }
+    if (dirty) { dirty = false; frame(); }
     raf = requestAnimationFrame(tick);
   }
-  const kick = () => { if (inView && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const kick = () => { if (ready && inView && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   function go(n, user = true) {
     byUser = user; if (user) userAt = performance.now();
     hold = false;
@@ -273,5 +274,11 @@ export function mount(stage, opt = {}) {
   new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) { dwell = performance.now(); dirty = true; kick(); } }, { threshold: 0.12 }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   size();
+  // 用意（色の計算の組み立てと、最初の1枚）は、スクロールが止まっている間に済ませる。それまでは平らな字を見せる
+  (async () => {
+    const still = opt.still || (() => Promise.resolve());
+    try { await renderer.compileAsync(scene, cam); } catch (e) { /* 下の1枚目でまとめて用意する */ }
+    await still(); size(); if (!w) return; frame(); started = true; ready = true; stage.classList.add('is-3d'); dwell = performance.now(); dirty = true; kick();
+  })();
   return { go, get lock() { return lock; }, get angle() { return th; }, set(a) { hold = true; th = a; target = a < A1 / 2 ? 0 : A1; v = 0; lock = null; lockT = 0; stage.dataset.lock = ''; userAt = performance.now() + 1e9; drag = null; dirty = true; frame(); }, verts: g.attributes.position.count };
 }

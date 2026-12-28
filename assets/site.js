@@ -479,7 +479,7 @@
   ytData.then(initDash).catch(() => { $('#channel').hidden = true; $$('a[href="#channel"]').forEach((a) => (a.parentNode.tagName === 'LI' ? a.parentNode : a).remove()); });
 
   /* ===== 記事：note の新しい順 ===== */
-  load('data/note.json').then((d) => {
+  const noteData = load('data/note.json').then((d) => {
     const L = d.items.filter((i) => /^https:\/\/note\.com\/inforkus\/n\/\w+$/.test(i.url)); if (L.length < 3) return;
     $('#ntList').replaceChildren(...L.map((n, i) => {
       const a = el('a', 'na' + (i ? '' : ' na--top')); a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
@@ -489,6 +489,14 @@
       a.append(c, b); return a;
     }));
   }).catch(() => {});
+
+  /* ===== #節 で直接開いたとき：一覧が入って高さが決まってから、1回だけ場所を合わせ直す（触ったあとは動かさない） ===== */
+  if (location.hash.length > 1) {
+    let touched = false; ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+    const fit = () => { const t = document.getElementById(location.hash.slice(1)); if (t && !touched && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop)) > 8) t.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    // Safari は、上に中身が入ると自分でも場所をずらす。それが済んでから合わせる
+    Promise.allSettled([ytData, noteData, document.fonts && document.fonts.ready]).then(() => { setTimeout(fit, 350); setTimeout(fit, 1100); });
+  }
 
   /* ===== 最初の画面の立体（マウスの端末だけ。指の端末は、書き出した絵を重ねる） ===== */
   async function start3() {
