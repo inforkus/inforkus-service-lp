@@ -1,5 +1,6 @@
 // 名前の由来：焦点を合わせる → 分かれて広がる → 核が見つかる → ひとつの名前に（p は 0〜1）
-import { T, C, stage, phone, laptop, paper, envelope, bubble, camera, sticky, lens, lantern, flame, glow, tube, img, mix, seg, smooth, back, clamp, v3, spring } from './kit.js';
+import { T, C, stage, phone, laptop, paper, envelope, bubble, camera, sticky, lens, lantern, flame, glow, img, mix, seg, smooth, back, clamp, v3, spring } from './kit.js';
+import { fork } from './lines.js';
 
 const base = (g) => { const l = []; g.traverse((o) => { if (o.isMesh && o.material.color && !l.some((m) => m.m === o.material)) l.push({ m: o.material, c: o.material.color.clone() }); }); return l; };
 export function origin(el, { still }) {
@@ -23,8 +24,13 @@ export function origin(el, { still }) {
   const core = lantern(); world.add(core);
   const halo = new T.Mesh(new T.TorusGeometry(2.35, 0.012, 8, 160), new T.MeshBasicMaterial({ color: C.akariB, transparent: true, opacity: 0, toneMapped: false })); halo.rotation.x = Math.PI / 2 - 0.32; world.add(halo);
   // 道：左右の分かれ目を通って、それぞれの物へ
-  const J = { 1: v3(1.0, 0.12, 0.05), '-1': v3(-1.0, -0.08, 0.05) }, road = new T.MeshStandardMaterial({ color: '#FFD9A0', emissive: '#F0A04A', emissiveIntensity: 0.85, roughness: 0.5 });
-  const roads = items.filter((i) => i.br).map((i, n) => { const j = J[i.br], e = i.home.clone().multiplyScalar(0.9), c = new T.CatmullRomCurve3([v3(0, 0, -0.03), j.clone().multiplyScalar(0.55), j, j.clone().lerp(e, 0.5).add(v3(0, (e.y - j.y) * 0.16, 0)), e], false, 'centripetal'); const m = tube(c, 0.034, road); world.add(m); const b = new T.Mesh(new T.SphereGeometry(0.062, 16, 12), new T.MeshBasicMaterial({ color: '#FFF3D6', toneMapped: false })); world.add(b); return { i, m, c, b, n }; });
+  const J = { 1: v3(1.05, 0.12, 0.05), '-1': v3(-1.05, -0.08, 0.05) };
+  const forks = [1, -1].map((d) => {
+    const own = items.filter((i) => i.br === d), j = J[d], trunk = new T.CatmullRomCurve3([v3(d * 0.2, 0, -0.05), v3(d * 0.6, j.y * 0.35, 0), j], false, 'centripetal');
+    const f = fork(trunk, own.map((i) => { const e = i.home.clone().multiplyScalar(0.92); return { to: e, into: e.clone().sub(j).multiply(v3(1, 0.55, 1)), pull: 0.42, profile: [[0, 1], [0.35, 0.72], [1, 0.5]] }; }),
+      { r: 0.068, color: '#D98A45', glow: '#FFC98A', lit: 0.16, flow: 1.5, gap: 1.7, speed: 1.0, tail: 3, head: 2.4, rough: 0.42, cap: [1.2, 2], shadow: false });
+    world.add(f.object); f.own = own; own.forEach((i, n) => { i.fork = f; i.at = f.main.length + f.arms[n].length; }); return f;
+  }), reachMax = Math.max(...forks.map((f) => f.length));
   // 塵：奥行きを出す小さな光
   const N = 150, pos = new Float32Array(N * 3); let s1 = 7; const rnd = () => ((s1 = (s1 * 16807) % 2147483647) / 2147483647); for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 16; pos[i * 3 + 1] = (rnd() - 0.5) * 9; pos[i * 3 + 2] = -7 + rnd() * 11; }
   const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(pos, 3)); const dust = new T.Points(dg, new T.PointsMaterial({ color: '#FFD9A0', size: 0.028, transparent: true, opacity: 0.5, depthWrite: false })); world.add(dust);
@@ -38,15 +44,16 @@ export function origin(el, { still }) {
       s.camera.setViewOffset(s.w, s.h, ox * s.w, oy * s.h, s.w, s.h);
       const far = wide ? 1 : clamp(1.5 - (s.w / s.h - 0.45) * 0.6, 1.1, 1.55);
       s.camera.position.set(Math.sin(t * 0.22) * 0.22, 0.25 + Math.sin(t * 0.17) * 0.12, (mix(mix(11.5, 7.6, A), 10.4, smooth(seg(p, 0.27, 0.42))) + D * 2.6) * far); s.camera.lookAt(0, 0, 0);
+      const s1n = smooth(B * 1.12 > 1 ? 1 : B * 1.12) * (reachMax + 0.4), back0 = smooth(seg(p, 0.5, 0.6)); // 灯りが進んだ道のり・道が畳まれる割合
       items.forEach((it, i) => {
         const h = it.home, k = smooth(clamp(K * 1.35 - i * 0.025)), a = it.a + t * 0.16 + K * 2.4, r = 2.35;
         const ex = Math.cos(a) * r, ez = Math.sin(a) * r, ey = -Math.sin(a) * 0.32 * r * 1.0;
         it.g.position.set(mix(h.x, ex, k), mix(h.y + Math.sin(t * 0.6 + it.w) * 0.09 * (1 - B), ey * 0.95 + 0.0, k), mix(h.z, ez, k));
         it.g.scale.setScalar(it.sc * mix(1, 0.36, k)); it.g.rotation.set(it.rot[0] + Math.sin(t * 0.5 + it.w) * 0.06, mix(it.rot[1], 0, k) + Math.sin(t * 0.43 + it.w) * 0.08, it.rot[2] + Math.sin(t * 0.37 + it.w) * 0.05);
-        const rd = roads.find((q) => q.i === it), reach = rd ? smooth(seg(B, 0.55 + rd.n * 0.045, 0.68 + rd.n * 0.045)) : 0, lit = Math.max(mix(0.42, 0.13, A), reach, k);
+        const reach = it.fork ? smooth(clamp((s1n - it.at) / 0.5 + 0.7)) : 0, lit = Math.max(mix(0.42, 0.13, A), reach, k);
         if (Math.abs(lit - it.lit) > 0.002) { it.lit = lit; it.mats.forEach(({ m, c }) => { m.color.copy(c).multiplyScalar(lit); if ('envMapIntensity' in m) m.envMapIntensity = lit; }); }
       });
-      roads.forEach((q) => { const g = smooth(seg(B, q.n * 0.045, 0.62 + q.n * 0.045)) * (1 - smooth(seg(p, 0.5, 0.58))); q.m.userData.grow(g); const u = (t * 0.28 + q.n * 0.29) % 1; q.b.visible = g > 0.98; if (q.b.visible) q.b.position.copy(q.c.getPoint(u)); });
+      forks.forEach((f) => { f.grow(clamp(s1n / f.length) * (1 - back0)); f.tick(t); f.object.visible = back0 < 0.995; });
       // 的の1枚
       const tl = Math.max(0.45, A); tm.forEach(({ m, c }) => m.color.copy(c).multiplyScalar(tl)); const gone = 1 - smooth(seg(p, 0.55, 0.66)); tgt.scale.setScalar(Math.max(0.001, mix(0.9, 1.16, A) * gone)); tgt.visible = gone > 0.01; tgt.rotation.set(0, Math.sin(t * 0.5) * 0.08, mix(-0.16, 0, A) + Math.sin(t * 0.6) * 0.02);
       tf.scale.setScalar(Math.max(0.001, back(seg(A, 0.55, 1)))); tf.children.forEach((c) => (c.visible = A > 0.5)); tg.material.opacity = 0.75 * smooth(seg(A, 0.5, 1)); tf.rotation.z = Math.sin(t * 3) * 0.05;

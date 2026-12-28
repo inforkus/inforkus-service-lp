@@ -528,9 +528,10 @@
     figW.forEach((el, k) => { if (k !== i) { el.hidden = true; el._fig && el._fig.pause && el._fig.pause(); } });
     const el = figW[i]; el.hidden = false;
     el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap');
-    const f = mountFig(el, FIG_OPT);
-    if (f) { if (wazaVis) (f.replay || f.play).call(f); }
+    figOf(el).then((f) => { if (f && curW === i && wazaVis) (f.replay || f.play).call(f); });
   }
+  // 図は立体で出す（読み込みは1回だけ）。立体を描けない端末では平らな図、動きを減らす設定では見せ場の1枚
+  const figOf = (el) => (el._p ||= mount3(el, el.dataset.fig, { still: RM }, FIG_OPT));
   function useWaza(i, auto) {
     curW = i;
     cmds.forEach((c, k) => { c.setAttribute('aria-pressed', k === i); c.classList.remove('is-wait'); });
@@ -559,7 +560,7 @@
     learn('自由な時間'); gain(100);
   }
   // 近づいたら最初の図を枠に入れておく（押す前は、散らかった机の絵が止まって見える）
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); mountFig(figW[0], FIG_OPT); } }, { rootMargin: '60% 0px' }).observe($('#waza'));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); figOf(figW[0]); } }, { rootMargin: '60% 0px' }).observe($('#waza'));
   cmds.forEach((c, i) => {
     c.addEventListener('click', () => { wazaStarted = true; useWaza(i, false); });
     c.addEventListener('keydown', (e) => {
