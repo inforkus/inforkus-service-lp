@@ -1,1 +1,86 @@
-/* service の節の見た目 */
+/* service の節の見た目：言葉が困りごとを演じる3つの見せ場＋頼める仕事 */
+#service{padding-bottom:clamp(64px,7.6vw,112px)}
+.service-act{position:relative;height:clamp(520px,calc(100svh - var(--hd)),900px);overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none}
+.service-act--pile{margin-top:calc(clamp(26px,3.6vw,52px) * -1)}
+.service-act--wall{background:var(--ink);color:#fff}
+.service-act--shelf{background:var(--akari);color:#fff}
+.service-act__stage{position:absolute;inset:0;z-index:1}
+.service-act__stage>*{position:absolute;left:0;top:0;transform-origin:0 0}
+/* 上：困りごと（押すと、できることに替わる） */
+.service-act__hd{position:absolute;z-index:3;top:clamp(20px,3.4vh,36px);left:0;right:0;width:min(100% - var(--gut) * 2,1240px);margin:auto;display:flex;align-items:baseline;gap:4px 20px;pointer-events:none}
+.service-act__t{flex:none;font:900 clamp(26px,2.5vw,36px)/1.2 var(--jp)}
+.service-act__say{display:grid;font:700 clamp(16px,1.4vw,20px)/1.5 var(--jp)}
+.service-act__say>span{grid-area:1/1;transition:opacity .3s}
+.service-act__b,.is-done .service-act__a{opacity:0;visibility:hidden}
+.is-done .service-act__b{opacity:1;visibility:visible}
+/* 下：押すボタン */
+.service-act__ft{position:absolute;z-index:4;left:0;right:0;bottom:clamp(24px,4vh,38px);display:flex;justify-content:center}
+.service-btn{min-width:236px;height:78px;padding:0 40px;border:3px solid var(--ink);border-radius:999px;background:var(--green);color:#fff;font:900 30px/1 var(--jp);box-shadow:0 8px 0 var(--ink);transition:transform .14s,box-shadow .14s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.service-act--wall .service-btn{background:var(--akari);border-color:#fff;box-shadow:0 8px 0 #fff}
+.service-act--shelf .service-btn{background:#fff;color:var(--ink)}
+.service-act--shelf :focus-visible,.service-act--wall :focus-visible{outline-color:#fff;outline-offset:14px}
+.service-act--pile :focus-visible{outline-offset:14px}
+.service-act .service-btn:focus-visible{border-radius:999px}
+@media (hover:hover){.service-btn:hover{transform:translateY(3px);box-shadow:0 5px 0 var(--ink)}.service-act--wall .service-btn:hover{box-shadow:0 5px 0 #fff}}
+.service-act .service-btn:active{transform:translateY(8px);box-shadow:0 0 0 var(--ink)}
+.is-done .service-btn{font-size:20px}
+/* 演じる字 */
+.service-g{font-family:var(--jp);font-weight:900;line-height:1;white-space:pre;text-align:center}
+.service-g>i{display:block;width:1em;height:1em;margin:-.5em 0 0 -.5em;font-style:normal}
+.service-img{display:block;max-width:none}
+.service-floor{height:4px;background:currentColor;border-radius:2px}
+.service-dot{font:400 18px/1.6 var(--dot);white-space:pre}
+/* 伝える：文字の壁 */
+.service-ln{white-space:nowrap}
+.service-ln>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.service-ln>span{font-weight:700;font-feature-settings:normal;font-kerning:none;text-align:justify;text-align-last:justify}
+.service-ln>i{background:var(--akari);bottom:-1px;height:auto}
+/* 届ける：棚 */
+.service-board{background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff}
+.service-board>*{position:absolute;margin:0}
+.service-tag{padding:.35em .7em;border-radius:8px;background:var(--ink);color:#fff;font:400 clamp(16px,1.6vw,23px)/1.2 var(--dot);white-space:nowrap}
+.service-tag>b{font-weight:400}
+
+/* ---------- 頼める仕事 ---------- */
+.service-jobs{padding-top:clamp(64px,8vw,120px)}
+.service-jobs__hd{font:900 clamp(31px,4.5vw,66px)/1.2 var(--jp);margin-bottom:clamp(20px,3vw,40px)}
+.service-job{position:relative;display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(24px,3.6vw,56px);border-top:5px solid var(--ink);padding-top:clamp(22px,2.6vw,36px)}
+.service-job__crew{align-self:end;justify-self:center;height:clamp(210px,19vw,270px);width:auto;max-width:none}
+.service-job__main{padding-bottom:clamp(26px,3vw,42px)}
+.service-job__name{margin:0;font:900 clamp(34px,3.75vw,56px)/1.12 var(--jp);font-feature-settings:"palt";word-break:keep-all;overflow-wrap:normal}
+.service-job__p{margin-top:14px;font-weight:500;max-width:32em}
+.service-job__ex{margin-top:12px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.service-job__ex a{font-weight:700;color:var(--green);text-underline-offset:4px}
+.service-job__ex span{display:block}
+.service-job__pw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 20px;align-content:start;padding-bottom:clamp(26px,3vw,42px)}
+.service-pw{justify-self:start;height:max-content;padding:9px 14px 10px;border-radius:6px;font:900 19px/1.1 var(--jp);color:#fff;white-space:nowrap}
+.service-pw--0{background:var(--green)}.service-pw--1{background:var(--ink)}.service-pw--2{background:var(--akari)}
+.service-items{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;line-height:1.9;padding-top:3px}
+.service-items li{white-space:nowrap}
+.service-go{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:18px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform .3s var(--e-back)}
+.service-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--e-back)}
+.service-go:hover svg{transform:translateX(5px)}
+.service-go:active{transform:scale(.97)}
+.service-job--etc .service-job__main{grid-column:1/3}
+.service-job--etc{border-bottom:5px solid var(--ink)}
+@media (max-width:1000px){
+  .service-job{grid-template-columns:minmax(0,1fr) 108px;gap:0 12px}
+  .service-job__main{grid-column:1;grid-row:1;padding-bottom:20px}
+  .service-job__crew{grid-column:2;grid-row:1;align-self:start;height:190px}
+  .service-job__pw{grid-column:1/-1}
+  .service-job--etc .service-job__main{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .service-act__hd{display:block}
+  .service-act__say{margin-top:2px}
+  .service-btn{height:72px;font-size:27px;min-width:220px}
+  .service-dot{font-size:15px}
+  .service-job__name{font-size:35px}
+  .service-job__pw{gap:14px}
+  .service-items{gap:0 16px;font-size:15px}
+}
+/* JS が無いとき：舞台は出さず、文だけを読ませる */
+html:not(.js) .service-act{height:auto;padding:40px 0}
+html:not(.js) .service-act__stage,html:not(.js) .service-act__ft{display:none}
+html:not(.js) .service-act__hd{position:static;display:block}
+html:not(.js) .service-act__b{opacity:1;visibility:visible;grid-area:2/1}
