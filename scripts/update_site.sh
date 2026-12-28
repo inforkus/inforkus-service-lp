@@ -19,7 +19,7 @@ install)
 <key>StandardOutPath</key><string>$LOG</string><key>StandardErrorPath</key><string>$LOG</string>
 </dict></plist>
 P
-  launchctl bootout "gui/$(id -u)/$N" 2>/dev/null; launchctl bootstrap "gui/$(id -u)" "$PL" && echo "入れた：$N（3時間ごと）"; exit;;
+  launchctl bootout "gui/$(id -u)/$N" 2>/dev/null; launchctl bootstrap "gui/$(id -u)" "$PL" && echo "入れた：${N}（3時間ごと）"; exit;;
 uninstall) launchctl bootout "gui/$(id -u)/$N"; rm -f "$PL"; exit;;
 esac
 echo "== $(date '+%F %T')"
