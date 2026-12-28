@@ -79,7 +79,7 @@
     <div class="bar"><i class="js-exp"></i></div>
     <p class="lvpanel__exp">EXP <span class="js-expn">0</span> / <span class="js-expmax">100</span></p>
     <p class="lvpanel__hint">読み進めたり、試したりすると経験値がたまります。</p>
-    <ul class="lvpanel__sk js-skills" aria-label="おぼえたこと"><li class="none">おぼえたことは、まだありません</li></ul>
+    <ul class="lvpanel__sk js-skills" aria-label="おぼえたこと"><li class="none">動画や図を押してみると、ここに増えます</li></ul>
   </div>
   <div class="lvpanel__sec">
     <p class="lvpanel__ttl">BGM</p>
@@ -164,6 +164,8 @@
       <div class="hero__floor">
         <span class="hero__arch" aria-hidden="true"></span>
         <div class="hero3d" id="hero3d" aria-hidden="true"></div>
+        <picture><source media="(hover: none), (pointer: coarse)" srcset="assets/works/hero_laptop.webp"><img class="hero__pc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></picture>
+        <picture><source media="(hover: none), (pointer: coarse)" srcset="assets/works/hero_camera.webp"><img class="hero__cam" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></picture>
         <div class="demo" id="demo">
           <div class="demo__frame" id="demoFrame">
             <video class="demo__v" id="demoV" muted playsinline preload="none" poster="assets/works/MeTJfGFATDo.webp" aria-label="作った動画の見本（音なし・5秒）"></video>
@@ -559,6 +561,5 @@
   </div>
 </footer>
 
-<canvas class="fx" id="fx" aria-hidden="true"></canvas>
 </body>
 </html>

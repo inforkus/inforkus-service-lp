@@ -43,7 +43,7 @@ export function stage(el, { fov = 30, env = 0.75, still = false, shadow = false,
   const loop = (now) => { raf = 0; if (!S.vis || S.dead || document.hidden) return; const dt = clamp((now - last) / 1000, 0, 0.05); last = now; t += dt; S.draw(dt); watch(dt); raf = requestAnimationFrame(loop); };
   S.wake = () => { if (still) S.draw(); else if (!raf && S.vis) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   new ResizeObserver(size).observe(el);
-  new IntersectionObserver(([e]) => { S.vis = e.isIntersecting; S.wake(); }, { rootMargin: '10% 0px' }).observe(el);
+  new IntersectionObserver(([e]) => { S.vis = e.isIntersecting; S.wake(); }, { rootMargin: '0px' }).observe(el);
   document.addEventListener('visibilitychange', S.wake);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); S.dead = true; });
   canvas.addEventListener('webglcontextrestored', () => { S.dead = false; S.draw(); S.wake(); }); // 端末が描画面を取り上げても、戻ったら続きから

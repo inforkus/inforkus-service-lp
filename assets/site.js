@@ -1,4 +1,4 @@
-/* inforkus サイト v012 の動き（立体の図だけ、assets/3d.js の Three.js を使う） */
+/* inforkus サイトの動き。縦のスクロールに合わせて動く処理は置かない（scroll・resize を聞かない）。動くのは「画面に入ったら1回」と「押したとき」だけ */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -10,10 +10,10 @@
      ・action が空のときは、送信ボタンを止めて「フォームは準備中です」と出す */
   const GFORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSepdLgKCwcPGBJKYdjjmpFOfrKvU8FZFDrbHaPdpBKFR_PCcw/formResponse', name: 'entry.627087360', email: 'entry.877501291', kind: 'entry.649553071', msg: 'entry.1438209035' };
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches; // マウスの端末だけ、立体と奥行きの動きを使う
   const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const root = document.documentElement, body = document.body;
-  const hdH = () => $('#hd').offsetHeight;
 
   /* ===== 音：BGM「これもレベルアップ」と効果音 =====
      BGM は押すまで読み込まない（preload=none）。http で開いたときは Web Audio で鳴らす（iPhone は audio 要素の音量を変えられないため） */
@@ -25,7 +25,7 @@
     init() {
       this.bgm.preload = 'none'; this.bgm.loop = true; this.bgm.volume = this.vol; this.bgm.setAttribute('playsinline', '');
       this.bgm.src = 'assets/audio/bgm_koremo_levelup.mp3';
-      $$('.js-snd').forEach((b) => b.addEventListener('click', () => { this.set(!this.on); this.play('confirm', 0.5); }));
+      $$('.js-snd').forEach((b) => b.addEventListener('click', () => { this.set(!this.on); this.play('confirm', 0.5); if (this.on) learn('音つきで読む'); }));
       const saved = localStorage.getItem('ifk-se'); if (saved !== null && saved >= 0 && saved <= 3) this.seLv = +saved;
       $$('#seSeg button').forEach((b) => b.addEventListener('click', () => { this.unlock(); this.setSe(+b.dataset.se); this.play('confirm', 0.6, true); }));
       this.setSe(this.seLv);
@@ -81,16 +81,18 @@
   Sound.init();
   let lastCur = 0;
   const cursorSe = () => { const t = performance.now(); if (Sound.seLv >= 2 && t - lastCur > 120) { lastCur = t; Sound.play('cursor', 0.2); } };
-  $$('.cmd,.hero__cmds a,.filt button,.choice__btns button').forEach((b) => b.addEventListener('mouseenter', cursorSe));
+  if (FINE) $$('.hero__cmds a,.filt button,.choice__btns button').forEach((b) => b.addEventListener('mouseenter', cursorSe));
 
-  /* ===== 粒子（レベルアップ・机が片づいたとき・送信） ===== */
-  const cv = $('#fx'), cx = cv.getContext('2d');
-  let parts = [], raf = 0;
-  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
-  fit(); addEventListener('resize', fit);
+  /* ===== 粒子（押したときだけ）。描く面は、使う間だけ作って、終わったら消す ===== */
+  let parts = [], raf = 0, cv = null, cx = null, sc = 1;
   const COLORS = ['#1C6047', '#C15332', '#F0A27F', '#A7A196', '#8FD0B4'];
   function burst(x, y, n = 60, spread = 9) {
     if (RM) return;
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.className = 'fx'; cv.setAttribute('aria-hidden', 'true');
+      sc = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * sc; cv.height = innerHeight * sc;
+      cx = cv.getContext('2d'); body.appendChild(cv);
+    }
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, s = Math.random() * spread + 2;
       parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, life: 1, size: Math.random() * 6 + 3,
@@ -99,23 +101,26 @@
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function tick() {
-    const d = devicePixelRatio;
     cx.clearRect(0, 0, cv.width, cv.height);
     parts = parts.filter((p) => p.life > 0);
     parts.forEach((p) => {
       p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.vx *= 0.98; p.life -= 0.014; p.rot += 0.1;
       cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c;
-      cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.rot);
-      const s = p.size * d;
+      cx.save(); cx.translate(p.x * sc, p.y * sc); cx.rotate(p.rot);
+      const s = p.size * sc;
       if (p.star) { cx.fillRect(-s, -s / 5, s * 2, s / 2.5); cx.fillRect(-s / 5, -s, s / 2.5, s * 2); }
       else cx.fillRect(-s / 2, -s / 2, s, s);
       cx.restore();
     });
     raf = parts.length ? requestAnimationFrame(tick) : 0;
-    if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+    if (!raf) { cv.remove(); cv = cx = null; }
   }
 
-  /* ===== 経験値とレベル ===== */
+  /* ===== 経験値とレベル =====
+     読み進めて貯まる分は、数字と帯だけを静かに変える。＋EXP の字・LEVEL UP・粒は、押した直後（1.5秒）だけ */
+  let tapAt = -1e9;
+  ['click', 'change'].forEach((t) => document.addEventListener(t, (e) => { if (e.isTrusted) tapAt = performance.now(); }, true));
+  const pressed = () => performance.now() - tapAt < 1500;
   const MSG = ['', '', '新しい見方 を おぼえた！', '焦点の合わせ方 を おぼえた！', '仕組みの力 を手に入れた！',
     '進め方 が わかった！', '次の誰かへ 灯りをわたせるようになった！', 'すべての見方 を マスターした！'];
   const LV = { exp: 0, lv: 1, max: 7, per: 100 };
@@ -125,7 +130,7 @@
   function hud() {
     const inLv = LV.lv >= LV.max ? LV.per : LV.exp - (LV.lv - 1) * LV.per;
     $$('.js-lv').forEach((e) => (e.textContent = LV.lv >= LV.max ? 'MAX' : LV.lv));
-    $$('.js-exp').forEach((e) => (e.style.width = Math.min(100, inLv / LV.per * 100) + '%'));
+    $$('.js-exp').forEach((e) => (e.style.transform = `scaleX(${Math.min(1, inLv / LV.per)})`));
     $$('.js-expn').forEach((e) => (e.textContent = LV.exp));
     $$('.js-expmax').forEach((e) => (e.textContent = Math.min(LV.lv, LV.max - 1) * LV.per));
   }
@@ -139,10 +144,10 @@
   }
   function gain(n) {
     if (LV.lv >= LV.max) return;
-    LV.exp += n; floatExp(n);
+    const loud = pressed(); LV.exp += n; if (loud) floatExp(n);
     const next = Math.min(LV.max, 1 + Math.floor(LV.exp / LV.per));
-    while (LV.lv < next) { queue.push([LV.lv, LV.lv + 1]); LV.lv++; }
-    hud(); runQueue();
+    if (loud && next > LV.lv) queue.push([LV.lv, next]);
+    LV.lv = next; hud(); if (loud) runQueue();
   }
   async function runQueue() {
     if (showing || !queue.length) return;
@@ -164,6 +169,7 @@
     lvup.classList.remove('is-msg');
     showing = false; runQueue();
   }
+  // おぼえたこと：押して試したことだけが、Lv の小窓に増える
   const skills = $('.js-skills'), learned = new Set();
   function learn(name) {
     if (learned.has(name)) return; learned.add(name);
@@ -181,52 +187,23 @@
     guides.set(el, g); return g;
   }
   function addVariants(g) {
-    $$('.g-v', g.body).forEach((e) => e.remove());
     if (RM || NO_VARIANT.includes(g.pose)) return;
     ['blink', 'mh', 'mo'].forEach((k) => {
       const im = new Image(); im.alt = ''; im.className = 'g-v g-' + k; im.decoding = 'async';
       im.src = `assets/guide/${g.pose}_${k}.webp`; g.body.appendChild(im);
     });
   }
-  function blinkLoop(g) {
-    clearTimeout(g.bt);
-    const again = () => { g.bt = setTimeout(() => {
-      if (g.vis && !document.hidden) {
-        g.el.classList.add('is-blink');
-        setTimeout(() => g.el.classList.remove('is-blink'), 130);
-        if (Math.random() < 0.22) setTimeout(() => { g.el.classList.add('is-blink'); setTimeout(() => g.el.classList.remove('is-blink'), 110); }, 300);
-      }
-      again();
-    }, 2200 + Math.random() * 3400); };
-    if (!RM) again();
-  }
-  // 吹き出しに字を手早く出し（すぐ読めるように）、口はせりふの長さだけ動かす
-  async function talk(g, text) {
-    if (!g || !g.say) return;
-    const my = ++g.talking;
-    if (text != null) g.text = text;
-    g.say.textContent = ''; if (g.name) g.say.appendChild(g.name);
-    if (RM) { g.say.appendChild(document.createTextNode(g.text)); g.el.classList.add('is-say'); return; }
-    const chs = [...g.text].map((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; g.say.appendChild(s); return s; });
-    g.el.classList.add('is-say');
-    clearInterval(g.mt); let k = 0; const until = performance.now() + Math.min(2600, 500 + chs.length * 55);
-    g.mt = setInterval(() => { if (my !== g.talking || performance.now() > until) { clearInterval(g.mt); if (my === g.talking) g.el.dataset.m = 0; return; } g.el.dataset.m = [2, 1, 2, 0, 1, 2, 1, 0][k++ % 8]; }, 95);
-    for (let i = 0; i < chs.length; i += 2) {
-      if (my !== g.talking) return;
-      chs[i].classList.add('on'); if (chs[i + 1]) chs[i + 1].classList.add('on');
-      await wait(22);
-    }
-  }
+  // 出たら、せりふは1回で出し、まばたきと口は CSS だけで動かす（見えていない間は止まる）
   function enterGuide(g, delay = 0) {
     if (g.entered) return; g.entered = true;
     setTimeout(() => {
-      g.el.classList.add('is-in'); addVariants(g); blinkLoop(g);
-      setTimeout(() => g.el.classList.add('is-idle'), RM ? 0 : 900);
-      setTimeout(() => talk(g), RM ? 0 : 200);
+      addVariants(g); g.el.style.setProperty('--bk', -(Math.random() * 4).toFixed(2) + 's');
+      g.el.style.setProperty('--tk', Math.max(4, Math.round(Math.min(2600, 500 + g.text.length * 55) / 380)));
+      g.el.classList.add('is-in', 'is-idle', 'is-say');
     }, RM ? 0 : delay);
   }
   const ioGuide = new IntersectionObserver((es) => es.forEach((e) => {
-    const g = guides.get(e.target.closest('[data-guide]')); g.vis = e.isIntersecting;
+    const g = guides.get(e.target.closest('[data-guide]')); g.el.classList.toggle('is-vis', e.isIntersecting);
     if (e.isIntersecting && !('wait' in g.el.dataset)) enterGuide(g);
   }), { threshold: 0.35 });
   $$('[data-guide]').forEach((el) => { const g = makeGuide(el); ioGuide.observe(g.body); });
@@ -241,7 +218,7 @@
     const x = document.createElement('button'); x.type = 'button'; x.className = box.dataset.x || 'wk__x'; x.textContent = '×'; x.setAttribute('aria-label', '再生を閉じる');
     box.append(x, f); // 閉じるボタンを先に置く（キーボードで、すぐ閉じられる・Tab で動画へ進める）
     Sound.hold(); Sound.play('confirm', 0.5);
-    if (!playedOnce) { playedOnce = true; gain(30); }
+    if (!playedOnce) { playedOnce = true; learn('動画を その場で見る'); gain(30); }
     closePlayer = () => { f.remove(); x.remove(); closePlayer = null; Sound.release(); onClose && onClose(); };
     x.addEventListener('click', () => { const c = closePlayer; c && c(); });
     x.focus({ preventScroll: true });
@@ -292,7 +269,7 @@
     setDemoMeta();
   }
   new IntersectionObserver(([e]) => {
-    demoVis = e.isIntersecting;
+    demoVis = e.isIntersecting; hero.classList.toggle('is-off', !demoVis);
     if (!demoStarted || demoYT || RM) return;
     if (demoVis) dv.play().catch(() => {}); else dv.pause();
     dots.forEach((d) => (d.style.animationPlayState = demoVis ? 'running' : 'paused'));
@@ -310,7 +287,7 @@
   });
 
   // マウスの位置で、舞台に奥行きを付ける（PC だけ）
-  if (!RM && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  if (!RM && FINE) {
     const st = $('#heroStage'); let pr = 0;
     hero.addEventListener('pointermove', (e) => {
       if (pr) return;
@@ -358,7 +335,7 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); ioRv.unobserve(e.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
   $$('[data-rv],#railBox,#wideBox').forEach((el) => ioRv.observe(el));
-  $('#desk').addEventListener('transitionend', () => $('#desk').classList.add('is-ready'), { once: true });
+
   const ioExp = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { gain(+e.target.dataset.exp); ioExp.unobserve(e.target); }
   }), { rootMargin: '0px 0px -35% 0px' });
@@ -379,7 +356,9 @@
   const jst = (at) => new Date(new Date(at).getTime() + 9 * 36e5); // 見る人の時間帯に関わらず、日本の日付で出す
   const day = (at) => { const d = jst(at); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
   const isNew = (at) => Date.now() - new Date(at) < 48 * 36e5;
-  const thumb = (id) => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
+  // 表紙は、出す大きさに合う物を読む（スマホで 1280×720 をまとめて復号しない）
+  const thumb = (id, size = 'hq720') => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+  const COVER = FINE ? 'hq720' : 'sddefault';
 
   /* ===== 作品：新しい順に並べる・送る・絞る・その場で再生 ===== */
   const rail = $('#rail'), railBox = $('#railBox'), wideBox = $('#wideBox'), mvBox = $('#mvBox'), railProg = $('#railProg');
@@ -400,7 +379,7 @@
   function card(v, wide, n) {
     const li = el('li', wide ? 'wk wk--wide' : 'wk'); li.dataset.cat = wide ? 'long' : 'short'; li.dataset.id = v.id; li.style.setProperty('--n', Math.min(n, 8));
     const a = el('a', 'wk__a'); a.href = `https://youtu.be/${v.id}`; a.target = '_blank'; a.rel = 'noopener';
-    const cv = el('span', 'wk__cv'), im = el('img'); im.alt = ''; im.width = 1280; im.height = 720; im.dataset.src = thumb(v.id);
+    const cv = el('span', 'wk__cv'), im = el('img'); im.alt = ''; im.decoding = 'async'; im.width = 1280; im.height = 720; im.dataset.src = thumb(v.id, wide ? COVER : 'hq720'); // 縦の動画は、枠の外が切れて幅 405 になるので大きい方
     im.addEventListener('error', () => { if (!im.dataset.fb) { im.dataset.fb = 1; im.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; } });
     cv.append(im); const tag = el('span', 'wk__tag' + (isNew(v.at) ? ' is-new' : '')); if (isNew(v.at)) tag.append(el('b', '', 'NEW'));
     tag.append(el('time', '', day(v.at))); tag.lastChild.dateTime = v.at;
@@ -411,13 +390,15 @@
     rail.replaceChildren(...S.map((v, i) => card(v, false, i))); $('#wideList').replaceChildren(...W.map((v, i) => card(v, true, i)));
     const cards = [...rail.children, ...$('#wideList').children]; cards.forEach(bindCard);
     const railStep = () => { const v = rail.children; return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : rail.clientWidth; };
+    let rw = 0;
     const onRail = () => {
-      const max = rail.scrollWidth - rail.clientWidth, per = rail.clientWidth / rail.scrollWidth;
-      railProg.style.width = Math.min(100, per * 100) + '%'; railProg.style.left = (max > 0 ? rail.scrollLeft / max : 0) * (100 - per * 100) + '%';
+      const max = rail.scrollWidth - rail.clientWidth, w = Math.min(1, rail.clientWidth / rail.scrollWidth);
+      if (rw !== w) { rw = w; railProg.style.width = w * 100 + '%'; }
+      railProg.style.transform = `translateX(${(max > 0 ? rail.scrollLeft / max : 0) * (100 / w - 100)}%)`;
       rPrev.disabled = rail.scrollLeft < 4; rNext.disabled = rail.scrollLeft > max - 4;
     };
-    rail.addEventListener('scroll', () => requestAnimationFrame(onRail), { passive: true });
-    addEventListener('resize', onRail);
+    let rr = 0; rail.addEventListener('scroll', () => { rr ||= requestAnimationFrame(() => { rr = 0; onRail(); }); }, { passive: true }); // 横送りの線だけ
+    new ResizeObserver(onRail).observe(rail);
     [rPrev, rNext].forEach((b) => b.addEventListener('click', () => { const n = Math.max(1, Math.floor(rail.clientWidth / railStep()) - 1); rail.scrollBy({ left: +b.dataset.dir * railStep() * n, behavior: RM ? 'auto' : 'smooth' }); Sound.play('cursor', 0.25); }));
     rail.addEventListener('keydown', (e) => {
       if (e.target !== rail) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
@@ -434,7 +415,7 @@
       if (!RM) [railBox, wideBox, mvBox].filter((x) => !x.hidden).forEach((x) => x.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' }));
     }));
     // 表紙は近づいてから読む
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } }), { rootMargin: '1200px 700px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } }), { rootMargin: FINE ? '1200px 700px' : '700px 0px', scrollMargin: FINE ? '0px 700px' : '0px 260px' });
     cards.forEach((c) => io.observe(c));
   }
   ytData.then(initWorks).catch(() => { [railBox, wideBox].forEach((x) => (x.hidden = true)); $('#worksErr').hidden = false; });
@@ -476,7 +457,7 @@
     box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', o.label + '（左右の矢印キーで、日ごとの値を読めます）'); paint();
     let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; paint(); } }).observe(box);
   }
-  const countUp = (e, to) => { if (RM) { e.textContent = num(to); return; } const t0 = performance.now(), f = (t) => { const k = clamp((t - t0) / 1300), q = 1 - Math.pow(1 - k, 4); e.textContent = num(Math.round(to * q)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const countUp = (e, to) => { if (RM || !FINE) { e.textContent = num(to); return; } const t0 = performance.now(), f = (t) => { const k = clamp((t - t0) / 1300), q = 1 - Math.pow(1 - k, 4); e.textContent = num(Math.round(to * q)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   function initDash(d) {
     const last28 = d.days.slice(-28).reduce((a, r) => a + r[1], 0), vals = { subs: d.subs, views: d.views, videos: d.videos, last28 };
     const dash = $('#dash'), sd = d.subsDays, ref = sd[Math.max(0, sd.length - 29)], up = d.subs - ref[1];
@@ -486,13 +467,14 @@
     chart($('#chtSubs'), sd, { unit: '人', line: true, label: `登録者の推移の折れ線グラフ。いまは ${num(d.subs)}人` });
     $('#popList').replaceChildren(...d.popular.filter(okId).map((v) => {
       const li = el('li'), a = el('a'); a.href = `https://youtu.be/${v.id}`; a.target = '_blank'; a.rel = 'noopener';
-      const im = el('img'); im.src = thumb(v.id); im.alt = ''; im.loading = 'lazy'; im.width = 1280; im.height = 720; if (v.short) im.className = 'is-tall';
+      const im = el('img'); im.src = thumb(v.id, 'mqdefault'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 320; im.height = 180; if (v.short) im.className = 'is-tall';
       const c = el('span', 'pop__im'); c.append(im); a.append(c, el('span', 'pop__t', v.t), el('span', 'pop__n', num(v.views) + '回')); li.append(a); return li;
     }));
     const u = jst(d.updated); $('#dashAt').textContent = `${u.getUTCMonth() + 1}/${u.getUTCDate()} ${u.getUTCHours()}:${String(u.getUTCMinutes()).padStart(2, '0')} に更新。日ごとの再生は、YouTube の集計に合わせて2〜3日おくれて入ります。`;
     const tb = el('table'), hd = el('tr'), by = new Map(sd); ['日付', '再生', '登録者'].forEach((t) => { const h = el('th', '', t); h.scope = 'col'; hd.append(h); }); tb.append(hd);
     [...d.days].reverse().forEach((r) => { const tr = el('tr'); tr.append(el('td', '', md(r[0])), el('td', '', num(r[1])), el('td', '', by.has(r[0]) ? num(by.get(r[0])) : '—')); tb.append(tr); }); $('#dashTbl').append(tb);
-    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); dash.classList.add('is-in'); $$('[data-num]', dash).forEach((n) => countUp(n, vals[n.dataset.num])); }, { threshold: 0.2 }).observe(dash);
+    if (!FINE) $$('[data-num]', dash).forEach((n) => countUp(n, vals[n.dataset.num])); // スマホは、見える前に数字を入れておく
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); dash.classList.add('is-in'); if (FINE) $$('[data-num]', dash).forEach((n) => countUp(n, vals[n.dataset.num])); }, { threshold: 0.2 }).observe(dash);
   }
   ytData.then(initDash).catch(() => { $('#channel').hidden = true; $$('a[href="#channel"]').forEach((a) => (a.parentNode.tagName === 'LI' ? a.parentNode : a).remove()); });
 
@@ -508,144 +490,16 @@
     }));
   }).catch(() => {});
 
-  /* ===== 図（まいの図解）をつなぐ。無いときは文の代わりを見せたままにする ===== */
-  const Figs = window.InforkusFigs;
-  function mountFig(el, opts) {
-    if (!Figs || !Figs.mount || el._fig) return el._fig || null;
-    try { el._fig = Figs.mount(el, el.dataset.fig, opts) || null; if (el._fig) el.classList.add('is-mounted'); } catch (err) { el._fig = null; }
-    return el._fig;
+  /* ===== 最初の画面の立体（マウスの端末だけ。指の端末は、書き出した絵を重ねる） ===== */
+  async function start3() {
+    const m = await import('./3d.js?v=014').catch(() => null);
+    if (m && m.mount($('#hero3d'), { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM })) $('#heroStage').classList.add('is-3d');
   }
-  const scenesOf = (name, fallback) => (Figs && Figs.meta && Figs.meta[name] && Figs.meta[name].scenes) || fallback;
+  if (FINE) (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => Promise.race([new Promise((r) => dv.addEventListener('playing', r, { once: true })), wait(2600)]).then(start3), { timeout: 2500 });
+  $$('.hero__cmds a').forEach((a) => a.addEventListener('click', () => Sound.play('confirm', 0.4)));
 
-  /* ===== できること：机を3つの技で片づける ===== */
-  const desk = $('#desk'), cmds = $$('.cmd'), figW = [0, 1, 2].map((i) => $('#figW' + i));
-  const chips = $$('.chips li'), deskMsg = $('#deskMsg'), wazaSay = $('#wazaSay');
-  // 小窓の一言と、図の下の吹き出しは、すぐ読めるように一度に出す（出るときだけ小さく動く）
-  const say = (el, text) => { el.textContent = text; el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); };
-  const done = [false, false, false]; let curW = -1, wazaVis = false, wazaStarted = false, pendingW = null;
-  const FIG_OPT = { theme: 'light', bg: '#ffffff', autoplay: false };
-  function showFig(i) {
-    figW.forEach((el, k) => { if (k !== i) { el.hidden = true; el._fig && el._fig.pause && el._fig.pause(); } });
-    const el = figW[i]; el.hidden = false;
-    el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap');
-    figOf(el).then((f) => { if (f && curW === i && wazaVis) (f.replay || f.play).call(f); });
-  }
-  // 図は立体で出す（読み込みは1回だけ）。立体を描けない端末では平らな図、動きを減らす設定では見せ場の1枚
-  const figOf = (el) => (el._p ||= mount3(el, el.dataset.fig, { still: RM }, FIG_OPT));
-  function useWaza(i, auto) {
-    curW = i;
-    cmds.forEach((c, k) => { c.setAttribute('aria-pressed', k === i); c.classList.remove('is-wait'); });
-    showFig(i);
-    let d = 0; chips.forEach((c) => { const on = +c.dataset.w === i; c.classList.toggle('is-lit', on); if (on) c.style.setProperty('--d', d++ % 8); });
-    say(wazaSay, cmds[i].dataset.say);
-    Sound.play('confirm', 0.5);
-    if (done[i]) return;
-    done[i] = true; cmds[i].classList.add('is-done');
-    const left = done.filter((x) => !x).length, pct = Math.round(left / 3 * 100);
-    $('#deskBar').style.width = pct + '%'; $('#deskN').textContent = pct;
-    setTimeout(() => Sound.play('skill', 0.4), 350);
-    if (left) {
-      cmds.forEach((c, k) => c.classList.toggle('is-wait', !done[k]));
-      say(deskMsg, auto ? 'あかりの「整える」！ ひとつ 片づいた。のこり 2つも えらんでください。' : `「${$('b', cmds[i]).textContent}」で ひとつ 片づいた。のこり ${left}つ。`);
-    } else clearDesk();
-  }
-  async function clearDesk() {
-    await wait(1100);
-    desk.classList.add('is-clear'); $('#deskLb').textContent = 'すっきり！';
-    cmds.forEach((c) => c.classList.remove('is-wait'));
-    Sound.play('clear', 0.6);
-    const r = desk.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 70, 8);
-    say(deskMsg, 'すっきり 片づいた！ 「自由な時間」を 手に入れた！');
-    await wait(600); Sound.play('item', 0.6);
-    learn('自由な時間'); gain(100);
-  }
-  // 近づいたら最初の図を枠に入れておく（押す前は、散らかった机の絵が止まって見える）
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); figOf(figW[0]); } }, { rootMargin: '60% 0px' }).observe($('#waza'));
-  cmds.forEach((c, i) => {
-    c.addEventListener('click', () => { wazaStarted = true; useWaza(i, false); });
-    c.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cmds[(i + (e.key === 'ArrowDown' ? 1 : -1) + 3) % 3].focus(); }
-    });
-  });
-  new IntersectionObserver(([e]) => {
-    wazaVis = e.isIntersecting;
-    const f = curW >= 0 && figW[curW]._fig;
-    if (f) { if (wazaVis) f.play && f.play(); else f.pause && f.pause(); }
-    // 見えたら、あかりが最初の技を使って見せる（最初の画面の「整える・伝える・届ける」から来たときは、その技）
-    if (wazaVis && !wazaStarted) { wazaStarted = true; const k = pendingW == null ? 0 : pendingW; setTimeout(() => useWaza(k, pendingW == null), RM ? 0 : 1300); }
-    else if (wazaVis && pendingW != null) { useWaza(pendingW, false); }
-    if (wazaVis) pendingW = null;
-  }, { threshold: 0.4 }).observe($('#wazaScreen'));
-  $$('[data-waza-go]').forEach((a) => a.addEventListener('click', () => { pendingW = +a.dataset.wazaGo; Sound.play('confirm', 0.4); }));
-
-  /* ===== 画面に固定して、スクロールで進む図（名前の由来・進め方） ===== */
-  const ORIGIN_SC = [0, 1, 2, 3].map((i) => ({ from: i / 4, to: (i + 1) / 4, peak: (i + 0.55) / 4 }));
-  const MICHI_SC = [0, 1, 2, 3, 4, 5].map((i) => ({ from: i * 0.155, to: i < 5 ? (i + 1) * 0.155 : 1 }));
-  const G3 = () => (G3.p ||= import('./3d.js?v=013').catch(() => null)); // 立体の図は、近づいてから読む
-  const noGL = !(() => { try { return document.createElement('canvas').getContext('webgl2'); } catch (e) { return null; } })();
-  async function mount3(figEl, name, o3, o2) {
-    const m = noGL ? null : await G3(), f = m && m.mount(figEl, name, o3);
-    if (f) { figEl._fig = f; figEl.classList.add('is-mounted'); return f; }
-    return o2 ? mountFig(figEl, o2) : null;
-  }
-  function pinned(o) {
-    const track = $(o.track), stage = $(o.stage), figEl = $(o.fig), items = $$(o.items), dotsEl = o.dots ? $$(o.dots) : [];
-    const sc = o.scenes;
-    let cur = -1, near = false, fig = null;
-    const ready = () => (figEl._wait ||= mount3(figEl, o.name, {}, o.opt).then(async (f) => { fig = f; upd(); if (f && f.warm) await f.warm(); }));
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !RM) { ready(); upd(); } }, { rootMargin: '110% 0px 110% 0px' }).observe(track);
-    const upd = () => {
-      if (!near || RM) return;
-      const r = track.getBoundingClientRect(), total = r.height - stage.offsetHeight;
-      if (total <= 0) return;
-      const p = clamp((hdH() - r.top) / total);
-      if (fig) fig.setProgress(p);
-      let k = sc.findIndex((s) => p < s.to); if (k < 0) k = sc.length - 1;
-      items.forEach((it, i) => {
-        const f = clamp((p - sc[i].from) / (sc[i].to - sc[i].from));
-        if (dotsEl[i]) dotsEl[i].style.setProperty('--f', f.toFixed(3));
-      });
-      stage.classList.toggle('is-end', p >= (o.end || 2) && stage.clientWidth / stage.offsetHeight > 1.05);
-      if (k !== cur) { cur = k; items.forEach((it, i) => it.classList.toggle('is-cur', i === k)); if (o.onScene) o.onScene(k, p); }
-      if (o.onProg) o.onProg(p, sc);
-    };
-    upd.ready = ready; return upd;
-  }
-  const originCaps = $$('#originCaps .ocap'), gotSkill = new Set();
-  const updOrigin = pinned({ name: 'origin', track: '#originTrack', stage: '#originStage', fig: '#figOrigin', items: '#originCaps .ocap', dots: '.origin__dots li', scenes: ORIGIN_SC,
-    opt: { theme: 'dark', bg: '#2B2825' },
-    onProg: (p, sc) => originCaps.forEach((c, i) => {
-      const name = c.dataset.skill;
-      if (name && !gotSkill.has(i) && p >= (sc[i].peak || sc[i].to)) { gotSkill.add(i); learn(name); gain(20); Sound.play('skill', 0.4); }
-    }) });
-  const updFlow = pinned({ name: 'flow', end: 0.945, track: '#flowTrack', stage: '#flowStage', fig: '#figMichi', items: '#steps .step', scenes: MICHI_SC, opt: { theme: 'light', bg: '#ffffff' },
-    onScene: (k) => { if (k > 0) Sound.play('cursor', 0.25); $$('#flowNav button').forEach((b, i) => { b.classList.toggle('is-cur', i === k); b.classList.toggle('is-done', i < k); }); } });
-  $$('#flowNav button').forEach((b) => b.addEventListener('click', () => { const t = $('#flowTrack'), r = t.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - hdH() + (r.height - $('#flowStage').offsetHeight) * (+b.dataset.k * 0.155 + 0.06), behavior: RM ? 'auto' : 'smooth' }); }));
-  // 動きを減らす設定：完成の1枚を出す（固定はしない）
-  if (RM) { mount3($('#figOrigin'), 'origin', { still: true }, { theme: 'dark', bg: '#2B2825' }); mount3($('#figMichi'), 'flow', { still: true }, { theme: 'light', bg: '#ffffff' }); }
-  // 最初の画面の立体（スマホとノートPC）。見本の動画が流れ始めてから、手の空いたときに読む
-  const start3 = () => mount3($('#hero3d'), 'hero', { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM }).then((f) => { if (f) $('#heroStage').classList.add('is-3d'); (window.requestIdleCallback || setTimeout)(warm3); });
-  // 固定する2つの場面は、近づく前の手の空いたときに、1つずつ用意しておく
-  const warm3 = async () => { if (RM) return; for (const p of [updOrigin, updFlow]) { await p.ready(); await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 400))); } };
-  (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => (noGL ? null : Promise.race([new Promise((r) => dv.addEventListener('playing', r, { once: true })), wait(2600)]).then(start3)), { timeout: 2500 });
-
-  /* ===== 節の切り替わり：次の面が角丸の札で上がってきて、画面いっぱいに収まる ===== */
-  const secs = $$('.sec');
-  let sRaf = 0;
-  const onScroll = () => {
-    sRaf = 0;
-    const vh = innerHeight;
-    if (!RM) secs.forEach((s) => {
-      const t = s.getBoundingClientRect().top;
-      if (t > vh + 50 || t < -vh) { if (s._d !== 1 && t < 0) { s._d = 1; s.style.setProperty('--dock', 1); } return; }
-      const d = clamp((vh - t) / (vh * 0.62)); const e = 1 - Math.pow(1 - d, 3);
-      if (s._d !== e) { s._d = e; s.style.setProperty('--dock', e.toFixed(3)); }
-    });
-    updOrigin(); updFlow();
-  };
-  addEventListener('scroll', () => { if (!sRaf) sRaf = requestAnimationFrame(onScroll); }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  /* ===== 節の動き（assets/sec/ の3つ）が使う道具 ===== */
+  window.INF = { play: (name, vol) => Sound.play(name, vol), gain, learn, RM };
 
   /* ===== メニュー ===== */
   const menu = $('#menu'), menuBtn = $('#menuBtn');
@@ -671,7 +525,7 @@
   });
 
   /* ===== MV を見にいく：BGM を止めてから開く ===== */
-  $$('.js-mv').forEach((a) => a.addEventListener('click', () => { if (Sound.on) Sound.set(false); gain(10); }));
+  $$('.js-mv').forEach((a) => a.addEventListener('click', () => { if (Sound.on) Sound.set(false); learn('MV を見にいく'); gain(10); }));
 
   /* ===== Lv と BGM の小窓 ===== */
   const lvPanel = $('#lvPanel');
