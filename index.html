@@ -367,40 +367,54 @@
 <!-- ▲SERVICE ここまで -->
 
 <!-- ▼ORIGIN ここから（この中だけを書き換える） -->
-<!-- ===== 名前の由来と考え方（まいの図 origin。画面に固定してスクロールで進む） ===== -->
-<section class="sec sec--ink origin" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
-  <div class="origin__track" id="originTrack">
-    <div class="origin__stage" id="originStage">
-      <div class="origin__figbox">
-        <div class="fig fig--origin" id="figOrigin" data-fig="origin" role="img" aria-label="散らばった物の中の一枚にレンズの焦点が合い、そこから道が分かれて広がり、集まった中心に灯りがともる図"><div class="fig__alt"><p class="fig__alt-t">inforkus（インフォーカス）</p><p>散らばった中から一点に焦点を合わせ、そこから道が分かれて広がり、核になる情報が見つかる。三つの言葉が重なって、inforkus の名前になります。</p></div></div>
-      </div>
-      <header class="origin__hd wrap">
-        <p class="sh__en">Name &amp; Thinking</p>
-        <h2 class="origin__h">名前の由来と、考え方。</h2>
-      </header>
-      <ol class="origin__caps wrap" id="originCaps">
-        <li class="ocap is-cur" data-skill="視点の上げ下げ"><p class="ocap__no">01</p><p class="ocap__en" lang="en">Focus</p><h3 class="ocap__ja">焦点を合わせる</h3><p class="ocap__p">散らばった情報から、見るべき一点を決める。寄って、引いて、また見ます。</p></li>
-        <li class="ocap" data-skill="形にする力"><p class="ocap__no">02</p><p class="ocap__en" lang="en">Fork us</p><h3 class="ocap__ja">分かれて、広がる</h3><p class="ocap__p">その一点から、別の見方へ道を広げる。図・動き・言葉で、形にします。</p></li>
-        <li class="ocap" data-skill="変えない核"><p class="ocap__no">03</p><p class="ocap__en" lang="en">Info</p><h3 class="ocap__ja">核となる情報</h3><p class="ocap__p">集めて、広げる。その往復の中で、変えない核が見つかります。</p></li>
-        <li class="ocap ocap--name"><h3 class="sr">三つを、ひとつの名前に</h3>
-          <div class="word" role="img" aria-label="inforkus の文字のうち、はじめの4文字が Info、3文字目からの6文字が Fork us。fo の2文字が重なっている">
-            <p class="word__b word__b--info"><b>Info</b><span>核となる情報</span></p>
-            <p class="word__l" lang="en" aria-hidden="true"><i>i</i><i>n</i><i>f</i><i>o</i><i>r</i><i>k</i><i>u</i><i>s</i></p>
-            <p class="word__b word__b--fork"><b>Fork us</b><span>分かれて、広がる</span></p>
-          </div>
-          <p class="word__yomi">読みは「イン<em>フォーカス</em>」。<span class="nb">声に出すと、Focus も聞こえます。</span></p>
-        </li>
-      </ol>
-      <ol class="origin__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+<!-- ===== 名前の由来（まいの彫刻 origin。正面で INFO、横で FORK と読める。指で回す。固定しない） ===== -->
+<section class="sec sec--ink origin-sec" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
+  <header class="origin-hd wrap">
+    <p class="sh__en">Name &amp; Thinking</p>
+    <h2 class="origin-h">名前の由来は、<span class="nb">回すと分かる。</span></h2>
+    <p class="origin-lead">4つのかたまりを、横に回してみてください。<span class="nb">角度が合うと、言葉になります。</span></p>
+  </header>
+
+  <div class="origin-stage" id="originStage" tabindex="0" role="group" aria-label="文字の彫刻。正面から見ると INFO、横から見ると FORK と読める。左右の矢印キーか、下のボタンで向きを変えられる">
+    <div class="origin-flat" aria-hidden="true"><b lang="en">INFO</b><i>正面</i><b lang="en" class="origin-flat__f">FORK</b><i>横</i></div>
+    <div class="origin-af" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="origin-tag" aria-hidden="true"><b lang="en">Focus</b>焦点が合った</p>
+    <div class="origin-say" aria-live="polite">
+      <p class="origin-say__i origin-say__i--blur">…まだ、何の形か分からない。</p>
+      <p class="origin-say__i origin-say__i--info"><small>正面から見ると</small><b lang="en">Info</b><span>核となる情報</span></p>
+      <p class="origin-say__i origin-say__i--fork"><small>横から見ると</small><b lang="en">Fork us</b><span>分かれて、広がる</span></p>
     </div>
   </div>
-  <!-- 締め：本人（ふら）の言葉 -->
-  <div class="origin__end wrap">
-    <div class="torchsay rv" data-rv><img src="assets/crew/torch_left.webp" alt="inforkus のマスコット、トーチ" width="354" height="420" loading="lazy"><p class="torchsay__p"><b>トーチ</b>inforkus のマスコットです。Fork・Hawk・Focus をつなぐ、灯りの尾をもつ鷹です。</p></div>
-    <blockquote class="quote">
-      <p class="quote__who rv" data-rv>ふら<small>inforkus を作っている本人</small></p>
-      <p class="quote__t rv-mask" data-rv><span class="ln"><span>ふと気になったことに近づいて見つめ、</span></span><span class="ln"><span>少し引いて眺めてみる。</span></span></p>
-      <p class="quote__t quote__t--2 rv-mask" data-rv style="--i:3"><span class="ln"><span>すると、別の出来事がつながったり、</span></span><span class="ln"><span>当たり前だと思っていたことが</span></span><span class="ln"><span>違って見えたりします。</span></span></p>
+  <div class="origin-ctl wrap">
+    <button type="button" class="origin-btn" data-to="info" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg>正面から</button>
+    <p class="origin-hint" aria-hidden="true">指で、横に回す</p>
+    <button type="button" class="origin-btn origin-btn--f" data-to="fork" aria-pressed="false">横から<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+  </div>
+
+  <ol class="origin-facts wrap">
+    <li class="origin-fact origin-fact--info" data-k="info"><p class="origin-fact__en" lang="en">Info</p><h3 class="origin-fact__ja">核となる情報</h3><p class="origin-fact__p">正面から読める言葉。集めて、広げる。その往復の中で、変えない核が見つかります。</p></li>
+    <li class="origin-fact origin-fact--fork" data-k="fork"><p class="origin-fact__en" lang="en">Fork us</p><h3 class="origin-fact__ja">分かれて、広がる</h3><p class="origin-fact__p">横から読める言葉。ひとつの点から、別の見方へ道を広げます。</p></li>
+    <li class="origin-fact origin-fact--focus" data-k="focus"><p class="origin-fact__en" lang="en">Focus</p><h3 class="origin-fact__ja">焦点を合わせる</h3><p class="origin-fact__p">かたまりが言葉に変わる、あの一瞬のこと。寄って、引いて、また見ます。</p></li>
+  </ol>
+
+  <div class="origin-name wrap" id="originName">
+    <h3 class="origin-name__h">2つの言葉を、<span lang="en">fo</span> で重ねる。</h3>
+    <div class="origin-name__g" role="img" aria-label="INFO と FORK US を、F と O の2文字で重ねると、inforkus になる">
+      <i class="origin-name__band"></i>
+      <p class="origin-name__r origin-name__r--a" lang="en"><b>I</b><b>N</b><b>F</b><b>O</b><span lang="ja">核となる情報</span></p>
+      <p class="origin-name__r origin-name__r--b" lang="en"><span lang="ja">分かれて、<br>広がる</span><b>F</b><b>O</b><b>R</b><b>K</b><b>U</b><b>S</b></p>
+      <p class="origin-name__r origin-name__r--c" lang="en"><b>i</b><b>n</b><b>f</b><b>o</b><b>r</b><b>k</b><b>u</b><b>s</b></p>
+    </div>
+    <p class="origin-name__yomi">読みは「イン<em>フォーカス</em>」。<span class="nb">声に出すと、Focus も聞こえます。</span></p>
+  </div>
+
+  <!-- 締め：トーチのひと言と、本人（ふら）の言葉 -->
+  <div class="origin-end wrap">
+    <div class="origin-torch"><img src="assets/sec/img/origin_torch.webp" alt="inforkus のマスコット、トーチ" width="354" height="420" loading="lazy"><p class="origin-torch__p"><b>トーチ</b>inforkus のマスコットです。Fork・Hawk・Focus をつなぐ、灯りの尾をもつ鷹です。</p></div>
+    <blockquote class="origin-quote">
+      <p class="origin-quote__t"><span class="nb">ふと気になったことに</span><span class="nb">近づいて見つめ、</span><span class="nb">少し引いて眺めてみる。</span></p>
+      <p class="origin-quote__t origin-quote__t--2"><span class="nb">すると、別の出来事が</span><span class="nb">つながったり、</span><span class="nb">当たり前だと思っていたことが</span><span class="nb">違って見えたりします。</span></p>
+      <p class="origin-quote__who">ふら<small>inforkus を作っている本人</small></p>
     </blockquote>
   </div>
 </section>
