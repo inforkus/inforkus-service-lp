@@ -500,7 +500,7 @@
 
   /* ===== 最初の画面の立体（マウスの端末だけ。指の端末は、書き出した絵を重ねる） ===== */
   async function start3() {
-    const m = await import('./3d.js?v=015').catch(() => null);
+    const m = await import('./3d.js?v=016').catch(() => null);
     if (m && m.mount($('#hero3d'), { frame, video: () => $('.demo__next.is-in') || dv, data: ytData, still: RM })) $('#heroStage').classList.add('is-3d');
   }
   if (FINE) (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => Promise.race([new Promise((r) => dv.addEventListener('playing', r, { once: true })), wait(2600)]).then(start3), { timeout: 2500 });

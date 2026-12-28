@@ -181,3 +181,14 @@
   .origin-sec *,.origin-sec *::before,.origin-sec *::after{animation:none!important}
   .origin-js .origin-facts .origin-fact:not(.is-on){opacity:0!important;transform:none!important}
 }
+/* PC：彫刻の下を詰め、名前の図は見出しと横に並べる */
+@media (min-width:1001px){
+  .origin-sec{padding-bottom:clamp(56px,6vw,84px)}
+  .origin-js .origin-facts{margin-top:20px}
+  .origin-js .origin-fact__en,.origin-js .origin-fact__ja{display:none}
+  .origin-js .origin-fact__p{margin-top:0;font-size:16px}
+  .origin-name{--c:clamp(52px,5.2vw,76px);grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h g" "y g";column-gap:clamp(32px,5vw,88px);justify-items:start;margin-top:clamp(48px,5vw,72px)}
+  .origin-name__h{grid-area:h;align-self:end}.origin-name__g{grid-area:g;margin-top:0}.origin-name__yomi{grid-area:y;align-self:start;margin-top:14px;text-align:left;font-size:18px}
+  .origin-end{margin-top:clamp(48px,5vw,72px)}
+  .origin-quote__t{font-size:clamp(20px,1.9vw,28px)}
+}
