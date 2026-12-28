@@ -396,7 +396,7 @@
 <!-- ▲SERVICE ここまで -->
 
 <!-- ▼ORIGIN ここから（この中だけを書き換える） -->
-<!-- ===== 名前の由来（まいの彫刻 origin。正面で INFO、横で FORK と読める。指で回す。固定しない） ===== -->
+<!-- ===== 名前の由来（まいの彫刻 origin。正面で INFO、横で FORK、さらに回すと FOCUS と読める。指で回す。固定しない） ===== -->
 <section class="sec sec--ink origin-sec" id="origin" data-exp="40" style="--prev:var(--mist);--bg:var(--ink)">
   <header class="origin-hd wrap">
     <p class="sh__en">Name &amp; Thinking</p>
@@ -404,7 +404,7 @@
     <p class="origin-lead">4つのかたまりを、横に回してみてください。<span class="nb">角度が合うと、言葉になります。</span></p>
   </header>
 
-  <div class="origin-stage" id="originStage" tabindex="0" role="group" aria-label="文字の彫刻。正面から見ると INFO、横から見ると FORK と読める。左右の矢印キーか、下のボタンで向きを変えられる">
+  <div class="origin-stage" id="originStage" tabindex="0" role="group" aria-label="文字の彫刻。正面から見ると INFO、横から見ると FORK、さらに回すと FOCUS と読める。左右の矢印キーか、下のボタンで向きを変えられる">
     <div class="origin-flat" aria-hidden="true"><b lang="en">INFO</b><i>正面</i><b lang="en" class="origin-flat__f">FORK</b><i>横</i></div>
     <div class="origin-af" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="origin-tag" aria-hidden="true"><b lang="en">Focus</b>焦点が合った</p>
@@ -412,12 +412,13 @@
       <p class="origin-say__i origin-say__i--blur">…まだ、何の形か分からない。</p>
       <p class="origin-say__i origin-say__i--info"><small>正面から見ると</small><b lang="en">Info</b><span>核となる情報</span></p>
       <p class="origin-say__i origin-say__i--fork"><small>横から見ると</small><b lang="en">Fork us</b><span>分かれて、広がる</span></p>
+      <p class="origin-say__i origin-say__i--focus"><small>さらに回すと</small><b lang="en">Focus</b><span>焦点を合わせる</span></p>
     </div>
   </div>
   <div class="origin-ctl wrap">
-    <button type="button" class="origin-btn" data-to="info" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5"/></svg>正面から</button>
-    <p class="origin-hint" aria-hidden="true">指で、横に回す</p>
-    <button type="button" class="origin-btn origin-btn--f" data-to="fork" aria-pressed="false">横から<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+    <button type="button" class="origin-btn" data-to="info" aria-pressed="false" lang="en">Info</button>
+    <button type="button" class="origin-btn origin-btn--f" data-to="fork" aria-pressed="false" lang="en">Fork us</button>
+    <button type="button" class="origin-btn origin-btn--c" data-to="focus" aria-pressed="false" lang="en">Focus</button>
   </div>
 
   <ol class="origin-facts wrap">
