@@ -5,7 +5,7 @@
 出す物　：登録者数・総再生・公開本数・日ごとの再生・登録者数の推移・新しい動画・よく見られている動画（どれも公開中の動画だけ）
 出さない物：収益化の進み・登録を外した数・視聴維持率・年齢や性別・再生の少ない動画の回数・予約と限定公開の動画
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, socket, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -17,6 +17,9 @@ SHORTS, LONGS, POPULAR = 24, 9, 6
 DA = 'https://www.googleapis.com/youtube/v3/'
 AN = 'https://youtubeanalytics.googleapis.com/v2/reports'
 JST = timezone(timedelta(hours=9))
+# IPv4 を先に試す。Google への IPv6 だけがつながらず、接続待ちで止まる Mac があるため
+_find = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_find(*a, **k), key=lambda r: r[0] != socket.AF_INET)
 
 
 def call(url, params=None, key=None, body=None):

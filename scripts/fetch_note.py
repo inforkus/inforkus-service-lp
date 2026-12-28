@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """サイトに出す note の新しい記事を、公開の RSS から取り、data/note.json に書く（鍵は要らない・標準ライブラリだけ）。"""
-import html, json, re, sys, urllib.request
+import html, json, re, socket, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -10,6 +10,9 @@ RSS = 'https://note.com/inforkus/rss'
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'note.json'
 COUNT = 7
 JST = timezone(timedelta(hours=9))
+# IPv4 を先に試す。Google への IPv6 だけがつながらず、接続待ちで止まる Mac があるため
+_find = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_find(*a, **k), key=lambda r: r[0] != socket.AF_INET)
 
 
 def main():
