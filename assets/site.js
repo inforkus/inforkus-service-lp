@@ -384,7 +384,7 @@
   /* ===== 作品：新しい順に並べる・送る・絞る・その場で再生 ===== */
   const rail = $('#rail'), railBox = $('#railBox'), wideBox = $('#wideBox'), mvBox = $('#mvBox'), railProg = $('#railProg');
   const [rPrev, rNext] = $$('.rail__btn');
-  const loadCover = (c) => { const im = $('img[data-src]', c); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+  const loadCover = (c) => { const im = $('img[data-src]', c); if (!im || im.src) return; im.src = im.dataset.src; const show = () => im.removeAttribute('data-src'); im.decode().then(show, show); }; // 描ける状態になってから見せる
   // その場で再生
   function bindCard(c) {
     const a = $('.wk__a', c), title = $('.wk__t', c).textContent;
@@ -434,7 +434,7 @@
       if (!RM) [railBox, wideBox, mvBox].filter((x) => !x.hidden).forEach((x) => x.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' }));
     }));
     // 表紙は近づいてから読む
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } }), { rootMargin: '500px 400px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadCover(e.target); io.unobserve(e.target); } }), { rootMargin: '1200px 700px' });
     cards.forEach((c) => io.observe(c));
   }
   ytData.then(initWorks).catch(() => { [railBox, wideBox].forEach((x) => (x.hidden = true)); $('#worksErr').hidden = false; });
